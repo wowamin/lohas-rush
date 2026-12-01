@@ -25,6 +25,11 @@ test('driver rear entry plants a foot on each tread and the cabin floor, with re
           const target=new Vector3(pose.feet[i].x,pose.feet[i].y,pose.feet[i].z).applyMatrix4(model.root.matrixWorld);
           model.ankles[i].getWorldPosition(actual);
           assert(actual.distanceTo(target)<1e-7,`${phase} ${progress}: leg must reach its foot target`);
+          const hip=model.legs[i].getWorldPosition(new Vector3()),knee=model.knees[i].getWorldPosition(new Vector3());
+          const legAxis=actual.clone().sub(hip).normalize(),bend=knee.sub(hip);
+          bend.addScaledVector(legAxis,-bend.dot(legAxis));
+          const forward=new Vector3(0,0,1).transformDirection(model.root.matrixWorld);
+          assert(bend.dot(forward)>=-1e-8,`${phase} ${progress}: knees must bend toward the character's front even when a foot trails behind`);
           normal.set(0,1,0).transformDirection(model.ankles[i].matrixWorld);assert(normal.y>1-1e-8,'soles remain level');
           const surface=target.y-.07;
           if(Math.abs(surface-.14)<1e-8)planted++;

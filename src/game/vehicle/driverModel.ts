@@ -92,10 +92,12 @@ export function poseDriver(model:DriverModel,pose:DriverPose,clock:number) {
     model.ankles[i].rotation.y=0;model.ankles[i].rotation.z=0;
     if(pose.feet){
       const foot=pose.feet[i],dx=foot.x-model.legs[i].position.x,dy=foot.y-model.legs[i].position.y,dz=foot.z;
-      const reach=Math.hypot(dx,dz),upper=.27,lower=.26;
+      const upper=.27,lower=.26;
       const bend=Math.acos(THREE.MathUtils.clamp((dx*dx+dy*dy+dz*dz-upper*upper-lower*lower)/(2*upper*lower),-1,1));
-      const hip=Math.atan2(reach,-dy)+Math.atan2(lower*Math.sin(bend),upper+lower*Math.cos(bend));
-      model.legs[i].rotation.set(-hip,Math.atan2(dx,dz),0,'YXZ');model.knees[i].rotation.x=bend;
+      // Sideways reach tilts the leg about Z. Keep signed forward/back reach
+      // in the X hinge plane, so a trailing foot cannot swivel the knee back.
+      const hip=Math.atan2(dz,Math.hypot(dx,dy))+Math.atan2(lower*Math.sin(bend),upper+lower*Math.cos(bend));
+      model.legs[i].rotation.set(-hip,0,Math.atan2(dx,-dy),'ZXY');model.knees[i].rotation.x=bend;
       // Cancel the leg rotations at the ankle, keeping each shoe level and
       // attached to its planted/swinging target rather than bobbing in midair.
       model.ankles[i].quaternion.copy(model.legs[i].quaternion).multiply(model.knees[i].quaternion).invert()
