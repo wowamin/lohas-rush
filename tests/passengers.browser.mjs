@@ -46,14 +46,14 @@ try {
     assert.deepEqual((await sceneState()).car,initial.car,'input cannot move van with hatch opening');
     await expect(page.locator('.passenger-status strong')).toHaveText('司機踩上平台進入車廂',{timeout:30000});
     const entering=await sceneState();assert.equal(entering.deck,.75);assert.deepEqual(entering.grandma,initial.grandma);assert.equal(entering.steps,true);
-    await expect(page.locator('.passenger-status strong')).toHaveText('司機握妥輪椅把手',{timeout:30000});
+    await expect(page.locator('.passenger-status strong')).toHaveText('司機握妥輪椅把手',{timeout:60000});
     const assisting=await sceneState();assert.equal(assisting.driverInside,true);assert.equal(assisting.driver[1],.75);assert.equal(assisting.deck,.75);
     await expect(page.locator('.passenger-status strong')).toHaveText('司機協助奶奶移至平台',{timeout:30000});
     const pulling=await sceneState();assert.equal(pulling.gripping,1);assert.equal(pulling.deck,.75);assert.equal(pulling.deckLength,1.8);
     assert.ok(Math.abs(pulling.driver[0]-pulling.grandma[0])<1e-6);assert.ok(Math.abs(pulling.driver[2]-pulling.grandma[2]-.56)<1e-6);
     await expect.poll(async()=>(await sceneState()).grandma[2],{timeout:30000,intervals:[100]}).toBeGreaterThan(1.5);
     await page.screenshot({path:`.test-artifacts/passengers-${fallback?'fallback':'glb'}-driver-pulling.png`});
-    await expect(page.locator('.passenger-status strong')).toHaveText('平台下降中',{timeout:25000});
+    await expect(page.locator('.passenger-status strong')).toHaveText('平台下降中',{timeout:60000});
     const lowering = await sceneState();
     assert.deepEqual(lowering.grandpa,initial.grandpa); assert.equal(lowering.grandpaInside,true);
     assert.ok(lowering.grandma[2]>2.6); assert.ok(Math.abs(lowering.grandma[1]-lowering.deck)<.00001);
@@ -112,7 +112,7 @@ try {
     assert.equal(platformReady.caregiverPushing,false);
     assert.deepEqual(platformReady.caregiver,[1.55,.14,4.5]);
     const raising=await sceneState(); assert.deepEqual(raising.grandpa,initial.grandpa); assert.ok(Math.abs(raising.grandma[1]-raising.deck)<.00001);
-    await expect(page.locator('.passenger-status strong')).toHaveText('兩位乘客在車內',{timeout:60000});
+    await expect(page.locator('.passenger-status strong')).toHaveText('兩位乘客在車內',{timeout:180000});
     await expect(page.locator('.camera-switch')).toHaveText('鏡頭：跟車');
     await expect.poll(async()=> Math.abs((await sceneState()).hatch)).toBeLessThan(.001);
     assert.equal((await sceneState()).grandmaInside,true);

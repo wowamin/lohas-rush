@@ -12,6 +12,34 @@ import { disposeModels } from '../src/game/assets/GameAssets.ts';
 import {createCaregiverModel,poseCaregiver} from '../src/game/vehicle/caregiverModel.ts';
 import {caregiverPose} from '../src/game/vehicle/caregiverPose.ts';
 
+test('driver rear entry plants a foot on each tread and the cabin floor, with rendered feet following the route',()=>{
+  const model=createDriverModel(),actual=new Vector3(),normal=new Vector3();
+  try{
+    for(const phase of ['driverClimb','driverBoard','driverStepDown','driverLeave']){
+      let previous;
+      for(let frame=0;frame<=240;frame++){
+        const progress=frame/240,pose=driverPose(phase,progress);
+        poseDriver(model,pose,frame/120);model.root.position.set(pose.x,pose.y,pose.z);model.root.rotation.y=pose.yaw;model.root.updateMatrixWorld(true);
+        let planted=0;
+        for(let i=0;i<2;i++){
+          const target=new Vector3(pose.feet[i].x,pose.feet[i].y,pose.feet[i].z).applyMatrix4(model.root.matrixWorld);
+          model.ankles[i].getWorldPosition(actual);
+          assert(actual.distanceTo(target)<1e-7,`${phase} ${progress}: leg must reach its foot target`);
+          normal.set(0,1,0).transformDirection(model.ankles[i].matrixWorld);assert(normal.y>1-1e-8,'soles remain level');
+          const surface=target.y-.07;
+          if(Math.abs(surface-.14)<1e-8)planted++;
+          else if(Math.abs(surface-.34)<1e-8&&target.x>=-1.38&&target.x<=-.98&&Math.abs(target.z-3.31)<=.26)planted++;
+          else if(Math.abs(surface-.54)<1e-8&&target.x>=-1.13&&target.x<=-.75&&Math.abs(target.z-3.31)<=.26)planted++;
+          else if(Math.abs(surface-.75)<1e-8&&Math.abs(target.x)<=.75&&target.z<=3.8)planted++;
+        }
+        assert(planted>=1,`${phase} ${progress}: never leave both feet in midair`);
+        if(previous)assert(Math.hypot(pose.x-previous.x,pose.y-previous.y,pose.z-previous.z)*240/transferDurations[phase]<1.8,'no fast slide into the cabin');
+        previous=pose;
+      }
+    }
+  }finally{disposeModels([model.root]);}
+});
+
 test('driver hips follow the crouching torso while the feet retain their standing height',()=>{
   const model=createDriverModel(),point=new Vector3();
   try{

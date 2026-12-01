@@ -5,9 +5,9 @@ import { cabinWheelchairPosition, groundWheelchairPosition } from './transferPat
 
 export const transferDurations = {
   driverExit:1.5, driverWalk:1.8, driverReturn:1.8, driverEnter:1.5,
-  opening: 1, deploying: 1.2, driverClimb:2.8, driverGrip:.6, rollingOut:3, driverSecure:.6, driverStepDown:2.2, lowering: 1.4,
+  opening: 1, deploying: 1.2, driverClimb:6.4, driverGrip:.6, rollingOut:3, driverSecure:.6, driverStepDown:4, lowering: 1.4,
   driverDeckApproach:1.6, driverDeckGrip:.6, exiting:2.4, driverGroundStop:.5, driverHandoff:1.6, driverBackToControls:1.7,
-  aligning: .8, boarding: 1.4, caregiverClear:1, raising: 1.4, driverBoard:2.2, driverGripIn:.6, rollingIn:3, driverRelease:.6, driverLeave:2.8, folding: 1.2, closing: 1,
+  aligning: .8, boarding: 1.4, caregiverClear:1, raising: 1.4, driverBoard:4, driverGripIn:.6, rollingIn:3, driverRelease:.6, driverLeave:6.4, folding: 1.2, closing: 1,
 } as const;
 export type TransferPhase = 'stowed' | 'outside' | keyof typeof transferDurations;
 export const transferLabels: Record<TransferPhase, string> = {

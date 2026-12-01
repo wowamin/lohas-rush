@@ -75,6 +75,7 @@ export function createDriverModel() {
   return {root,torso,legs,knees,ankles,arms,elbows};
 }
 export type DriverModel=ReturnType<typeof createDriverModel>;
+const footYaw=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);
 export function poseDriver(model:DriverModel,pose:DriverPose,clock:number) {
   const gait=Math.sin(clock*10)*.55*pose.walking;
   // Lower the hip with the torso. Bend both leg segments enough to keep the
@@ -84,9 +85,22 @@ export function poseDriver(model:DriverModel,pose:DriverPose,clock:number) {
   for(let i=0;i<2;i++){
     const side=i===0?-1:1;
     model.legs[i].position.y=.60-.26*pose.seated-pose.crouch;
+    model.legs[i].rotation.set(0,0,0,'YXZ');
     model.legs[i].rotation.x=-pose.seated*Math.PI/2-crouchBend+gait*side*.55;
     model.knees[i].rotation.x=pose.seated*Math.PI/2+2*crouchBend+Math.max(0,-gait*side)*.4;
     model.ankles[i].rotation.x=-(model.legs[i].rotation.x+model.knees[i].rotation.x);
+    model.ankles[i].rotation.y=0;model.ankles[i].rotation.z=0;
+    if(pose.feet){
+      const foot=pose.feet[i],dx=foot.x-model.legs[i].position.x,dy=foot.y-model.legs[i].position.y,dz=foot.z;
+      const reach=Math.hypot(dx,dz),upper=.27,lower=.26;
+      const bend=Math.acos(THREE.MathUtils.clamp((dx*dx+dy*dy+dz*dz-upper*upper-lower*lower)/(2*upper*lower),-1,1));
+      const hip=Math.atan2(reach,-dy)+Math.atan2(lower*Math.sin(bend),upper+lower*Math.cos(bend));
+      model.legs[i].rotation.set(-hip,Math.atan2(dx,dz),0,'YXZ');model.knees[i].rotation.x=bend;
+      // Cancel the leg rotations at the ankle, keeping each shoe level and
+      // attached to its planted/swinging target rather than bobbing in midair.
+      model.ankles[i].quaternion.copy(model.legs[i].quaternion).multiply(model.knees[i].quaternion).invert()
+        .multiply(footYaw.setFromAxisAngle(up,foot.yaw));
+    }
     model.arms[i].position.set(side*(.255-.057*pose.grip),.99-.26*pose.seated-pose.crouch,0);
     const reach=pose.operate*(i===1?1:.55)+pose.seated*.65;
     model.arms[i].rotation.x=-.8*reach-gait*side*.5;

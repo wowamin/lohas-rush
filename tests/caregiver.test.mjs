@@ -6,7 +6,7 @@ import {createCaregiverModel,poseCaregiver} from '../src/game/vehicle/caregiverM
 import {wheelchairCollides,stepWheelchair,WHEELCHAIR_RADIUS} from '../src/game/vehicle/wheelchairController.ts';
 import {transferAreaClear} from '../src/game/vehicle/passengerTransfer.ts';
 import {disposeModels} from '../src/game/assets/GameAssets.ts';
-import {PassengerTransfer} from '../src/game/vehicle/passengerTransfer.ts';
+import {PassengerTransfer,transferDurations} from '../src/game/vehicle/passengerTransfer.ts';
 import {createVehicle,STEP} from '../src/game/vehicle/drivingPhysics.ts';
 import {createServiceVanFallback} from '../src/game/vehicle/serviceVan.ts';
 import {driverPose} from '../src/game/vehicle/driverAssistance.ts';
@@ -102,7 +102,7 @@ test('caregiver exits and returns through the right side, seated before driving 
   }
   for(const phase of ['driverWalk','driverReturn'])for(let i=0;i<=100;i++)assert.ok(caregiverPose(phase,i/100,chair).x>=1.55);
   const machine=new PassengerTransfer();machine.request(createVehicle());let boarded=false;
-  for(let i=0;i<6000;i++){
+  for(let i=0;i<Math.ceil(Object.values(transferDurations).reduce((sum,value)=>sum+value,0)/STEP)+1;i++){
     if(machine.phase==='outside'&&!boarded){boarded=true;machine.request(createVehicle());}
     if(machine.phase==='driverReturn'||machine.phase==='driverEnter')assert.equal(machine.locked,true);
     machine.step(STEP);if(boarded&&machine.phase==='stowed')break;

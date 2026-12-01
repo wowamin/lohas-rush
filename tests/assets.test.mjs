@@ -8,6 +8,33 @@ import { modelUrl, assetKeys } from '../src/game/assets/modelManifest.ts';
 import { buildings } from '../src/data/city.ts';
 import { createQiguCenterModel } from '../src/game/buildings/qiguCenterModels.ts';
 import { disposeModels } from '../src/game/assets/GameAssets.ts';
+import { createClinicModel } from '../src/game/buildings/clinicModel.ts';
+
+test('the photo-based clinic fits its original collision/camera footprint and releases its sign atlas', () => {
+  const building = buildings.find(item => item.id === 'clinic');
+  assert.deepEqual([building.x, building.z, building.halfX, building.halfZ, building.height], [14, 45, 2.5, 5, 13]);
+  const atlas = new Texture(), model = createClinicModel(atlas);
+  let disposed = 0; atlas.addEventListener('dispose', () => disposed++);
+  try {
+    for (const angle of [0, building.rotation]) {
+      model.position.set(building.x, 0, building.z); model.rotation.y = angle; model.updateMatrixWorld(true);
+      const bounds = new Box3().setFromObject(model);
+      assert(bounds.min.x >= building.x - building.halfX && bounds.max.x <= building.x + building.halfX);
+      assert(bounds.min.z >= building.z - building.halfZ && bounds.max.z <= building.z + building.halfZ);
+      assert(bounds.min.y >= 0 && bounds.max.y <= building.height + .65);
+    }
+    let triangles = 0;
+    model.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      for (const key of ['position', 'normal', 'uv']) assert(Array.from(mesh.geometry.getAttribute(key).array).every(Number.isFinite));
+      triangles += (mesh.geometry.index?.count ?? mesh.geometry.getAttribute('position').count) / 3;
+    });
+    assert(model.children.length <= 5, 'tile seams, columns and windows stay batched');
+    assert(triangles < 12000, 'bounded procedural facade');
+    assert.equal(model.getObjectByName('clinic-signage').material.map, atlas);
+  } finally { disposeModels([model]); }
+  assert.equal(disposed, 1);
+});
 
 test('Qigu photo-based models fit the unchanged collision and camera envelope in every building orientation', () => {
   for (const id of ['longshan', 'yihe']) {

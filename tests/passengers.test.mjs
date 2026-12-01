@@ -10,7 +10,7 @@ import { disposeModels } from '../src/game/assets/GameAssets.ts';
 import { useGame } from '../src/stores/game.ts';
 import { CITY_LIMIT } from '../src/data/city.ts';
 
-function advance(machine, until, limit = 3000) {
+function advance(machine, until, limit = Math.ceil(Object.values(transferDurations).reduce((sum,value)=>sum+value,0)/STEP)+1) {
   let steps = 0;
   while (machine.phase !== until && steps++ < limit) machine.step(STEP);
   assert.equal(machine.phase, until);
@@ -78,7 +78,7 @@ test('boarding labels and driver actions show caregiver staging before lift oper
     } else if (phase === 'driverLeave') {
       assert.equal(transferLabels[phase],'司機走樓梯下車');
       assert.ok(driverPose(phase,.5).walking>0);
-      assert.ok(driverPose(phase,.5).y<.75);
+      assert.ok(driverPose(phase,.85).y<.75,'walk across the cabin before descending the stairs');
     } else if (phase === 'folding') {
       assert.equal(transferLabels[phase],'司機操作升降平台收起');
       const operating=driverPose(phase,.5);

@@ -12,6 +12,7 @@
     "test:dahe": "node tests/dahe.browser.mjs",
     "test:interiors": "node tests/center-interiors.browser.mjs",
     "test:interior-camera": "node tests/interior-orbit.browser.mjs",
+    "test:clinic": "node tests/clinic.browser.mjs",
     "test:quality:browser": "node tests/quality.browser.mjs",
     "test:minimap": "node tests/minimap.browser.mjs",
     "test:mobile-interface": "node tests/mobile-interface.browser.mjs",

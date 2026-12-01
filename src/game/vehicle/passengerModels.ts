@@ -55,10 +55,10 @@ export function createPassengerModel(role: 'grandma' | 'grandpa') {
   addCharacterFace(add,[0,1.105,.02],[.226,.226,.215],skin,true);
   tube([-.18,.81,.04],[-.26,.73,.20],.041,role === 'grandma' ? '#c52b70' : '#b64034');
   ball([-.26,.73,.21],.05,skin);
-  tube([.18,.81,.04],[.30,.91,.08],.041,role === 'grandma' ? '#c52b70' : '#b64034');
-  ball([.32,.97,.08],.055,skin,[.8,1.2,.5]);
-  for (let i = 0; i < 4; i++) tube([.29+i*.018,1.0,.08],[.285+i*.025,1.065+(i%2)*.012,.08],.009,skin);
-  for (let i = 0; i < 4; i++)ball([.285+i*.025,1.065+(i%2)*.012,.08],.009,skin);
+  // Relaxed right arm rests on the wheelchair armrest instead of greeting.
+  tube([.18,.81,.04],[.25,.73,.12],.041,role === 'grandma' ? '#c52b70' : '#b64034');
+  tube([.25,.73,.12],[.25,.71,.22],.036,skin);
+  ball([.25,.71,.23],.05,skin,[1,.65,1.05]);
   if (role === 'grandma') {
     ball([0,1.20,-.07],.245,'#ec91b5',[1.12,1,1]);
     const scalp = { x: .245 * 1.12, y: .245, z: .245 };

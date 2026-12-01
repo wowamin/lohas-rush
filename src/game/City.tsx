@@ -8,6 +8,7 @@ import { NavigationRoute } from './NavigationRoute';
 import { mountains } from '../data/landscape';
 import { ChairpersonNPC } from './characters/ChairpersonNPC';
 import { HeadquartersBuilding } from './HeadquartersBuilding';
+import { ClinicBuilding } from './ClinicBuilding';
 import { DaiheCenterBuilding } from './DaiheCenterBuilding';
 import { AnnanCenterBuilding } from './AnnanCenterBuilding';
 import { XinyingCenterBuilding } from './XinyingCenterBuilding';
@@ -25,6 +26,7 @@ export function City() {
     <StaticScenery hiddenShops={hiddenShops} />
     <CenterCampuses />
     <HeadquartersBuilding />
+    <ClinicBuilding />
     <DaiheCenterBuilding />
     <AnnanCenterBuilding />
     <XinyingCenterBuilding />

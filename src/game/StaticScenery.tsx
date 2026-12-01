@@ -58,7 +58,7 @@ buildings.forEach(b => {
     box([b.x + position[0] * cos + position[2] * sin, position[1], b.z + position[2] * cos - position[0] * sin], size, color, rotation, owner, detail);
   add([0, 0.16, 0], [b.halfX * 2 + 2, 0.3, b.halfZ * 2 + 2], '#e4dfcf');
   owner = b.shop ? b.id : undefined;
-  if (b.id !== 'headquarters') {
+  if (b.id !== 'headquarters' && b.id !== 'clinic') {
     const facade=new THREE.Color(b.color).lerp(new THREE.Color('#ecebe6'),b.shop?.55:.75).getStyle();
     add([0, b.height / 2 + 0.3, 0], [b.halfX * 2, b.height, b.halfZ * 2], facade);
     add([0, b.height + 0.45, 0], [b.halfX * 2 + 0.5, 0.35, b.halfZ * 2 + 0.5], '#fcf4e2');

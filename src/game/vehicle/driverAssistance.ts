@@ -2,9 +2,60 @@ import type { TransferPhase } from './passengerTransfer.ts';
 import { cabinWheelchairPosition, groundWheelchairPosition, DRIVER_CHAIR_OFFSET } from './transferPath.ts';
 
 export const DRIVER_OPERATOR = { x:-1.30, z:2.60, radius:.45 };
-export type DriverPose = { x:number; y:number; z:number; yaw:number; seated:number; walking:number; operate:number; door:number; grip:number; crouch:number };
+export type DriverFoot = { x:number; y:number; z:number; yaw:number };
+export type DriverPose = { x:number; y:number; z:number; yaw:number; seated:number; walking:number; operate:number; door:number; grip:number; crouch:number; feet?: [DriverFoot, DriverFoot] };
 const smooth=(v:number)=>{const t=Math.max(0,Math.min(1,v));return t*t*(3-2*t);};
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
+const turn=(a:number,b:number,t:number)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
+type RearLanding = { x:number; y:number; z:number; yaw:number };
+const operatorLanding:RearLanding={x:DRIVER_OPERATOR.x,y:.14,z:DRIVER_OPERATOR.z,yaw:Math.PI/2};
+function rearLandings(inside:boolean) {
+  const points:RearLanding[]=[];
+  let previous=operatorLanding;
+  const walk=(x:number,y:number,z:number,yaw:number,settle=false)=>{
+    const count=y===previous.y?Math.max(1,Math.ceil(Math.hypot(x-previous.x,z-previous.z)/.32)):1,from=previous;
+    for(let i=1;i<=count;i++)points.push({x:mix(from.x,x,i/count),y:mix(from.y,y,i/count),z:mix(from.z,z,i/count),yaw:turn(from.yaw,yaw,i/count)});
+    previous={x,y,z,yaw};if(settle)points.push(previous);
+  };
+  walk(-1.50,.14,3.31,0);
+  // Both feet land on each existing tread before advancing to the next one.
+  walk(-1.18,.34,3.31,Math.PI/2,true);
+  walk(-.94,.54,3.31,Math.PI/2,true);
+  walk(-.50,.75,3.31,Math.PI/2,true);
+  walk(0,.75,3.31,Math.PI,true);
+  if(inside){walk(0,.75,2.45,Math.PI);walk(-.43,.75,.42+DRIVER_CHAIR_OFFSET,Math.PI,true);}
+  return points;
+}
+const rearRoutes={inside:rearLandings(true),platform:rearLandings(false)};
+function landingFoot(p:RearLanding,index:number):DriverFoot {
+  const side=index===0?-1:1;
+  return {x:p.x+side*.10*Math.cos(p.yaw),y:p.y+.07,z:p.z-side*.10*Math.sin(p.yaw),yaw:p.yaw};
+}
+function rearWalkingPose(pose:DriverPose,progress:number,inside:boolean) {
+  const route=inside?rearRoutes.inside:rearRoutes.platform,u=Math.max(0,Math.min(1,progress))*route.length;
+  const step=Math.min(route.length-1,Math.floor(u)),t=smooth(u-step),swing=step%2;
+  const feet:[DriverFoot,DriverFoot]=[landingFoot(operatorLanding,0),landingFoot(operatorLanding,1)];
+  for(let i=0;i<step;i++)feet[i%2]=landingFoot(route[i],i%2);
+  const from=feet[swing],to=landingFoot(route[step],swing);
+  feet[swing]={x:mix(from.x,to.x,t),y:mix(from.y,to.y,t),z:mix(from.z,to.z,t),yaw:turn(from.yaw,to.yaw,t)};
+  pose.x=(feet[0].x+feet[1].x)/2;pose.y=(feet[0].y+feet[1].y)/2-.07;pose.z=(feet[0].z+feet[1].z)/2;
+  pose.yaw=turn(step?route[step-1].yaw:operatorLanding.yaw,route[step].yaw,t);
+  pose.walking=Math.sin(Math.PI*(u-step));
+  feet[swing].y+=Math.sin(Math.PI*t)*(.10+Math.abs(to.y-from.y)*.45);
+  const cos=Math.cos(pose.yaw),sin=Math.sin(pose.yaw);
+  pose.feet=feet.map(foot=>{
+    const x=foot.x-pose.x,z=foot.z-pose.z;
+    return {x:x*cos-z*sin,y:foot.y-pose.y,z:x*sin+z*cos,yaw:foot.yaw-pose.yaw};
+  }) as [DriverFoot,DriverFoot];
+  // Bend only as much as the planted legs and doorway require; reserve the
+  // deeper crouch for taking the chair handles at the end of the walk.
+  const kneeClearance=Math.max(...pose.feet.map((foot,index)=>{
+    const dx=foot.x-(index===0?-.10:.10),horizontal=dx*dx+foot.z*foot.z;
+    return .60-foot.y-Math.sqrt(Math.max(0,.53*.53-horizontal));
+  }));
+  pose.crouch=Math.max(0,kneeClearance,.12*smooth((pose.y-.54)/.21),.25*smooth((u-route.length+2)/2));
+  return pose;
+}
 export function driverPose(phase:TransferPhase,progress=0):DriverPose {
   const pose:DriverPose={x:DRIVER_OPERATOR.x,y:.14,z:DRIVER_OPERATOR.z,yaw:Math.PI/2,seated:0,walking:0,operate:0,door:0,grip:0,crouch:0};
   if(phase==='stowed') return {...pose,x:-.55,y:.75,z:-1.10,yaw:Math.PI,seated:1};
@@ -53,17 +104,7 @@ export function driverPose(phase:TransferPhase,progress=0):DriverPose {
   }
   if(['driverClimb','driverBoard','driverStepDown','driverLeave'].includes(phase)) {
     const exiting=phase==='driverStepDown'||phase==='driverLeave';
-    const u=exiting?1-progress:progress;
-    // Walk behind the bumper, climb two separate treads, then enter through
-    // the rear doorway. The route never cuts through a side body panel.
-    const route=[[-1.30,.14,2.60],[-1.30,.14,3.31],[-1.18,.34,3.31],[-.94,.54,3.31],[-.50,.75,3.31],[0,.75,3.31]];
-    if(phase==='driverClimb'||phase==='driverLeave')route.push([-.43,.75,.42+DRIVER_CHAIR_OFFSET]);
-    const segment=Math.min(route.length-2,Math.floor(Math.max(0,Math.min(1,u))*(route.length-1)));
-    const t=smooth(u*(route.length-1)-segment),a=route[segment],b=route[segment+1];
-    pose.x=mix(a[0],b[0],t);pose.y=mix(a[1],b[1],t);pose.z=mix(a[2],b[2],t);
-    pose.yaw=mix(Math.PI/2,Math.PI,smooth(u/.8));
-    pose.crouch=.25*smooth((pose.y-.14)/.61);pose.walking=Math.sin(Math.PI*Math.max(0,Math.min(1,progress)));
-    return pose;
+    return rearWalkingPose(pose,exiting?1-progress:progress,phase==='driverClimb'||phase==='driverLeave');
   }
   if(['driverGrip','rollingOut','driverSecure','driverGripIn','rollingIn','driverRelease'].includes(phase)) {
     const moving=phase==='rollingOut'||phase==='rollingIn';

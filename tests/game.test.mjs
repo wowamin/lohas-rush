@@ -472,7 +472,8 @@ test('all service entrances connect to roads; reference status stays explicit an
   for (const service of servicePoints) {
     assert.equal(collides(...service.arrival), false, service.id);
     assert.ok(roadNodes.some(node => Math.hypot(node.point[0] - service.arrival[0], node.point[1] - service.arrival[1]) < 0.01));
-    assert.equal(service.reference.status, 'missing');
+    assert.equal(service.reference.status, service.id === 'clinic' ? 'provided' : 'missing');
+    assert.equal(service.reference.photo, null, 'reference photographs are not public game assets');
   }
   assert.ok(!locations.some(location => location.id === 'day-work'));
   assert.ok(servicePoints.some(service => service.id === 'day-work'));
