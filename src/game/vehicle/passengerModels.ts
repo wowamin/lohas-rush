@@ -84,6 +84,21 @@ export function createPassengerModel(role: 'grandma' | 'grandpa') {
       const z = .02 + .215 * Math.sqrt(1 - (x / .226) ** 2 - ((y - 1.105) / .226) ** 2) + .018;
       add(new THREE.SphereGeometry(.052, 14, 10), hairColors[i % hairColors.length], [x, y, z]);
     }
+    // A low straw crown covers the curls while clearing the van doorway.
+    // The brim has thickness so it stays visible from above and below.
+    const brim = [[.282,-.009],[.31,-.012],[.345,-.023],[.37,-.026],
+      [.375,-.018],[.35,-.013],[.315,-.002],[.282,.003],[.282,-.009]];
+    add(new THREE.LatheGeometry(brim.map(([radius,y]) => new THREE.Vector2(radius,y)),48),
+      '#e8cb91',[0,1.355,-.065],[1,1,.94]);
+    add(tailoredCharacterGeometry([[1.352,.292,.267],[1.40,.28,.255],
+      [1.48,.25,.228],[1.515,.20,.182],[1.532,.12,.109],[1.535,0,0]],'top'),
+      '#f1d9a6',[0,0,-.065]);
+    add(tailoredCharacterGeometry([[1.367,.290,.266],[1.404,.282,.258]]),
+      '#c9557c',[0,0,-.065]);
+    for (const side of [-1,1]) {
+      ball([.275,1.391,-.055+side*.037],.043,'#d96a91',[.30,.65,1]);
+    }
+    ball([.289,1.391,-.055],.022,'#b53f69',[.65,.85,.85]);
     for(const side of [-1,1]) ring([side*.095,1.15,.256],.075,.012,'#ac294d');
     box([0,1.15,.256],[.045,.018,.018],'#ac294d');
     for(const side of [-1,1])tube([side*.164,1.15,.252],[side*.235,1.15,.09],.006,'#ac294d');
