@@ -9,6 +9,9 @@ import {explorationStore} from '../stores/exploration';
 import {explorationLocations} from '../data/explorationLocations';
 import {explorationStatus} from '../exploration/types';
 import { centerCampuses, campusPoint } from '../data/centerCampuses';
+import { lohasIslandFacility } from '../data/lohasIsland';
+
+const islandPoint = explorationLocations.find(location => location.facilityId === lohasIslandFacility.facilityId)!;
 
 export function RouteMap() {
   const [collapsed, setCollapsed] = useState(true);
@@ -41,6 +44,11 @@ export function RouteMap() {
     <g className="map-exploration-markers">{explorationLocations.map(location=>{
       const status=explorationStatus(journalEntries[location.id]),[px,pz]=location.position;
       const symbol=status==='undiscovered'?'?':status==='completed'?'✓':'◇';
+      if(location.id===islandPoint.id)return <g key={location.id} data-exploration-marker={location.id} data-exploration-status={status} data-map-facility={location.facilityId} aria-label={`${location.name}・${status==='completed'?'探索完成':status==='discovered'?'已發現':'未探索'}`} transform={`translate(${px} ${pz})`}>
+        <title>{location.name}・身心障礙日間作業設施</title>
+        <path d="M0 0h0" fill="none" stroke="#386d58" strokeWidth="16pt" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d="M0 0h0" fill="none" stroke={status==='completed'?'#769d7a':'#62b2c7'} strokeWidth="10pt" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      </g>;
       return <g key={location.id} data-exploration-marker={location.id} data-exploration-status={status} aria-label={status==='undiscovered'?'未發現據點':`${location.name}・${status==='completed'?'探索完成':'已發現'}`}><title>{status==='undiscovered'?'未發現據點':`${location.name}・${status==='completed'?'已完成探索':'已發現'}`}</title><circle cx={px} cy={pz} r={7*markerScale*mapScale} fill={status==='completed'?'#d6e5ce':'#fffdf1'} stroke={status==='discovered'?'#b38237':'#52725f'} strokeWidth="1pt" vectorEffect="non-scaling-stroke"/><text x={px} y={pz+3*markerScale*mapScale} fontSize={10*markerScale*mapScale} fontWeight="700" fill="#315946" textAnchor="middle">{symbol}</text></g>;
     })}</g>
     {locations.map((location, i) => {
@@ -58,9 +66,13 @@ export function RouteMap() {
   </svg>
     {!collapsed && locations.map(location => <span
       key={location.id}
-      className={`map-center-label${location.position[0] > 0 ? ' is-right' : ''}${location.position[2] > 0 ? ' is-below' : ''}`}
-      style={{ top: `${(location.position[2] + extent) / (extent * 2) * 100}%` }}
+      className="map-center-label"
+      style={{ left: `${location.position[0] < 0 ? 25 : location.position[0] > 0 ? 75 : 50}%`, top: `${(location.position[2] + extent) / (extent * 2) * 100}%` }}
     >{location.shortName}</span>)}
+    {!collapsed && <span className="map-island-label" data-map-label={lohasIslandFacility.facilityId} style={{
+      left: `${(islandPoint.position[0] + extent) / (extent * 2) * 100}%`,
+      top: `${(islandPoint.position[1] + extent) / (extent * 2) * 100}%`,
+    }}>樂活島</span>}
     </div>
     {!collapsed && <small>遊戲配置・非真實地理位置</small>}</section>;
 }

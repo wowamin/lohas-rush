@@ -9,6 +9,11 @@ export type ExplorationLocation = {
   interactionRadius: number;
   journalTitle: string;
   journalContent: string;
+  facilityId?: string;
+  buildingId?: string;
+  assetId?: string;
+  missionId?: string;
+  officialContact?: { address: string; phone: string; fax: string; sourceUrl: string; checkedAt: string };
 };
 export type ExplorationEntry = { discoveredAt: number; completedAt: number | null };
 export type ExplorationEntries = Record<string, ExplorationEntry>;

@@ -12,6 +12,7 @@ import { river } from '../src/data/landscape.ts';
 import { generateCity } from '../src/data/cityGenerator.ts';
 import { generatedCity, spawnPoints, centerIds, shopPrefabs, CITY_SEED, CITY_GENERATION_RULES } from '../src/data/buildingLots.ts';
 import { centerDistrictIds } from '../src/data/streetGrid.ts';
+import { campusReservations } from '../src/data/centerCampuses.ts';
 import { buildings } from '../src/data/city.ts';
 import { CameraBrain } from '../src/game/camera/CameraBrain.ts';
 import { selectVirtualCamera } from '../src/game/camera/virtualCameras.ts';
@@ -31,7 +32,7 @@ test('expanded city provides a 1440 m map and keeps the old and new outer roads 
   const nodes=roadNodes.filter(n=>n.id.startsWith('expansion-'));
   assert.ok(nodes.length>10);
   for(const node of nodes){assert.equal(collides(...node.point),false);assert.ok(findRoadRoute('0-0',node.id).length>1);}
-  assert.deepEqual(locations.map(l=>l.position),[[-320,0,-560],[-560,0,-200],[-280,0,560],[320,0,560],[560,0,-280]]);
+  assert.deepEqual(locations.map(l=>l.position),[[-308,0,-228],[308,0,-228],[-308,0,196],[308,0,196],[0,0,356]]);
   const daihe = buildings.find(building => building.id === 'daihe');
   assert.ok(daihe);
   assert.deepEqual([daihe.halfX, daihe.halfZ, daihe.height], [7, 6, 13]);
@@ -234,7 +235,11 @@ test('outer grid districts form connected blocks, frontage nodes, T and cross in
     assert.equal(block.width, 32); assert.equal(block.depth, 32);
     assert.equal(block.lotWidth, 16); assert.equal(block.lotDepth, 16);
     assert.ok(block.lotWidth + 12 + 4 <= block.width && block.lotDepth + 12 + 4 <= block.depth, 'lots leave space for street and both sidewalks');
-    assert.ok(spawnPoints.some(point => point.id === block.lot.id), 'grid lot is eligible for generation');
+    if (!spawnPoints.some(point => point.id === block.lot.id)) {
+      assert.ok(centerDistrictIds.includes(block.district), 'only campus districts give up former shop lots');
+      assert.ok(!nodeById.has(block.lot.roadNode) || campusReservations.some(site => Math.abs(block.center[0] - site.x) < site.halfX + 7 && Math.abs(block.center[1] - site.z) < site.halfZ + 7), 'retired lots either lose their street frontage or belong to a reserved campus');
+      continue;
+    }
     assert.deepEqual(nodeById.get(block.lot.roadNode).point, block.lot.arrival);
     assert.ok(!frontages.has(block.lot.roadNode), 'two centers cannot share one arrival frontage');
     frontages.add(block.lot.roadNode);
@@ -346,7 +351,7 @@ test('forward, reverse, left steering and reverse steering have correct directio
 });
 
 test('held throttle accelerates beyond 80 km/h to 120 on a continuous road', () => {
-  const state = { x: 0, z: 420, angle: 0, speed: 0 };
+  const state = { x: 480, z: 420, angle: 0, speed: 0 };
   let previous = 0;
   for (let i = 0; i < 1200; i++) {
     stepVehicle(state, { ...idle, throttle: 1 });
@@ -472,7 +477,7 @@ test('all service entrances connect to roads; reference status stays explicit an
   for (const service of servicePoints) {
     assert.equal(collides(...service.arrival), false, service.id);
     assert.ok(roadNodes.some(node => Math.hypot(node.point[0] - service.arrival[0], node.point[1] - service.arrival[1]) < 0.01));
-    assert.equal(service.reference.status, service.id === 'clinic' ? 'provided' : 'missing');
+    assert.equal(service.reference.status, ['clinic','day-work'].includes(service.id) ? 'provided' : 'missing');
     assert.equal(service.reference.photo, null, 'reference photographs are not public game assets');
   }
   assert.ok(!locations.some(location => location.id === 'day-work'));

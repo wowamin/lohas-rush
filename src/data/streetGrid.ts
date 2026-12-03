@@ -2,7 +2,7 @@ import type { Point, Road, RoadNode } from './roadNetwork.ts';
 import type { SpawnPoint } from './cityGenerator.ts';
 
 export type CityBlock = { id: string; district: string; center: Point; width: number; depth: number; lotWidth: number; lotDepth: number; lot: SpawnPoint };
-export const centerDistrictIds = ['northwest', 'southwest', 'far-south', 'southeast', 'northeast'];
+export const centerDistrictIds = ['northwest', 'northeast', 'southwest', 'southeast', 'far-south'];
 export const streetDistricts = [
   { id: 'west', name: '西側街坊', xs: [-148, -116, -84], zs: [-64, -32, 0, 32, 64], exit: '1-30', entry: 'west-2-2' },
   { id: 'south', name: '南側街坊', xs: [-64, -32, 0, 32, 64], zs: [84, 116, 148], exit: '1-0', entry: 'south-2-0' },
@@ -17,18 +17,23 @@ export const streetRoads: Road[] = [];
 export const cityBlocks: CityBlock[] = [];
 for (const district of streetDistricts) {
   const { id, xs, zs } = district;
+  // Five relocated campuses occupy the middle of these districts. Keep their
+  // perimeter roads and arterial entries; access loops replace internal streets.
+  const campus = centerDistrictIds.includes(id);
   for (let row = 0; row < zs.length; row++) for (let col = 0; col < xs.length; col++) {
     const node = `${id}-${col}-${row}`;
-    streetNodes.push({ id: node, point: [xs[col], zs[row]] });
-    if (row > 0) streetRoads.push({ from: `${id}-${col}-${row - 1}`, to: node, width: 12, kind: 'street' });
+    if (!campus || row === 0 || row === zs.length - 1 || col === 0 || col === xs.length - 1) streetNodes.push({ id: node, point: [xs[col], zs[row]] });
+    if (row > 0 && (!campus || col === 0 || col === xs.length - 1)) streetRoads.push({ from: `${id}-${col}-${row - 1}`, to: node, width: 12, kind: 'street' });
     if (col === xs.length - 1) continue;
     const midpoint = `${id}-front-${col}-${row}`;
     const x = (xs[col] + xs[col + 1]) / 2;
-    streetNodes.push({ id: midpoint, point: [x, zs[row]] });
-    streetRoads.push(
+    if (!campus || row === 0 || row === zs.length - 1) {
+      streetNodes.push({ id: midpoint, point: [x, zs[row]] });
+      streetRoads.push(
       { from: node, to: midpoint, width: 12, kind: 'street' },
       { from: midpoint, to: `${id}-${col + 1}-${row}`, width: 12, kind: 'street' },
-    );
+      );
+    }
     if (row === zs.length - 1) continue;
     const z = (zs[row] + zs[row + 1]) / 2;
     const blockId = `${id}-block-${col}-${row}`;

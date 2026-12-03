@@ -3,11 +3,12 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { streetFurniture } from '../../data/city';
+import { lohasIslandTrees } from '../../data/lohasIsland';
 import { useVisual } from '../../stores/visual';
 import { QUALITY } from './quality';
 import { disposeModels } from '../assets/GameAssets';
 
-const trees=streetFurniture.filter(f=>f.kind==='tree');
+const trees=[...streetFurniture.filter(f=>f.kind==='tree'),...lohasIslandTrees];
 function crown(detail: number) {
   const shapes=Array.from({length:5},(_,i)=>{
     const g=new THREE.IcosahedronGeometry(1,detail),angle=i*Math.PI*2/5;
@@ -68,10 +69,10 @@ export function Vegetation() {
     trees.forEach((tree,i)=>{
       const distance=Math.hypot(tree.x-camera.position.x,tree.z-camera.position.z);
       if(distance>profile.vegetationRange)return;
-      const isPalm=i%5===0,scale=.9+(i%5)*.04;
-      add(0,tree.x,2.25,tree.z,1,1,1,i*.6,'#ffffff',i);
-      if(isPalm)add(3,tree.x,4.75,tree.z,scale,scale,scale,i*.71,'#5b7950',i);
-      else add(distance<profile.detailedTrees?1:2,tree.x,4.7,tree.z,scale,1.05,scale,i*.71,i%3?'#66845a':'#778a58',i);
+      const treeScale=tree.scale??1,isPalm=treeScale===1&&i%5===0,scale=(.9+(i%5)*.04)*treeScale;
+      add(0,tree.x,2.25*treeScale,tree.z,treeScale,treeScale,treeScale,i*.6,'#ffffff',i);
+      if(isPalm)add(3,tree.x,4.75*treeScale,tree.z,scale,scale,scale,i*.71,'#5b7950',i);
+      else add(distance<profile.detailedTrees?1:2,tree.x,4.7*treeScale,tree.z,scale,1.05*treeScale,scale,i*.71,i%3?'#66845a':'#778a58',i);
       const amount=quality==='low'?1:3;
       if(distance<profile.detailedTrees*1.3)for(let j=0;j<amount;j++){
         const angle=j*Math.PI*2/3+i;

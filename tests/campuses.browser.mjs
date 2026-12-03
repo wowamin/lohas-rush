@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {dismissDrivingGuide} from './browser-support.mjs';
 
 const folder='.test-artifacts/campuses';await mkdir(folder,{recursive:true});
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const browser=await chromium.launch({channel:'chrome',headless:true,args:process.env.TEST_WEBGL_BACKEND==='hardware'?[]:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
   const page=await browser.newPage({viewport:{width:1200,height:900}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));

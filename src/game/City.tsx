@@ -17,7 +17,8 @@ import { Lighting } from './rendering/Lighting';
 import { CenterCampuses } from './CenterCampuses';
 import { NearbyWorldLabels } from './NearbyWorldLabels';
 import { CenterInteriorEntrances } from './CenterInteriorEntrances';
-export function City() {
+import { LohasIslandBuilding, LohasIslandEntrance } from './LohasIslandBuilding';
+export function City({ onExplore }: { onExplore: () => void }) {
   const [hiddenShops, setHiddenShops] = useState<ReadonlySet<string>>(new Set());
   const mission = useGame(s => s.missionIndex);
   const completed = useGame(s => s.completed);
@@ -27,6 +28,8 @@ export function City() {
     <CenterCampuses />
     <HeadquartersBuilding />
     <ClinicBuilding />
+    <LohasIslandBuilding />
+    <LohasIslandEntrance onExplore={onExplore} />
     <DaiheCenterBuilding />
     <AnnanCenterBuilding />
     <XinyingCenterBuilding />

@@ -2,6 +2,7 @@ import { locations } from './locations.ts';
 import { servicePoints } from './services.ts';
 import { buildings } from './city.ts';
 import type { ExplorationLocation } from '../exploration/types.ts';
+import { lohasIslandFacility } from './lohasIsland.ts';
 
 // Immutable world definitions. Existing IDs remain stable across mission resets.
 // Interaction anchors use the existing safe arrival areas, not building interiors.
@@ -28,5 +29,13 @@ export const explorationLocations: readonly ExplorationLocation[] = [
     discoveryRadius:20, interactionRadius:8,
     journalTitle:`${service.name}的探索筆記（暫定）`,
     journalContent:`【暫定遊戲文案】你在城市探索時找到了「${service.name}」這個${service.category}情境據點。觀察它與附近街道的位置，將這次發現收進自己的日記。此建築及介紹為遊戲示意，實際服務內容、服務範圍與合作資訊均待確認。`,
+    ...(service.facilityId === lohasIslandFacility.facilityId ? {
+      facilityId: lohasIslandFacility.facilityId, buildingId: lohasIslandFacility.buildingId,
+      assetId: lohasIslandFacility.assetId, missionId: lohasIslandFacility.missionId,
+      discoveryRadius: 32,
+      journalTitle: '樂活島的社區生活筆記（遊戲暫定）',
+      journalContent: '【遊戲探索筆記／暫定敘事】你在漁光里活動中心外停妥，認識了樂活島日間作業設施。這個據點陪伴身心障礙者練習生活自理、人際互動與社區參與。完成這一頁探索，記下每個人在社區生活中被支持的可能；本頁不代表實際到訪或完成服務申請。',
+      officialContact: { address: lohasIslandFacility.address, phone: lohasIslandFacility.phone, fax: lohasIslandFacility.fax, sourceUrl: lohasIslandFacility.sourceUrl, checkedAt: lohasIslandFacility.checkedAt },
+    } : {}),
   })),
 ];

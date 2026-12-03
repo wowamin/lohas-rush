@@ -25,12 +25,17 @@ export function ExplorationJournal({onClose}:{onClose:()=>void}){
   const x=useGame(state=>state.x),z=useGame(state=>state.z);
   const [category,setCategory]=useState<'all'|ExplorationCategory>('all');
   const [status,setStatus]=useState<'all'|ExplorationStatus>('all');
-  const [selection,setSelection]=useState<{id:string;mode:'interaction'|'read'}|null>(null);
+  const [selection,setSelection]=useState<{id:string;mode:'interaction'|'read'}|null>(()=>{
+    const id=explorationStore.getState().activeInteractionId;
+    return id?{id,mode:entries[id]?.completedAt!=null?'read':'interaction'}:null;
+  });
   const [confirmClear,setConfirmClear]=useState(false);
   const [feedback,setFeedback]=useState('');
   const close=()=>{explorationStore.getState().endInteraction();onClose();};
   useEffect(()=>{
     const modal=dialog.current;modal?.showModal();
+    // Re-establish entrance interactions after React StrictMode's effect replay.
+    if(selection?.mode==='interaction')explorationStore.getState().beginInteraction(selection.id);
     return ()=>{modal?.close();explorationStore.getState().endInteraction();};
   },[]);
   useEffect(()=>{if(confirmClear)cancelClear.current?.focus();},[confirmClear]);
@@ -56,7 +61,10 @@ export function ExplorationJournal({onClose}:{onClose:()=>void}){
       {selected&&selection?<section className="journal-location-card" data-card-id={selected.id} data-card-mode={selection.mode==='read'?'journal-entry':'interaction'} aria-labelledby="journal-card-heading">
         <span className="journal-category">{categoryLabels[selected.category]} · {selection.mode==='read'?'已收錄的日記':'據點互動卡'}</span><h3 id="journal-card-heading">{selected.name}</h3><p>{selected.description}</p>
         <div className="journal-story"><h4>{selected.journalTitle}</h4><p>{selected.journalContent}</p></div>
-        <p className="scenario-note">遊戲情境／暫定文案，非實際地址或服務承諾。</p>
+        {selected.officialContact?<>
+          <p>地址：{selected.officialContact.address}<br/>電話：{selected.officialContact.phone}<br/>傳真：{selected.officialContact.fax}</p>
+          <p className="scenario-note">服務簡介與聯絡資料依<a href={selected.officialContact.sourceUrl} target="_blank" rel="noopener noreferrer">樂活集團官網</a>核對（{selected.officialContact.checkedAt}）。遊戲位置為虛構配置，建築尺寸與背面為推估；服務申請及實際營運資訊請洽機構。</p>
+        </>:<p className="scenario-note">遊戲情境／暫定文案，非實際地址或服務承諾。</p>}
         <div className="journal-actions"><button type="button" onClick={()=>{explorationStore.getState().endInteraction();setSelection(null);setFeedback('');}}>回據點清單</button>
         {selection.mode==='interaction'?<button type="button" className="journal-primary" onClick={()=>{
           if(explorationStore.getState().completeInteraction(selected.id)){setFeedback('已完成探索，這一站已收進你的日記。');setSelection({id:selected.id,mode:'read'});}

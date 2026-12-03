@@ -6,7 +6,7 @@ import { useVisual } from '../stores/visual';
 import { nearestLabels } from './rendering/nearbyLabels';
 
 const places=buildings.filter(b=>!b.residential).map(b=>({id:b.id,name:b.name,position:[b.x,b.height+2,b.z] as [number,number,number],radius:b.shop?23:140,
-  note:b.shop?'虛構店家・遊戲示意':b.id==='headquarters'?'1F 樂活現煮食（團膳工廠）・2F 集團總部辦公室':b.location?'依外觀參考製作・遊戲示意':'幾何佔位・遊戲示意'}));
+  note:b.shop?'虛構店家・遊戲示意':b.id==='headquarters'?'1F 樂活現煮食（團膳工廠）・2F 集團總部辦公室':b.id==='yuguang-community-center'?'身心障礙日間作業・外觀參考／尺寸推估':b.location?'依外觀參考製作・遊戲示意':'幾何佔位・遊戲示意'}));
 places.push({id:'meal-van-label',name:'餐車配送・遊戲示意',position:[43,4,28],radius:45,note:'真實供應範圍及餐食未核實'});
 
 export function NearbyWorldLabels() {

@@ -24,6 +24,7 @@ const outerLots: SpawnPoint[] = Array.from({ length: RING_SEGMENTS / 2 }, (_, i)
     arrival: polar(64, index), roadNode: `1-${index}` };
 });
 const shopLots: SpawnPoint[] = [...outerLots, ...cityBlocks.map(block => ({...block.lot,district:undefined}))].filter(point => {
+  if (!nodeById.has(point.roadNode)) return false;
   const [x, , z] = point.position;
   if (fixedObstacles.some(obstacle => Math.abs(x - obstacle.x) < 6 + obstacle.halfX + 1 && Math.abs(z - obstacle.z) < 6 + obstacle.halfZ + 1)) return false;
   return roads.every(road => {
@@ -39,7 +40,7 @@ export const spawnPoints: SpawnPoint[]=[];
 let nextCampus=0;
 shopLots.forEach((point,index)=>{
   spawnPoints.push(point);
-  if((index+1)%20===0&&nextCampus<campusSpawnPoints.length)spawnPoints.push(campusSpawnPoints[nextCampus++]);
+  if((index+1)%CITY_GENERATION_RULES.minShopGap===0&&nextCampus<campusSpawnPoints.length)spawnPoints.push(campusSpawnPoints[nextCampus++]);
 });
 if(nextCampus!==campusSpawnPoints.length)throw new Error('Not enough shop lots to separate all five campus sites.');
 export const generatedCity = generateCity({ spawnPoints, normalShops: shopPrefabs.map(prefab => prefab.id), sunCareCenters: centerIds, seed: CITY_SEED, ...CITY_GENERATION_RULES });

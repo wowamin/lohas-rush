@@ -1,7 +1,7 @@
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
-import {dismissDrivingGuide} from './browser-support.mjs';
+import {dismissDrivingGuide,dismissOrientationNotice} from './browser-support.mjs';
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const url=process.env.TEST_BASE_URL||'http://127.0.0.1:5173/';
 const key='lohas-rush:exploration';
@@ -90,6 +90,7 @@ try{
   mobile.on('pageerror',e=>errors.push(e.message));await mobile.goto(url);await dismissDrivingGuide(mobile);
   for(const [width,height,name] of [[390,844,'portrait'],[844,390,'landscape'],[320,568,'small']]){
     await mobile.setViewportSize({width,height});
+    await dismissOrientationNotice(mobile);
     await mobile.getByRole('button',{name:'探索日記',exact:true}).click();
     const rect=await mobile.locator('.exploration-journal').boundingBox();assert.ok(rect.x>=0&&rect.y>=0&&rect.x+rect.width<=width&&rect.y+rect.height<=height);
     assert.ok(await mobile.locator('header').evaluate(n=>n.scrollWidth<=innerWidth),'header retains journal and help controls within the viewport');

@@ -1,6 +1,7 @@
 import type { Road, RoadNode } from './roadNetwork.ts';
 import type { Building } from './city.ts';
 import { centerCampuses, campusPoint, campusArrivalNode, CAMPUS_ARRIVAL_OFFSET, CAMPUS_BOULEVARD_OFFSET, CAMPUS_LANE_WIDTH } from './centerCampuses.ts';
+import { streetNodes } from './streetGrid.ts';
 
 export const ORIGINAL_CITY_LIMIT = 448;
 export const PREVIOUS_CITY_LIMIT = ORIGINAL_CITY_LIMIT * Math.sqrt(1.30);
@@ -11,7 +12,9 @@ export const OUTER_AVENUE = 640;
 export const expansionBridgeCenters = [-OUTER_AVENUE,-EXPANSION_AVENUE,EXPANSION_AVENUE,OUTER_AVENUE];
 export const expansionNodes: RoadNode[] = [];
 export const expansionRoads: Road[] = [];
-const coordinates = new Map<string, string>();
+// Campus entrances now meet existing district perimeter nodes. Reuse their IDs
+// so a visible road join is also a navigation join, without duplicate vertices.
+const coordinates = new Map(streetNodes.map(node => [node.point.join(','), node.id]));
 function node(x: number, z: number, preferredId?: string) {
   const key = `${x},${z}`, existing = coordinates.get(key);
   if (existing) return existing;
@@ -33,8 +36,8 @@ for (const [from, x, z] of [
   ['artery-west-top', -212, -480], ['far-south-2-4', 0, 480],
 ] as const) expansionRoads.push({ from, to: node(x, z), width: 12, kind: 'street' });
 
-// The new outer boulevard is split at every campus entrance: visible joins are
-// also navigation graph joins. Preserve the previous avenue and its four links.
+// Keep boulevard joins explicit, including any future outer campus placement.
+// Current inner campuses join their existing district perimeter nodes below.
 const entrances=centerCampuses.flatMap(site=>[-32,32].map(x=>campusPoint(site,x,CAMPUS_BOULEVARD_OFFSET)));
 for(const z of [-OUTER_AVENUE,OUTER_AVENUE]){
   const xs=[-OUTER_AVENUE,0,80,100,OUTER_AVENUE,...entrances.filter(p=>p[1]===z).map(p=>p[0])];

@@ -8,17 +8,18 @@ export type CenterCampus = {
 };
 
 // Deliberate game layout, independent of shop-generation seed and real geography.
-// Local +Z faces the forecourt; the boulevard is 80 m in front of the building.
+// User's numbered map: northwest, northeast, southwest, southeast, south.
+// Local +Z faces the forecourt; the district perimeter is 64 m in front.
 export const centerCampuses: readonly CenterCampus[] = [
-  { id: 'daihe', name: '大和', district: 'northwest', x: -320, z: -560, rotation: Math.PI, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
-  { id: 'annan', name: '安南', district: 'southwest', x: -560, z: -200, rotation: -Math.PI/2, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
-  { id: 'longshan', name: '七股龍山', district: 'far-south', x: -280, z: 560, rotation: 0, courtHalfWidth: 46, parkingXs: [-22,-14,-6,6,14,22] },
-  { id: 'yihe', name: '七股義合', district: 'southeast', x: 320, z: 560, rotation: 0, courtHalfWidth: 46, parkingXs: [-22,-14,-6,6,14,22] },
-  { id: 'xinying', name: '新營', district: 'northeast', x: 560, z: -280, rotation: Math.PI/2, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
+  { id: 'daihe', name: '大和', district: 'northwest', x: -308, z: -228, rotation: 0, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
+  { id: 'annan', name: '安南', district: 'northeast', x: 308, z: -228, rotation: 0, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
+  { id: 'longshan', name: '七股龍山', district: 'southwest', x: -308, z: 196, rotation: 0, courtHalfWidth: 46, parkingXs: [-22,-14,-6,6,14,22] },
+  { id: 'yihe', name: '七股義合', district: 'southeast', x: 308, z: 196, rotation: 0, courtHalfWidth: 46, parkingXs: [-22,-14,-6,6,14,22] },
+  { id: 'xinying', name: '新營', district: 'far-south', x: 0, z: 356, rotation: 0, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
 ];
 export const CAMPUS_LANE_WIDTH = 12;
 export const CAMPUS_ARRIVAL_OFFSET = 40;
-export const CAMPUS_BOULEVARD_OFFSET = 80;
+export const CAMPUS_BOULEVARD_OFFSET = 64;
 export function campusPoint(site: CenterCampus, x: number, z: number): Point {
   const c=Math.cos(site.rotation),s=Math.sin(site.rotation);
   const round=(value:number)=>Math.round(value*1e6)/1e6;

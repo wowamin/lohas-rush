@@ -1,7 +1,7 @@
 import { roads, nodeById, INNER_RADIUS, OUTER_RADIUS, RING_SEGMENTS, CITY_LIMIT, SPAWN, type Point } from './roadNetwork.ts';
 import type { Obstacle } from './city.ts';
 
-export type StreetFixture = { kind:'tree'|'streetlight'; x:number; z:number; rotation:number; roadIndex:number };
+export type StreetFixture = { kind:'tree'|'streetlight'; x:number; z:number; rotation:number; roadIndex:number; scale?:number };
 export const FURNITURE_CLEARANCE = 5.5;
 export const TREE_SPACING = 14;
 export const LIGHT_SPACING = 32;
@@ -53,5 +53,5 @@ export function createStreetFurniture(blockers:readonly Obstacle[],entrances:rea
 }
 
 export function fixtureObstacles(fixtures:readonly StreetFixture[]):Obstacle[] {
-  return fixtures.map(f=>({x:f.x,z:f.z,halfX:f.kind==='tree'?.35:.18,halfZ:f.kind==='tree'?.35:.18,kind:f.kind}));
+  return fixtures.map(f=>({x:f.x,z:f.z,halfX:f.kind==='tree'?.35*(f.scale??1):.18,halfZ:f.kind==='tree'?.35*(f.scale??1):.18,kind:f.kind}));
 }
