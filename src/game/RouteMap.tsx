@@ -26,6 +26,7 @@ export function RouteMap() {
   return <section className={`route-map${collapsed ? ' is-collapsed' : ''}`} aria-label="虛構城市路線圖">
     {!collapsed && <span>五站園區 · 外環探索</span>}
     <button type="button" className="route-map-toggle" onClick={() => setCollapsed(value => !value)} aria-expanded={!collapsed} aria-controls="route-map-content" aria-label={collapsed ? '展開完整 GPS 地圖' : '縮小 GPS 地圖'} title={collapsed ? '點擊小地圖放大' : '縮小地圖'}><span>{collapsed ? '展開' : '縮小'}</span></button>
+    <div className="route-map-canvas">
     <svg id="route-map-content" viewBox={`${collapsed ? x - localExtent : -extent} ${collapsed ? z - localExtent : -extent} ${viewExtent * 2} ${viewExtent * 2}`} role="img" aria-label={collapsed ? '目前位置周邊放大導航地圖' : '城市導航地圖；金線為導航路線，紅色圓點為目前位置'}>
     {!collapsed && streetDistricts.filter(d => centerDistrictIds.includes(d.id)).map(d => <rect key={d.id} x={d.xs[0]} y={d.zs[0]} width={d.xs[d.xs.length - 1] - d.xs[0]} height={d.zs[d.zs.length - 1] - d.zs[0]} fill="#e3e9d7" stroke="#acbfaa" strokeWidth="2pt" vectorEffect="non-scaling-stroke" />)}
     {!collapsed && <rect x={river.x - river.halfWidth} y={-CITY_LIMIT} width={river.halfWidth * 2} height={CITY_LIMIT * 2} fill="#b3d4dd" />}
@@ -42,8 +43,24 @@ export function RouteMap() {
       const symbol=status==='undiscovered'?'?':status==='completed'?'✓':'◇';
       return <g key={location.id} data-exploration-marker={location.id} data-exploration-status={status} aria-label={status==='undiscovered'?'未發現據點':`${location.name}・${status==='completed'?'探索完成':'已發現'}`}><title>{status==='undiscovered'?'未發現據點':`${location.name}・${status==='completed'?'已完成探索':'已發現'}`}</title><circle cx={px} cy={pz} r={7*markerScale*mapScale} fill={status==='completed'?'#d6e5ce':'#fffdf1'} stroke={status==='discovered'?'#b38237':'#52725f'} strokeWidth="1pt" vectorEffect="non-scaling-stroke"/><text x={px} y={pz+3*markerScale*mapScale} fontSize={10*markerScale*mapScale} fontWeight="700" fill="#315946" textAnchor="middle">{symbol}</text></g>;
     })}</g>
-    {locations.map((location, i) => <g key={location.id}><circle cx={location.position[0]} cy={location.position[2]} r={9 * markerScale * mapScale} fill={i < mission || completed ? '#769d7a' : i === mission ? '#d8b05e' : '#d4dbcd'} /><text x={location.position[0]} y={location.position[2] + 3 * markerScale * mapScale} textAnchor="middle" fontSize={9 * markerScale * mapScale} fill="#284c44">{i + 1}</text>{!collapsed&&<text x={location.position[0]} y={location.position[2]-13*markerScale} textAnchor="middle" fontSize={7*markerScale} fill="#315946">{location.shortName}</text>}</g>)}
+    {locations.map((location, i) => {
+      const color = i < mission || completed ? '#769d7a' : i === mission ? '#d8b05e' : '#d4dbcd';
+      return <g key={location.id} data-map-center={location.id}>
+        <circle className="map-center-dot" cx={location.position[0]} cy={location.position[2]} r={9 * markerScale * mapScale} fill={color} stroke="#386d58" strokeWidth={collapsed ? 0 : '3pt'} vectorEffect="non-scaling-stroke" />
+        {/* A 16pt outer disk around the 10pt dot leaves a fixed 3pt green border. */}
+        <path className="map-center-mobile-dot map-center-mobile-outline" transform={`translate(${location.position[0]} ${location.position[2]})`} d="M0 0h0" fill="none" stroke="#386d58" strokeWidth="16pt" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path className="map-center-mobile-dot" transform={`translate(${location.position[0]} ${location.position[2]})`} d="M0 0h0" fill="none" stroke={color} strokeWidth="10pt" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <text x={location.position[0]} y={location.position[2] + 3 * markerScale * mapScale} textAnchor="middle" fontSize={9 * markerScale * mapScale} fill="#284c44">{i + 1}</text>
+      </g>;
+    })}
     {outside && <g className="parked-bus" transform={`translate(${busX} ${busZ}) scale(${markerScale * mapScale})`}><title>停駐巴士</title><rect x="-4" y="-6" width="8" height="12" rx="2" fill="#a68b55" stroke="white" strokeWidth="1.5" /></g>}
-    <g className="map-vehicle" transform={`translate(${x} ${z})`}><title>{outside ? '目前輪椅位置' : '目前車輛位置'}</title><circle className="map-vehicle-dot" r="5pt" fill="#e14343" stroke="white" strokeWidth="1pt" vectorEffect="non-scaling-stroke" /></g>
-  </svg>{!collapsed && <small>遊戲配置・非真實地理位置</small>}</section>;
+    <g className="map-vehicle" transform={`translate(${x} ${z})`}><title>{outside ? '目前輪椅位置' : '目前車輛位置'}</title><circle className="map-vehicle-dot" r="5pt" fill="#e14343" stroke="white" strokeWidth="1pt" vectorEffect="non-scaling-stroke" />{/* A round line cap keeps the mobile dot at 10pt on screen as the map scales. */}<path className="map-vehicle-mobile-dot" d="M0 0h0" fill="none" stroke="#e14343" strokeWidth="10pt" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></g>
+  </svg>
+    {!collapsed && locations.map(location => <span
+      key={location.id}
+      className={`map-center-label${location.position[0] > 0 ? ' is-right' : ''}${location.position[2] > 0 ? ' is-below' : ''}`}
+      style={{ top: `${(location.position[2] + extent) / (extent * 2) * 100}%` }}
+    >{location.shortName}</span>)}
+    </div>
+    {!collapsed && <small>遊戲配置・非真實地理位置</small>}</section>;
 }
