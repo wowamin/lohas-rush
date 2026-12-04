@@ -4,6 +4,7 @@ import { servicePoints } from './services.ts';
 import { generateCity, type SpawnPoint } from './cityGenerator.ts';
 import { centerDistrictIds } from './streetGrid.ts';
 import { campusSpawnPoints, campusReservations } from './centerCampuses.ts';
+import { lohasIslandReservation } from './lohasIsland.ts';
 
 export const CITY_SEED = 20261103;
 export const centerIds = ['daihe', 'annan', 'longshan', 'yihe', 'xinying'];
@@ -15,7 +16,7 @@ export const shopPrefabs = [
   { id: 'bakery', name: '暖心麵包店', color: '#ead69e', height: 6 },
   { id: 'repair', name: '街坊修車舖', color: '#b4cbd1', height: 4 },
 ];
-const fixedObstacles = [...landscapeObstacles, ...servicePoints, ...campusReservations];
+const fixedObstacles = [...landscapeObstacles, ...servicePoints, ...campusReservations, lohasIslandReservation];
 // Reserve roadside lots with clearance for the largest placeholder (12 x 12 m).
 const outerLots: SpawnPoint[] = Array.from({ length: RING_SEGMENTS / 2 }, (_, i) => {
   const index = i * 2, [x, z] = polar(82, index);

@@ -1,7 +1,8 @@
 import type { Road, RoadNode } from './roadNetwork.ts';
 import type { Building } from './city.ts';
-import { centerCampuses, campusPoint, campusArrivalNode, CAMPUS_ARRIVAL_OFFSET, CAMPUS_BOULEVARD_OFFSET, CAMPUS_LANE_WIDTH } from './centerCampuses.ts';
+import { centerCampuses, campusPoint, campusArrivalNode, campusBoulevardOffset, CAMPUS_ARRIVAL_OFFSET, CAMPUS_LANE_WIDTH } from './centerCampuses.ts';
 import { streetNodes } from './streetGrid.ts';
+import { lohasIslandCampus } from './lohasIsland.ts';
 
 export const ORIGINAL_CITY_LIMIT = 448;
 export const PREVIOUS_CITY_LIMIT = ORIGINAL_CITY_LIMIT * Math.sqrt(1.30);
@@ -38,7 +39,8 @@ for (const [from, x, z] of [
 
 // Keep boulevard joins explicit, including any future outer campus placement.
 // Current inner campuses join their existing district perimeter nodes below.
-const entrances=centerCampuses.flatMap(site=>[-32,32].map(x=>campusPoint(site,x,CAMPUS_BOULEVARD_OFFSET)));
+const campuses=[...centerCampuses,lohasIslandCampus];
+const entrances=campuses.flatMap(site=>[-32,32].map(x=>campusPoint(site,x,campusBoulevardOffset(site))));
 for(const z of [-OUTER_AVENUE,OUTER_AVENUE]){
   const xs=[-OUTER_AVENUE,0,80,100,OUTER_AVENUE,...entrances.filter(p=>p[1]===z).map(p=>p[0])];
   avenue([...new Set(xs)].sort((a,b)=>a-b).map(x=>[x,z]));
@@ -52,9 +54,10 @@ avenue([[480,0],[OUTER_AVENUE,0]]);
 avenue([[0,-480],[0,-OUTER_AVENUE]]);
 avenue([[0,480],[0,OUTER_AVENUE]]);
 expansionRoads.push({from:'1-20',to:node(0,-480),width:12,kind:'street'});
-for(const site of centerCampuses){
+for(const site of campuses){
   node(...campusPoint(site,0,CAMPUS_ARRIVAL_OFFSET),campusArrivalNode(site));
-  const path=[[-32,CAMPUS_BOULEVARD_OFFSET],[-32,CAMPUS_ARRIVAL_OFFSET],[0,CAMPUS_ARRIVAL_OFFSET],[32,CAMPUS_ARRIVAL_OFFSET],[32,CAMPUS_BOULEVARD_OFFSET]];
+  const frontage=campusBoulevardOffset(site);
+  const path=[[-32,frontage],[-32,CAMPUS_ARRIVAL_OFFSET],[0,CAMPUS_ARRIVAL_OFFSET],[32,CAMPUS_ARRIVAL_OFFSET],[32,frontage]];
   for(let i=1;i<path.length;i++){
     const a=campusPoint(site,path[i-1][0],path[i-1][1]),b=campusPoint(site,path[i][0],path[i][1]);
     expansionRoads.push({from:node(...a),to:node(...b),width:CAMPUS_LANE_WIDTH,kind:'access'});

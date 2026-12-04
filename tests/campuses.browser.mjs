@@ -1,7 +1,7 @@
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
-import {dismissDrivingGuide} from './browser-support.mjs';
+import {dismissDrivingGuide,dismissOrientationNotice} from './browser-support.mjs';
 
 const folder='.test-artifacts/campuses';await mkdir(folder,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,args:process.env.TEST_WEBGL_BACKEND==='hardware'?[]:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -34,9 +34,10 @@ try{
       const {_roots}=await import('/node_modules/.vite/deps/@react-three_fiber.js');
       const T=await import('/node_modules/.vite/deps/three.js');
       const {centerCampuses,campusPoint}=await import('/src/data/centerCampuses.ts');
+      const {lohasIslandCampus}=await import('/src/data/lohasIsland.ts');
       const state=_roots.get(document.querySelector('canvas')).store.getState(),scene=state.scene.clone(true);scene.fog=null;
       const camera=id?new T.OrthographicCamera(-95,95,70,-70,1,3000):new T.OrthographicCamera(-760,760,760,-760,1,4000);
-      if(id){const site=centerCampuses.find(s=>s.id===id),p=campusPoint(site,100,160),target=campusPoint(site,0,28);camera.position.set(p[0],100,p[1]);camera.lookAt(target[0],0,target[1]);}
+      if(id){const site=[...centerCampuses,lohasIslandCampus].find(s=>s.id===id),p=campusPoint(site,100,160),target=campusPoint(site,0,28);camera.position.set(p[0],100,p[1]);camera.lookAt(target[0],0,target[1]);}
       else{camera.position.set(0,1800,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);}
       const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(id?1200:1400,id?900:1400);
       renderer.outputColorSpace=state.gl.outputColorSpace;renderer.toneMapping=state.gl.toneMapping;renderer.toneMappingExposure=state.gl.toneMappingExposure;
@@ -46,14 +47,14 @@ try{
     await page.locator('#campus-review').screenshot({path:`${folder}/${id??'map-overview'}.png`});
     await page.evaluate(()=>{const r=window.__campusReviewRenderer;r.domElement.remove();r.dispose();r.forceContextLoss();delete window.__campusReviewRenderer;});
   };
-  await capture(null);await capture('longshan');await capture('yihe');
+  await capture(null);await capture('longshan');await capture('yihe');await capture('lohas-island');
   await page.keyboard.down('w');
   await expect.poll(()=>page.locator('.speed-panel strong').innerText().then(Number),{timeout:15000}).toBeGreaterThan(5);
   await page.keyboard.up('w');await page.keyboard.down('Space');
   await expect.poll(()=>page.locator('.speed-panel strong').innerText().then(Number),{timeout:15000}).toBe(0);
   await page.keyboard.up('Space');await page.keyboard.press('r');
   await expect.poll(()=>page.evaluate(async()=>{const {useGame}=await import('/src/stores/game.ts');const s=useGame.getState();return[s.x,s.z,s.missionIndex];})).toEqual([0,32,0]);
-  await page.setViewportSize({width:390,height:844});await expect(page.locator('[data-map-campus]')).toHaveCount(5);
+  await page.setViewportSize({width:390,height:844});await dismissOrientationNotice(page);await expect(page.locator('[data-map-campus]')).toHaveCount(5);
   await page.locator('.route-map').screenshot({path:`${folder}/gps-mobile.png`});
   assert.deepEqual(errors,[]);
   await writeFile(`${folder}/validation.json`,JSON.stringify({passed:true,sites,errors,drivingBrakingReset:true,desktopMobileGPS:true},null,2));

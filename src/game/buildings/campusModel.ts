@@ -22,7 +22,8 @@ export function createCampusModel(site:CenterCampus){
   const line=(x:number,z:number,width:number,depth:number,color='#f8f4de')=>box([x,.127,z],[width,.014,depth],'marking',color);
   box([0,.025,27],[site.courtHalfWidth*2,.05,86],'tile');
   box([0,.07,49],[site.courtHalfWidth*2,.05,46],'asphalt');
-  box([0,.09,18],[16,.03,24],'tile');
+  // Keep the building asset's own forecourt visible when it supplies paving.
+  if(site.entryPaving!=='asset')box([0,.09,18],[16,.03,24],'tile');
   // A flat, obstacle-free approach from the building forecourt to the pickup lane.
   for(const z of [27,29,31])line(0,z,6,1);
   for(const x of [-7,7])line(x,40,.14,6.6,'#e8c570');

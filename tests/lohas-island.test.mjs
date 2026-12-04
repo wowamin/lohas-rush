@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Box3, BoxGeometry, Group, InstancedMesh, Mesh, MeshStandardMaterial, Texture, Vector3 } from 'three';
-import { lohasIslandDimensions, lohasIslandFacility as facility, lohasIslandPlacement, lohasIslandPoint, lohasIslandTrees } from '../src/data/lohasIsland.ts';
+import { lohasIslandCampus, lohasIslandDimensions, lohasIslandFacility as facility, lohasIslandPlacement, lohasIslandPoint, lohasIslandTrees } from '../src/data/lohasIsland.ts';
+import { campusPoint, campusBoulevardOffset } from '../src/data/centerCampuses.ts';
 import { buildings, obstacles, locations } from '../src/data/city.ts';
 import { explorationLocations } from '../src/data/explorationLocations.ts';
 import { servicePoints } from '../src/data/services.ts';
@@ -32,7 +33,13 @@ test('one existing day-work facility maps to one building and mission, with sour
 });
 
 test('the existing street reaches a clear interaction/parking area, while walls, stairs and reused tree trunks block vehicles', () => {
-  assert.deepEqual(point.position, [-100, 64]); assert.deepEqual(lohasIslandPlacement.arrival, point.position);
+  assert.deepEqual([lohasIslandPlacement.x,lohasIslandPlacement.z],[-320,-560], 'reuse the original Daihe building site');
+  assert.deepEqual(point.position, [-320, -600]); assert.deepEqual(lohasIslandPlacement.arrival, point.position);
+  for(const side of [-1,1]){
+    const entrance=campusPoint(lohasIslandCampus,side*32,campusBoulevardOffset(lohasIslandCampus));
+    assert(nodeById.has(nearestRoadNode(...entrance)));
+    assert.deepEqual(nodeById.get(nearestRoadNode(...entrance)).point,entrance,'both campus entrances join the original outer boulevard');
+  }
   const route = findRoadRoute('0-0', nearestRoadNode(...point.position)); assert(route.length > 1);
   assert.deepEqual(nodeById.get(nearestRoadNode(...point.position)).point, point.position);
   for (let i = 1; i < route.length; i++) {

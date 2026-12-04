@@ -5,6 +5,8 @@ export type CenterCampus = {
   id: string; name: string; district: string;
   x: number; z: number; rotation: number;
   courtHalfWidth: number; parkingXs: readonly number[];
+  boulevardOffset?: number; signTitle?: string;
+  entryPaving?: 'tile' | 'asset';
 };
 
 // Deliberate game layout, independent of shop-generation seed and real geography.
@@ -20,6 +22,7 @@ export const centerCampuses: readonly CenterCampus[] = [
 export const CAMPUS_LANE_WIDTH = 12;
 export const CAMPUS_ARRIVAL_OFFSET = 40;
 export const CAMPUS_BOULEVARD_OFFSET = 64;
+export const campusBoulevardOffset = (site: CenterCampus) => site.boulevardOffset ?? CAMPUS_BOULEVARD_OFFSET;
 export function campusPoint(site: CenterCampus, x: number, z: number): Point {
   const c=Math.cos(site.rotation),s=Math.sin(site.rotation);
   const round=(value:number)=>Math.round(value*1e6)/1e6;
@@ -36,9 +39,11 @@ function bounds(site:CenterCampus,x:number,z:number,halfX:number,halfZ:number,ki
   return{x:wx,z:wz,halfX:halfX*c+halfZ*s,halfZ:halfZ*c+halfX*s,kind};
 }
 // Reserved landscape space is NOT a driving collider: keep street trees/shops out.
-export const campusReservations=centerCampuses.map(site=>bounds(site,0,27,site.courtHalfWidth+2,43,'campus-reservation'));
-export const campusFixtures=centerCampuses.flatMap(site=>[
+export const campusReservationFor = (site: CenterCampus) => bounds(site,0,27,site.courtHalfWidth+2,43,'campus-reservation');
+export const campusReservations=centerCampuses.map(campusReservationFor);
+export const campusFixturesFor = (site: CenterCampus) => [
   ...[-1,1].map(side=>({...bounds(site,side*(site.courtHalfWidth-3),14,1.4,2,'campus-planter'),height:2})),
   ...[-1,1].map(side=>({...bounds(site,side*20,18,1.4,.5,'campus-bench'),height:1})),
   {...bounds(site,-site.courtHalfWidth+1,54,1.5,.22,'campus-sign'),height:3.3},
-]);
+];
+export const campusFixtures=centerCampuses.flatMap(campusFixturesFor);

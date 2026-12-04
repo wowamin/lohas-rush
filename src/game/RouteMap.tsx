@@ -9,7 +9,7 @@ import {explorationStore} from '../stores/exploration';
 import {explorationLocations} from '../data/explorationLocations';
 import {explorationStatus} from '../exploration/types';
 import { centerCampuses, campusPoint } from '../data/centerCampuses';
-import { lohasIslandFacility } from '../data/lohasIsland';
+import { lohasIslandCampus, lohasIslandFacility, lohasIslandPlacement } from '../data/lohasIsland';
 
 const islandPoint = explorationLocations.find(location => location.facilityId === lohasIslandFacility.facilityId)!;
 
@@ -34,17 +34,18 @@ export function RouteMap() {
     {!collapsed && streetDistricts.filter(d => centerDistrictIds.includes(d.id)).map(d => <rect key={d.id} x={d.xs[0]} y={d.zs[0]} width={d.xs[d.xs.length - 1] - d.xs[0]} height={d.zs[d.zs.length - 1] - d.zs[0]} fill="#e3e9d7" stroke="#acbfaa" strokeWidth="2pt" vectorEffect="non-scaling-stroke" />)}
     {!collapsed && <rect x={river.x - river.halfWidth} y={-CITY_LIMIT} width={river.halfWidth * 2} height={CITY_LIMIT * 2} fill="#b3d4dd" />}
     {!collapsed && cityBlocks.map(block => <rect key={block.id} x={block.center[0] - block.lotWidth / 2} y={block.center[1] - block.lotDepth / 2} width={block.lotWidth} height={block.lotDepth} fill="#d9dfc7" />)}
-    {centerCampuses.map(site=>{
+    {[...centerCampuses,lohasIslandCampus].map(site=>{
+      const island=site.id===lohasIslandCampus.id;
       const corners=[[-site.courtHalfWidth,-16],[site.courtHalfWidth,-16],[site.courtHalfWidth,70],[-site.courtHalfWidth,70]].map(([x,z])=>campusPoint(site,x,z).join(',')).join(' ');
       const [px,pz]=campusPoint(site,0,58);
-      return <g key={site.id} data-map-campus={site.id}><polygon points={corners} fill="#e8dfc7" stroke="#a7b89a" strokeWidth=".6pt" vectorEffect="non-scaling-stroke"/><text x={px} y={pz} textAnchor="middle" fontSize={7*markerScale*mapScale} fill="#47725b">P</text></g>;
+      return <g key={site.id} data-map-campus={island?undefined:site.id} data-map-facility-campus={island?lohasIslandFacility.facilityId:undefined}><polygon points={corners} fill={island?'#d8e8e2':'#e8dfc7'} stroke={island?'#62b2c7':'#a7b89a'} strokeWidth=".6pt" vectorEffect="non-scaling-stroke"/><text x={px} y={pz} textAnchor="middle" fontSize={7*markerScale*mapScale} fill="#47725b">P</text></g>;
     })}
     {roads.map(road => { const a = nodeById.get(road.from)!.point, b = nodeById.get(road.to)!.point; return <line key={`${road.from}-${road.to}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={collapsed ? '#8fa99e' : '#bdcdbf'} strokeWidth={collapsed ? '5pt' : '2pt'} vectorEffect="non-scaling-stroke" />; })}
     {!completed && <polyline points={route} fill="none" stroke="#c59945" strokeWidth="3pt" vectorEffect="non-scaling-stroke" />}
     <g className="map-exploration-markers">{explorationLocations.map(location=>{
       const status=explorationStatus(journalEntries[location.id]),[px,pz]=location.position;
       const symbol=status==='undiscovered'?'?':status==='completed'?'✓':'◇';
-      if(location.id===islandPoint.id)return <g key={location.id} data-exploration-marker={location.id} data-exploration-status={status} data-map-facility={location.facilityId} aria-label={`${location.name}・${status==='completed'?'探索完成':status==='discovered'?'已發現':'未探索'}`} transform={`translate(${px} ${pz})`}>
+      if(location.id===islandPoint.id)return <g key={location.id} data-exploration-marker={location.id} data-exploration-status={status} data-map-facility={location.facilityId} aria-label={`${location.name}・${status==='completed'?'探索完成':status==='discovered'?'已發現':'未探索'}`} transform={`translate(${lohasIslandPlacement.x} ${lohasIslandPlacement.z})`}>
         <title>{location.name}・身心障礙日間作業設施</title>
         <path d="M0 0h0" fill="none" stroke="#386d58" strokeWidth="16pt" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         <path d="M0 0h0" fill="none" stroke={status==='completed'?'#769d7a':'#62b2c7'} strokeWidth="10pt" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
@@ -62,17 +63,24 @@ export function RouteMap() {
       </g>;
     })}
     {outside && <g className="parked-bus" transform={`translate(${busX} ${busZ}) scale(${markerScale * mapScale})`}><title>停駐巴士</title><rect x="-4" y="-6" width="8" height="12" rx="2" fill="#a68b55" stroke="white" strokeWidth="1.5" /></g>}
-    <g className="map-vehicle" transform={`translate(${x} ${z})`}><title>{outside ? '目前輪椅位置' : '目前車輛位置'}</title><circle className="map-vehicle-dot" r="5pt" fill="#e14343" stroke="white" strokeWidth="1pt" vectorEffect="non-scaling-stroke" />{/* A round line cap keeps the mobile dot at 10pt on screen as the map scales. */}<path className="map-vehicle-mobile-dot" d="M0 0h0" fill="none" stroke="#e14343" strokeWidth="10pt" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></g>
+    <g className="map-vehicle" transform={`translate(${x} ${z})`}><title>{outside ? '目前輪椅位置' : '目前車輛位置'}</title>{collapsed && <circle r="5pt" fill="#e14343" stroke="white" strokeWidth="1pt" vectorEffect="non-scaling-stroke" />}</g>
   </svg>
     {!collapsed && locations.map(location => <span
       key={location.id}
       className="map-center-label"
       style={{ left: `${location.position[0] < 0 ? 25 : location.position[0] > 0 ? 75 : 50}%`, top: `${(location.position[2] + extent) / (extent * 2) * 100}%` }}
     >{location.shortName}</span>)}
-    {!collapsed && <span className="map-island-label" data-map-label={lohasIslandFacility.facilityId} style={{
-      left: `${(islandPoint.position[0] + extent) / (extent * 2) * 100}%`,
-      top: `${(islandPoint.position[1] + extent) / (extent * 2) * 100}%`,
+    {!collapsed && <span className="map-island-label is-right" data-map-label={lohasIslandFacility.facilityId} style={{
+      left: `${(lohasIslandPlacement.x + extent) / (extent * 2) * 100}%`,
+      top: `${(lohasIslandPlacement.z + extent) / (extent * 2) * 100}%`,
     }}>樂活島</span>}
+    {!collapsed && <span className="map-current-location" data-map-current-location aria-label={outside ? '目前輪椅位置' : '目前車輛位置'} style={{
+      left: `${(x + extent) / (extent * 2) * 100}%`,
+      top: `${(z + extent) / (extent * 2) * 100}%`,
+    }}>
+      <span className="map-current-dot" />
+      <span className={`map-current-label${x > extent * .5 ? ' is-left' : ''}${z < -extent * .8 ? ' is-below' : ''}`}>目前位置</span>
+    </span>}
     </div>
     {!collapsed && <small>遊戲配置・非真實地理位置</small>}</section>;
 }

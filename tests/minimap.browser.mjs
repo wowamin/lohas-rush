@@ -30,13 +30,40 @@ try {
     assert.equal(await page.locator('.map-vehicle').getAttribute('transform'),before,'opening the map does not reset or move the car');
     const expanded=await map.boundingBox();assert(expanded.width>compact.right-compact.x);
     assert(expanded.x>=0&&expanded.y>=0&&expanded.x+expanded.width<=width+1&&expanded.y+expanded.height<=height+1);
+    const current=page.locator('[data-map-current-location]');
+    await expect(current.locator('.map-current-dot')).toBeVisible();await expect(current.locator('.map-current-label')).toBeVisible();await expect(current).toContainText('目前位置');
+    // Compare the rendered dot with the live SVG world-to-screen projection.
+    // This catches a fixed marker, the wrong world axes, and a shrinking dot.
+    const checkCurrentPosition=async()=>{
+      const position=await page.evaluate(()=>{
+        const dot=document.querySelector('.map-current-dot'),bounds=dot.getBoundingClientRect();
+        const point=new DOMPoint(0,0).matrixTransform(document.querySelector('.map-vehicle').getScreenCTM());
+        return{dx:bounds.x+bounds.width/2-point.x,dy:bounds.y+bounds.height/2-point.y,diameter:parseFloat(getComputedStyle(dot).width)};
+      });
+      assert(Math.abs(position.dx)<1&&Math.abs(position.dy)<1,JSON.stringify(position));
+      assert(Math.abs(position.diameter-40/3)<.1,'current-location dot stays 10pt at every viewport');
+    };
+    await checkCurrentPosition();
     await page.screenshot({path:`.test-artifacts/minimap/${name}-expanded.png`});
+    await toggle.evaluate(button=>button.blur());
+    const start=before.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/g).map(Number);
+    await page.keyboard.down('w');
+    await expect.poll(async()=>{
+      const now=(await page.locator('.map-vehicle').getAttribute('transform')).match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/g).map(Number);
+      return Math.hypot(now[0]-start[0],now[1]-start[1]);
+    },{timeout:20000}).toBeGreaterThan(10);
+    await page.keyboard.up('w');await page.keyboard.down('Space');
+    await expect.poll(()=>page.locator('.speed-panel strong').innerText().then(Number),{timeout:15000}).toBe(0);
+    await page.keyboard.up('Space');await checkCurrentPosition();
+    await page.screenshot({path:`.test-artifacts/minimap/${name}-moved.png`});
+    await page.keyboard.press('r');
+    await expect(page.locator('.map-vehicle')).toHaveAttribute('transform',before);await checkCurrentPosition();
     await toggle.click();await expect(map).toHaveClass(/is-collapsed/);
     await toggle.focus();await page.keyboard.press('Enter');await expect(map).not.toHaveClass(/is-collapsed/);
     await page.keyboard.press('Space');await expect(map).toHaveClass(/is-collapsed/);
     await page.reload();await dismissDrivingGuide(page);await expect(map).toHaveClass(/is-collapsed/);
-    assert.deepEqual(errors,[]);results.push({name,width,height,defaultCompact:true,clickAnywhere:true,keyboard:true,reloadCompact:true,noControlOverlap:true});
-    await page.close();console.log(`PASS: ${name} compact corner GPS, full-map click/tap, keyboard, reload default and control clearance.`);
+    assert.deepEqual(errors,[]);results.push({name,width,height,defaultCompact:true,clickAnywhere:true,keyboard:true,reloadCompact:true,noControlOverlap:true,currentLocation10pt:true,currentLocationTracksDrivingAndReset:true});
+    await page.close();console.log(`PASS: ${name} compact/expanded GPS, fixed 10pt current location, live driving/reset tracking, keyboard, reload and control clearance.`);
   }
   await writeFile('.test-artifacts/minimap/validation.json',JSON.stringify({passed:true,results},null,2));
 } finally {await browser.close();}

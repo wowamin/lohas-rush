@@ -2,6 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dismissDrivingGuide } from './browser-support.mjs';
+import { lohasIslandPlacement } from '../src/data/lohasIsland.ts';
 
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:5228/?quality=low';
 const folder = '.test-artifacts/lohas-island'; await mkdir(folder, { recursive: true });
@@ -58,7 +59,7 @@ try {
       meshes: meshes.length, labels: model.getObjectByName('lohas-island-signage').material.map.userData.labels,
       rearStatus: model.userData.rearStatus, interior: model.userData.interior };
   });
-  assert.deepEqual(report.model.position, [-93, 0, 83]); assert.equal(report.model.rotation, Math.PI);
+  assert.deepEqual(report.model.position, [lohasIslandPlacement.x, 0, lohasIslandPlacement.z]); assert.equal(report.model.rotation, lohasIslandPlacement.rotation);
   assert.deepEqual(report.model.labels, ['漁光里活動中心', '樂活島']); assert.equal(report.model.uniqueInstanceGeometries, 1);
   assert.equal(report.model.interior, false); assert.equal(report.model.rearStatus, 'estimated');
   await page.locator('#island-review').screenshot({ path: `${folder}/three-views.png` });
@@ -70,7 +71,7 @@ try {
     const { lohasIslandPlacement } = await import('/src/data/lohasIsland.ts');
     const start = useGame.getState(), goal = lohasIslandPlacement.arrival;
     const points = findRoadRoute(nearestRoadNode(start.x, start.z), nearestRoadNode(...goal));
-    const held = new Set(), began = performance.now(); let index = 1, lastLog = 0;
+    const held = new Set(), began = performance.now(); let index = 1, lastLog = 0, stalledSince = 0, recoveries = 0;
     const key = (code, down) => { if (held.has(code) === down) return; down ? held.add(code) : held.delete(code); window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code, bubbles: true, cancelable: true })); };
     try {
       while (performance.now() - began < 300000) {
@@ -80,7 +81,25 @@ try {
         const target = points[index], desired = Math.atan2(-(target[0] - s.x), -(target[1] - s.z));
         // Store telemetry is km/h, not the physics ref's m/s.
         const error = Math.atan2(Math.sin(desired - s.angle), Math.cos(desired - s.angle)), targetSpeed = Math.abs(error) > .6 ? 12 : 28;
-        key('KeyA', error > .09); key('KeyD', error < -.09); key('KeyW', s.speed < targetSpeed); key('Space', s.speed > targetSpeed + 1.5);
+        // Reuse the full-route driver's distance-based correction. A fixed
+        // angular deadband permits several metres of drift on long straights.
+        const threshold = Math.min(.07, 1 / Math.max(1, Math.hypot(target[0] - s.x, target[1] - s.z)));
+        if (s.speed === 0 && held.has('KeyW')) {
+          if (!stalledSince) stalledSince = performance.now();
+          if (performance.now() - stalledSince > 1500) {
+            if (++recoveries > 6) return { arrived: false, reason: 'too many collision recoveries', pose: [s.x, s.z], index };
+            for (const code of ['KeyW','KeyA','KeyD','Space']) key(code, false);
+            key('KeyS', true); const reverseStart = performance.now(); let backedUp = 0;
+            while (performance.now() - reverseStart < 15000 && backedUp < 2) {
+              await new Promise(resolve => setTimeout(resolve, 50)); const next = useGame.getState();
+              backedUp = (next.x - s.x) * Math.sin(s.angle) + (next.z - s.z) * Math.cos(s.angle);
+            }
+            key('KeyS', false); stalledSince = 0;
+            if (backedUp < 2) return { arrived: false, reason: 'reverse could not clear obstacle', index };
+            continue;
+          }
+        } else stalledSince = 0;
+        key('KeyA', error > threshold); key('KeyD', error < -threshold); key('KeyW', s.speed < targetSpeed); key('Space', s.speed > targetSpeed + 1.5);
         if (performance.now() - lastLog > 15000) { console.log(`ISLAND: driving ${s.x.toFixed(1)},${s.z.toFixed(1)}, waypoint ${index}/${points.length}, speed ${s.speed.toFixed(1)}`); lastLog = performance.now(); }
         await new Promise(resolve => setTimeout(resolve, 40));
       }
@@ -124,15 +143,17 @@ try {
   report.collision = await page.evaluate(async () => {
     const { useGame } = await import('/src/stores/game.ts'); const { collides, CAR_RADIUS } = await import('/src/game/collision/collisionSystem.ts');
     const { obstacles } = await import('/src/data/city.ts');
+    const { lohasIslandPoint } = await import('/src/data/lohasIsland.ts');
+    const target = lohasIslandPoint(7, 0), steps = lohasIslandPoint(7, 8.6);
     const held = new Set(), began = performance.now(), start = useGame.getState(); let blocked = false;
     const key = (code, down) => { if (held.has(code) === down) return; down ? held.add(code) : held.delete(code); window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code, bubbles: true, cancelable: true })); };
     try {
-      while (performance.now() - began < 25000) {
-        const s = useGame.getState(), desired = Math.atan2(-(-100 - s.x), -(83 - s.z));
+      while (performance.now() - began < 45000) {
+        const s = useGame.getState(), desired = Math.atan2(-(target[0] - s.x), -(target[1] - s.z));
         const error = Math.atan2(Math.sin(desired - s.angle), Math.cos(desired - s.angle));
         key('KeyA', error > .08); key('KeyD', error < -.08); key('KeyW', s.speed < 10); key('Space', s.speed > 12);
         if (collides(s.x, s.z)) throw new Error('Vehicle entered a building/fixture collider');
-        if (Math.hypot(s.x - start.x, s.z - start.z) > 3 && s.speed === 0 && s.z > 69) { blocked = true; break; }
+        if (Math.hypot(s.x - start.x, s.z - start.z) > 3 && s.speed === 0 && Math.hypot(s.x - steps[0], s.z - steps[1]) < 8) { blocked = true; break; }
         await new Promise(resolve => setTimeout(resolve, 50));
       }
       const s = useGame.getState(), nextX = s.x - Math.sin(s.angle) * .3, nextZ = s.z - Math.cos(s.angle) * .3;
