@@ -4,9 +4,10 @@ import { dismissDrivingGuide } from '../tests/browser-support.mjs';
 
 const label = process.argv[2] || 'after';
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:5173/';
+const hardware=process.env.TEST_WEBGL_BACKEND==='hardware';
 await mkdir('.test-artifacts/rendering', { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true,
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  args: hardware?[]:['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 try {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   const errors = [];
@@ -51,9 +52,10 @@ try {
         jsHeapBytes:performance.memory?.usedJSHeapSize ?? null,
         gpu:extension?context.getParameter(extension.UNMASKED_RENDERER_WEBGL):'unavailable',
         hardwareGPUBytes:null,environment:window.__LOHAS_RENDERING__?.environment ?? 'original',
-        note:'Headless Chrome SwiftShader is a software renderer, not an RTX 3050 benchmark. JS heap is not GPU memory.' };
+        note:'Renderer is recorded above. Headless timing is not physical-device validation; JS heap is not GPU memory.' };
     }, quality);
     samples.push(result);
+    if(hardware&&/SwiftShader|llvmpipe|software/i.test(result.gpu))throw new Error('Hardware benchmark unexpectedly used a software renderer');
     await page.screenshot({ path:`.test-artifacts/rendering/${label}-${quality}.png` });
     console.log(JSON.stringify(result));
   }

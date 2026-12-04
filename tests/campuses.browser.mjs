@@ -2,6 +2,7 @@ import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {dismissDrivingGuide,dismissOrientationNotice} from './browser-support.mjs';
+import {worldMap} from '../src/data/geography/tainanWorld.ts';
 
 const folder='.test-artifacts/campuses';await mkdir(folder,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,args:process.env.TEST_WEBGL_BACKEND==='hardware'?[]:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -14,7 +15,7 @@ try{
   await expect(page.locator('[data-map-campus]')).toHaveCount(5);
   await expect(page.locator('.route-map')).toHaveClass(/is-collapsed/);
   await page.getByRole('button',{name:'展開完整 GPS 地圖'}).click();
-  await expect(page.locator('.route-map svg')).toHaveAttribute('viewBox','-722 -722 1444 1444');
+  await expect(page.locator('.route-map svg')).toHaveAttribute('viewBox',`${worldMap.minX} ${worldMap.minZ} ${worldMap.size} ${worldMap.size}`);
   const sites=await page.evaluate(async()=>{
     const {_roots}=await import('/node_modules/.vite/deps/@react-three_fiber.js');
     const {centerCampuses,campusPoint}=await import('/src/data/centerCampuses.ts');

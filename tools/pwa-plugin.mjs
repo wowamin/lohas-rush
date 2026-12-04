@@ -21,7 +21,7 @@ export function pwaPlugin() {
         for (const entry of readdirSync(directory, { withFileTypes: true }).sort((a,b) => a.name.localeCompare(b.name))) {
           const name = prefix + entry.name, absolute = join(directory, entry.name);
           if (entry.isDirectory()) walk(absolute, name + '/');
-          else if ((/\.(glb|hdr|webp|ktx2)$/.test(name) || name.startsWith('assets/draco/') || name.startsWith('icons/') || name === 'manifest.webmanifest') &&
+          else if ((/\.(glb|hdr|webp|ktx2)$/.test(name) || name.startsWith('data/tainan/') || name.startsWith('assets/draco/') || name.startsWith('icons/') || name === 'manifest.webmanifest') &&
             !['lohas_building_reference.glb','grandma_wheelchair.glb','grandpa_wheelchair.glb','assets/models/lohas_service_van.glb'].includes(name)) {
             files.push(name); hash.update(name).update(readFileSync(absolute));
           }

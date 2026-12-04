@@ -1,4 +1,5 @@
 import { CITY_LIMIT, obstacles, type Obstacle } from '../../data/city.ts';
+import { insideOpenedArea } from '../../data/geography/tainanWorld.ts';
 import type { VehicleState } from './drivingPhysics.ts';
 import { BOARDING_RADIUS } from './wheelchairController.ts';
 import { cabinWheelchairPosition, groundWheelchairPosition } from './transferPath.ts';
@@ -64,7 +65,8 @@ export function transferAreaClear(vehicle: Pick<VehicleState,'x'|'z'|'angle'>, b
   return [{x:0,z:3.9,width:2.35,depth:2.1},{x:-1.65,z:.75,width:.55,depth:2.25},{x:1.7,z:.75,width:.65,depth:2.25}].every(rect=>{
     const center={x:vehicle.x+right.x*rect.x+rear.x*rect.z,z:vehicle.z+right.z*rect.x+rear.z*rect.z};
     for(const a of [-1,1])for(const b of [-1,1]) {
-      if(Math.abs(center.x+a*right.x*rect.width+b*rear.x*rect.depth)>limit || Math.abs(center.z+a*right.z*rect.width+b*rear.z*rect.depth)>limit)return false;
+      const x=center.x+a*right.x*rect.width+b*rear.x*rect.depth,z=center.z+a*right.z*rect.width+b*rear.z*rect.depth;
+      if(limit===CITY_LIMIT?!insideOpenedArea(x,z):Math.abs(x)>limit||Math.abs(z)>limit)return false;
     }
     return !blockers.some(box=>axes.every(axis=>{
       const distance=Math.abs((box.x-center.x)*axis.x+(box.z-center.z)*axis.z);

@@ -221,7 +221,7 @@ test('all candidate lots in different center districts meet the physical separat
 });
 
 test('outer grid districts form connected blocks, frontage nodes, T and cross intersections', () => {
-  assert.equal(cityBlocks.length, 96);
+  assert.equal(cityBlocks.length, 116);
   assert.equal(streetDistricts.length, 7);
   assert.ok(streetJunctions.some(junction => junction.kind === 'cross'));
   assert.ok(streetJunctions.some(junction => junction.kind === 'tee'));

@@ -11,17 +11,17 @@ export type CenterCampus = {
 
 // Deliberate game layout, independent of shop-generation seed and real geography.
 // User's numbered map: northwest, northeast, southwest, southeast, south.
-// Local +Z faces the forecourt; the district perimeter is 64 m in front.
+// Local +Z faces the forecourt; the district frontage road is 96 m in front.
 export const centerCampuses: readonly CenterCampus[] = [
-  { id: 'daihe', name: '大和', district: 'northwest', x: -308, z: -228, rotation: 0, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
-  { id: 'annan', name: '安南', district: 'northeast', x: 308, z: -228, rotation: 0, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
+  { id: 'daihe', name: '大和', district: 'northwest', x: -308, z: -228, rotation: 0, courtHalfWidth: 46, parkingXs: [-21,-14,14,21] },
+  { id: 'annan', name: '安南', district: 'northeast', x: 308, z: -228, rotation: 0, courtHalfWidth: 46, parkingXs: [-21,-14,14,21] },
   { id: 'longshan', name: '七股龍山', district: 'southwest', x: -308, z: 196, rotation: 0, courtHalfWidth: 46, parkingXs: [-22,-14,-6,6,14,22] },
   { id: 'yihe', name: '七股義合', district: 'southeast', x: 308, z: 196, rotation: 0, courtHalfWidth: 46, parkingXs: [-22,-14,-6,6,14,22] },
-  { id: 'xinying', name: '新營', district: 'far-south', x: 0, z: 356, rotation: 0, courtHalfWidth: 40, parkingXs: [-21,-14,14,21] },
+  { id: 'xinying', name: '新營', district: 'far-south', x: 0, z: 356, rotation: 0, courtHalfWidth: 46, parkingXs: [-21,-14,14,21] },
 ];
 export const CAMPUS_LANE_WIDTH = 12;
 export const CAMPUS_ARRIVAL_OFFSET = 40;
-export const CAMPUS_BOULEVARD_OFFSET = 64;
+export const CAMPUS_BOULEVARD_OFFSET = 96;
 export const campusBoulevardOffset = (site: CenterCampus) => site.boulevardOffset ?? CAMPUS_BOULEVARD_OFFSET;
 export function campusPoint(site: CenterCampus, x: number, z: number): Point {
   const c=Math.cos(site.rotation),s=Math.sin(site.rotation);

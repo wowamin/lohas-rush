@@ -7,6 +7,7 @@ import { serializeJourney, newJourney } from '../src/progress/persistence.ts';
 import { dismissDrivingGuide } from './browser-support.mjs';
 
 const root = resolve('dist');
+const hardware=process.env.TEST_WEBGL_BACKEND==='hardware';
 await stat(resolve(root, 'sw.js')); // Always test the production build, never a dev worker.
 await mkdir('.test-artifacts/pwa', { recursive: true });
 const mounts = ['/lohas-rush/', '/fail/', '/'];
@@ -31,7 +32,7 @@ const contexts = new Set();
 const launchContext = async options => {
   // Chrome intentionally disallows installation in Playwright's incognito contexts.
   const profile = await mkdtemp(resolve('.test-artifacts/pwa/profile-'));
-  const context = await chromium.launchPersistentContext(profile, { channel: 'chrome', headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'], ...options });
+  const context = await chromium.launchPersistentContext(profile, { channel: 'chrome', headless: true, args: hardware?[]:['--use-angle=swiftshader', '--enable-unsafe-swiftshader'], ...options });
   contexts.add(context); context.on('close', () => contexts.delete(context)); return context;
 };
 const snapshot = serializeJourney({ ...newJourney(), missionIndex: 2, vehicle: { x: 0, z: 40, angle: 0 } }, Date.now());
@@ -110,6 +111,17 @@ try {
     await page.reload();
     await page.locator('main[data-loading-state="ready"]').waitFor({timeout:30000});
     await dismissDrivingGuide(page);
+    if(hardware){
+      const renderer=await page.evaluate(()=>{const gl=document.querySelector('canvas').getContext('webgl2'),ext=gl.getExtension('WEBGL_debug_renderer_info');return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);});
+      assert(!/SwiftShader|llvmpipe|software/i.test(renderer),renderer);
+    }
+    const geography=await page.evaluate(async()=>Promise.all(['boundary.geojson','sources.json'].map(async name=>{
+      const response=await fetch(new URL(`data/tainan/${name}`,document.baseURI));return{ok:response.ok,data:await response.json()};
+    })));
+    assert(geography.every(file=>file.ok),'Tainan geography remains available without network');
+    assert.equal(geography[0].data.features[0].geometry.type,'MultiPolygon');
+    assert.equal(geography[0].data.features[0].properties.confirmationStatus,'official-boundary-verified');
+    assert.equal(geography[1].data.licenseUrl,'https://data.gov.tw/license');
     await expect(page.locator('.route-stop.visited')).toHaveCount(2);
     await expect(page.locator('.passenger-status strong')).toHaveText('兩位乘客在車內');
     await expect(page.locator('.speed-panel strong')).toHaveText('00');

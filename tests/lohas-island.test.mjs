@@ -33,8 +33,8 @@ test('one existing day-work facility maps to one building and mission, with sour
 });
 
 test('the existing street reaches a clear interaction/parking area, while walls, stairs and reused tree trunks block vehicles', () => {
-  assert.deepEqual([lohasIslandPlacement.x,lohasIslandPlacement.z],[-320,-560], 'reuse the original Daihe building site');
-  assert.deepEqual(point.position, [-320, -600]); assert.deepEqual(lohasIslandPlacement.arrival, point.position);
+  assert.deepEqual([lohasIslandPlacement.x,lohasIslandPlacement.z],[-1080,900], 'southwest coastal game site');
+  assert.deepEqual(point.position, [-1080, 940]); assert.deepEqual(lohasIslandPlacement.arrival, point.position);
   for(const side of [-1,1]){
     const entrance=campusPoint(lohasIslandCampus,side*32,campusBoulevardOffset(lohasIslandCampus));
     assert(nodeById.has(nearestRoadNode(...entrance)));

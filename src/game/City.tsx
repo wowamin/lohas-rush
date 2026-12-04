@@ -18,12 +18,14 @@ import { CenterCampuses } from './CenterCampuses';
 import { NearbyWorldLabels } from './NearbyWorldLabels';
 import { CenterInteriorEntrances } from './CenterInteriorEntrances';
 import { LohasIslandBuilding, LohasIslandEntrance } from './LohasIslandBuilding';
+import { TainanEnvironment } from './geography/TainanEnvironment';
 export function City({ onExplore }: { onExplore: () => void }) {
   const [hiddenShops, setHiddenShops] = useState<ReadonlySet<string>>(new Set());
   const mission = useGame(s => s.missionIndex);
   const completed = useGame(s => s.completed);
   return <>
     <Lighting />
+    <TainanEnvironment />
     <StaticScenery hiddenShops={hiddenShops} />
     <CenterCampuses />
     <HeadquartersBuilding />

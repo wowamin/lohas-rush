@@ -71,10 +71,12 @@ try {
     const { lohasIslandPlacement } = await import('/src/data/lohasIsland.ts');
     const start = useGame.getState(), goal = lohasIslandPlacement.arrival;
     const points = findRoadRoute(nearestRoadNode(start.x, start.z), nearestRoadNode(...goal));
+    const routeLength=points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p[0]-points[i][0],p[1]-points[i][1]),0);
+    const travelBudget=Math.max(300000,routeLength/5*1000+90000);
     const held = new Set(), began = performance.now(); let index = 1, lastLog = 0, stalledSince = 0, recoveries = 0;
     const key = (code, down) => { if (held.has(code) === down) return; down ? held.add(code) : held.delete(code); window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code, bubbles: true, cancelable: true })); };
     try {
-      while (performance.now() - began < 300000) {
+      while (performance.now() - began < travelBudget) {
         const s = useGame.getState(), distance = Math.hypot(s.x - goal[0], s.z - goal[1]);
         if (distance < 4.5) return { arrived: true, seconds: (performance.now() - began) / 1000, distance, pose: [s.x, s.z] };
         while (index < points.length - 1 && Math.hypot(s.x - points[index][0], s.z - points[index][1]) < 3) index++;

@@ -23,7 +23,9 @@ export function Lighting() {
     gl.toneMapping = THREE.ACESFilmicToneMapping;
     gl.toneMappingExposure = .94;
     gl.shadowMap.enabled = profile.shadows; gl.shadowMap.type = THREE.PCFSoftShadowMap;
-    if(camera instanceof THREE.PerspectiveCamera){camera.far=profile.far;camera.updateProjectionMatrix();}
+    // Only the low-poly environment uses this distance. City/vegetation culling
+    // and the existing local shadow camera retain their original budgets.
+    if(camera instanceof THREE.PerspectiveCamera){camera.far=12000;camera.updateProjectionMatrix();}
     const light=sun.current;
     if(light){light.shadow.map?.dispose();light.shadow.map=null;light.shadow.needsUpdate=true;}
     gl.shadowMap.needsUpdate=true;

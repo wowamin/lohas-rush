@@ -1,5 +1,6 @@
 import type { Point } from './roadNetwork.ts';
 import { campusFixturesFor, campusPoint, campusReservationFor, CAMPUS_ARRIVAL_OFFSET, type CenterCampus } from './centerCampuses.ts';
+import { islandSite } from './geography/tainanWorld.ts';
 
 // Public institutional information; game placement is deliberately independent
 // of the postal address. No geocoding or surveyed dimensions are available.
@@ -32,11 +33,10 @@ export type LohasIslandDimensions = { width: number; depth: number; height: numb
 export const lohasIslandDimensions: LohasIslandDimensions = { width: 22, depth: 14, height: 12 };
 export const lohasIslandAsset = { assetId: lohasIslandFacility.assetId, glbUrl: null as string | null };
 
-// The former Daihe site from the user's original map. Reuse its forecourt and
-// two-ended outer-boulevard approach without adding a sixth daycare mission.
+// Southwest coastal game placement; not a geocoded institutional location.
 export const lohasIslandCampus: CenterCampus = {
-  id: 'lohas-island', name: '樂活島', signTitle: '樂活島日間作業', district: 'outer-northwest',
-  x: -320, z: -560, rotation: Math.PI, boulevardOffset: 80,
+  id: 'lohas-island', name: '樂活島', signTitle: '樂活島日間作業', district: 'southwest-coast',
+  ...islandSite,
   courtHalfWidth: 40, parkingXs: [-21, -14, 14, 21], entryPaving: 'asset',
 };
 export const lohasIslandPlacement = { x: lohasIslandCampus.x, z: lohasIslandCampus.z, rotation: lohasIslandCampus.rotation, arrival: campusPoint(lohasIslandCampus, 0, CAMPUS_ARRIVAL_OFFSET) };

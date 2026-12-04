@@ -1,0 +1,172 @@
+{
+  "checkedAt": "2026-12-04",
+  "scenario": "same stationary spawn camera; 1920x1080; manual low/medium/high; headless Chrome; 2s warmup, ~3s sample",
+  "before": {
+    "label": "tainan-hardware-before",
+    "samples": [
+      {
+        "quality": "low",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "sampledFrames": 181,
+        "fps": 60.22092094750484,
+        "frameMsP95": 16.800000000000182,
+        "drawCalls": 200,
+        "triangles": 268032,
+        "geometries": 156,
+        "textures": 13,
+        "beautyDrawCalls": 200,
+        "shadowDrawCalls": 0,
+        "jsHeapBytes": 100394002,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardwareGPUBytes": null,
+        "environment": "ready",
+        "note": "Renderer is recorded above. Headless timing is not physical-device validation; JS heap is not GPU memory."
+      },
+      {
+        "quality": "medium",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "sampledFrames": 181,
+        "fps": 60.24497403789822,
+        "frameMsP95": 16.80000000000109,
+        "drawCalls": 358,
+        "triangles": 570008,
+        "geometries": 161,
+        "textures": 32,
+        "beautyDrawCalls": 262,
+        "shadowDrawCalls": 96,
+        "jsHeapBytes": 94495281,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardwareGPUBytes": null,
+        "environment": "ready",
+        "note": "Renderer is recorded above. Headless timing is not physical-device validation; JS heap is not GPU memory."
+      },
+      {
+        "quality": "high",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "sampledFrames": 181,
+        "fps": 60.184877302593804,
+        "frameMsP95": 16.899999999997817,
+        "drawCalls": 440,
+        "triangles": 627177,
+        "geometries": 170,
+        "textures": 40,
+        "beautyDrawCalls": 341,
+        "shadowDrawCalls": 99,
+        "jsHeapBytes": 84877319,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardwareGPUBytes": null,
+        "environment": "ready",
+        "note": "Renderer is recorded above. Headless timing is not physical-device validation; JS heap is not GPU memory."
+      }
+    ],
+    "errors": []
+  },
+  "after": {
+    "label": "tainan-hardware-after",
+    "samples": [
+      {
+        "quality": "low",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "sampledFrames": 181,
+        "fps": 60.055078137782644,
+        "frameMsP95": 16.899999999999636,
+        "drawCalls": 209,
+        "triangles": 283520,
+        "geometries": 161,
+        "textures": 13,
+        "beautyDrawCalls": 209,
+        "shadowDrawCalls": 0,
+        "jsHeapBytes": 104107373,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardwareGPUBytes": null,
+        "environment": "ready",
+        "note": "Renderer is recorded above. Headless timing is not physical-device validation; JS heap is not GPU memory."
+      },
+      {
+        "quality": "medium",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "sampledFrames": 181,
+        "fps": 60.11291929579601,
+        "frameMsP95": 16.80000000000109,
+        "drawCalls": 364,
+        "triangles": 585448,
+        "geometries": 166,
+        "textures": 32,
+        "beautyDrawCalls": 268,
+        "shadowDrawCalls": 96,
+        "jsHeapBytes": 99091051,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardwareGPUBytes": null,
+        "environment": "ready",
+        "note": "Renderer is recorded above. Headless timing is not physical-device validation; JS heap is not GPU memory."
+      },
+      {
+        "quality": "high",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "sampledFrames": 181,
+        "fps": 60.08298755180779,
+        "frameMsP95": 16.900000000001455,
+        "drawCalls": 427,
+        "triangles": 632012,
+        "geometries": 166,
+        "textures": 32,
+        "beautyDrawCalls": 328,
+        "shadowDrawCalls": 99,
+        "jsHeapBytes": 88180823,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardwareGPUBytes": null,
+        "environment": "ready",
+        "note": "Renderer is recorded above. Headless timing is not physical-device validation; JS heap is not GPU memory."
+      }
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "60 Hz timing ceiling",
+    "dynamic asset residency",
+    "not physical-mobile or full-route FPS validation",
+    "GPU VRAM not measured"
+  ]
+}

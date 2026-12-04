@@ -2,6 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dismissDrivingGuide } from './browser-support.mjs';
+import {worldMap} from '../src/data/geography/tainanWorld.ts';
 
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:5210/?quality=low';
 await mkdir('.test-artifacts/minimap', { recursive: true });
@@ -26,12 +27,12 @@ try {
     const x=compact.x+(compact.right-compact.x)/2,y=compact.y+(compact.bottom-compact.y)*.75;
     if(touch)await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);
     await expect(map).not.toHaveClass(/is-collapsed/);await expect(toggle).toHaveAttribute('aria-expanded','true');
-    await expect(page.locator('.route-map svg')).toHaveAttribute('viewBox','-722 -722 1444 1444');
+    await expect(page.locator('.route-map svg')).toHaveAttribute('viewBox',`${worldMap.minX} ${worldMap.minZ} ${worldMap.size} ${worldMap.size}`);
     assert.equal(await page.locator('.map-vehicle').getAttribute('transform'),before,'opening the map does not reset or move the car');
     const expanded=await map.boundingBox();assert(expanded.width>compact.right-compact.x);
     assert(expanded.x>=0&&expanded.y>=0&&expanded.x+expanded.width<=width+1&&expanded.y+expanded.height<=height+1);
     const current=page.locator('[data-map-current-location]');
-    await expect(current.locator('.map-current-dot')).toBeVisible();await expect(current.locator('.map-current-label')).toBeVisible();await expect(current).toContainText('目前位置');
+    await expect(current.locator('.map-current-dot')).toBeVisible();await expect(current.locator('.map-current-label')).toHaveCount(0);await expect(current).not.toContainText('目前位置');
     // Compare the rendered dot with the live SVG world-to-screen projection.
     // This catches a fixed marker, the wrong world axes, and a shrinking dot.
     const checkCurrentPosition=async()=>{

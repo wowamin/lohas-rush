@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Box3} from 'three';
 import {centerCampuses,campusPoint,campusArrivalNode,campusReservations,CAMPUS_BOULEVARD_OFFSET} from '../src/data/centerCampuses.ts';
 import {locations,obstacles,streetFurniture} from '../src/data/city.ts';
-import {roads,nodeById,roadNodes,findRoadRoute,CITY_LIMIT} from '../src/data/roadNetwork.ts';
+import {roads,nodeById,roadNodes,cityBlocks,findRoadRoute,CITY_LIMIT} from '../src/data/roadNetwork.ts';
 import {collides} from '../src/game/collision/collisionSystem.ts';
 import {transferAreaClear} from '../src/game/vehicle/passengerTransfer.ts';
 import {wheelchairCollides} from '../src/game/vehicle/wheelchairController.ts';
@@ -12,11 +12,18 @@ import {disposeModels} from '../src/game/assets/GameAssets.ts';
 
 test('five campuses have navigable two-ended loops, clear parking, and distinct reserved land',()=>{
   assert.deepEqual(centerCampuses.map(s=>s.id),locations.map(l=>l.id));
+  assert.equal(new Set(centerCampuses.map(s=>s.courtHalfWidth)).size,1,'all campuses share the same plot width');
   assert.equal(new Set(roadNodes.map(n=>n.id)).size,roadNodes.length);
   assert.equal(new Set(roadNodes.map(n=>n.point.join(','))).size,roadNodes.length);
   for(const site of centerCampuses){
     const location=locations.find(l=>l.id===site.id);
     assert.deepEqual(nodeById.get(campusArrivalNode(site)).point,location.arrival);
+    for(const point of [[site.x-64,site.z],[site.x+64,site.z],[site.x,site.z-64],campusPoint(site,0,CAMPUS_BOULEVARD_OFFSET)]){
+      assert(roadNodes.some(node=>node.point[0]===point[0]&&node.point[1]===point[1]),`${site.id} shares the same connected district perimeter`);
+    }
+    const frontageLots=cityBlocks.filter(block=>block.district===site.district&&nodeById.has(block.lot.roadNode));
+    assert(frontageLots.some(block=>block.lot.arrival[1]===site.z-64),`${site.id} has shops facing its rear street`);
+    assert(frontageLots.some(block=>block.lot.arrival[1]===site.z+CAMPUS_BOULEVARD_OFFSET),`${site.id} has shops facing its frontage street`);
     assert(findRoadRoute('0-0',location.roadNode).length>1);
     for(const side of [-1,1]){
       const point=campusPoint(site,side*32,CAMPUS_BOULEVARD_OFFSET);

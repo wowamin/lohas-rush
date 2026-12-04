@@ -3,6 +3,7 @@ import type { Building } from './city.ts';
 import { centerCampuses, campusPoint, campusArrivalNode, campusBoulevardOffset, CAMPUS_ARRIVAL_OFFSET, CAMPUS_LANE_WIDTH } from './centerCampuses.ts';
 import { streetNodes } from './streetGrid.ts';
 import { lohasIslandCampus } from './lohasIsland.ts';
+import { coastalAccess, coastalFrontage } from './geography/tainanWorld.ts';
 
 export const ORIGINAL_CITY_LIMIT = 448;
 export const PREVIOUS_CITY_LIMIT = ORIGINAL_CITY_LIMIT * Math.sqrt(1.30);
@@ -34,7 +35,7 @@ avenue([[480, 480], [100, 480], [80, 480], [0, 480], [-480, 480]]);
 avenue([[-480, 480], [-480, 0], [-480, -480]]);
 for (const [from, x, z] of [
   ['artery-west-mid', -480, 0], ['artery-east-mid', 480, 0],
-  ['artery-west-top', -212, -480], ['far-south-2-4', 0, 480],
+  ['artery-west-top', -212, -480], ['far-south-2-5', 0, 480],
 ] as const) expansionRoads.push({ from, to: node(x, z), width: 12, kind: 'street' });
 
 // Keep boulevard joins explicit, including any future outer campus placement.
@@ -54,6 +55,9 @@ avenue([[480,0],[OUTER_AVENUE,0]]);
 avenue([[0,-480],[0,-OUTER_AVENUE]]);
 avenue([[0,480],[0,OUTER_AVENUE]]);
 expansionRoads.push({from:'1-20',to:node(0,-480),width:12,kind:'street'});
+// One authored coastal connector; no real Tainan streets are imported.
+avenue(coastalAccess);
+avenue(coastalFrontage);
 for(const site of campuses){
   node(...campusPoint(site,0,CAMPUS_ARRIVAL_OFFSET),campusArrivalNode(site));
   const frontage=campusBoulevardOffset(site);
