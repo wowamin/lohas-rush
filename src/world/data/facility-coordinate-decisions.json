@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-07",
+  "decisions": [
+    {
+      "facilityId": "yongchun-home-care",
+      "address": "臺南市南區永春街9號",
+      "source": "user-message",
+      "evidence": "使用者回覆：以官網的永春街地址為準",
+      "providedCoordinateDisposition": "rejected-address-mismatch",
+      "note": "座標表第4列是金華路一段84巷5號，不用於此據點；不從基金會同門牌紀錄逕自借用座標或合併建築。"
+    },
+    {
+      "facilityId": "foundation-south",
+      "name": "財團法人樂活基金會溪南辦公室",
+      "address": "臺南市安南區海佃路四段17號",
+      "phone": "06-2651319",
+      "fax": "06-2651310",
+      "source": "user-message",
+      "evidence": "使用者提供溪南辦公室名稱、電話、傳真及海佃路四段17號地址",
+      "providedCoordinateDisposition": "old-address-not-current-office",
+      "note": "座標表第2列永春街9號保留原始來源，不作現行溪南辦公室定位；海佃路17號與安南日照同門牌，實際共棟、辦公室座標及入口仍待確認。"
+    }
+  ]
+}

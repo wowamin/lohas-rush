@@ -1,10 +1,11 @@
 import { boundaryMetres, boundarySource } from './tainanBoundary.ts';
+import { tm2ToWorld } from '../../world/geo/geoProjection.ts';
+export { geographyTransform } from '../../world/data/worldConfig.ts';
 export { boundarySource };
 export type WorldPoint = [number, number];
 // An authored game anchor in the southwest plain, NOT a facility coordinate.
 // Both axes use the same scale after the EPSG:3826 metre projection.
-export const geographyTransform = { easting:174000, northing:2549000, scale:.12 } as const;
-export const toWorld = ([e,n]: readonly number[]):WorldPoint => [(e-geographyTransform.easting)*geographyTransform.scale,(geographyTransform.northing-n)*geographyTransform.scale];
+export const toWorld = tm2ToWorld;
 export const boundaryPolygons=boundaryMetres.map(poly=>poly.map(ring=>ring.map(toWorld)));
 const vertices=boundaryPolygons.flat(2);
 export const geographyBounds={minX:Math.min(...vertices.map(p=>p[0])),maxX:Math.max(...vertices.map(p=>p[0])),minZ:Math.min(...vertices.map(p=>p[1])),maxZ:Math.max(...vertices.map(p=>p[1]))};

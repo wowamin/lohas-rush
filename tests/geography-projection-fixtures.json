@@ -1,0 +1,43 @@
+{
+  "oracle": "proj4js@2.12.1 +proj=tmerc GRS80; horizontal identity WGS84/TWD97 approximation",
+  "checkedAt": "2026-12-07",
+  "toleranceMetres": 0.02,
+  "points": [
+    {
+      "name": "官田渡頭里三塊厝（官方中心地點）",
+      "lonLat": [
+        120.333333,
+        23.055556
+      ],
+      "sourceUrl": "https://data.tainan.gov.tw/Resource/7c0cc2fd-4c83-4c1b-ba9c-557267b87f0a",
+      "tm2": [
+        181685.3680827322,
+        2550590.6763818283
+      ]
+    },
+    {
+      "name": "七股十分塭（官方極西地點）",
+      "lonLat": [
+        120.026667,
+        23.1
+      ],
+      "sourceUrl": "https://data.tainan.gov.tw/Resource/7c0cc2fd-4c83-4c1b-ba9c-557267b87f0a",
+      "tm2": [
+        150291.72161953896,
+        2555688.786347413
+      ]
+    },
+    {
+      "name": "漁光里活動中心（政府建築參考，非機構確認）",
+      "lonLat": [
+        120.15996,
+        22.97692
+      ],
+      "sourceUrl": "https://w3fs.tainan.gov.tw/Download.ashx?n=6YG%2F6Zuj5pS25a656JmV5omA5LiA6Ka96KGoLTExNS4wMy4wNS5wZGY%3D&u=LzAwMS9VcGxvYWQvMTc3L3JlbGZpbGUvMTk1MjIvODgwMTE2Ny80NzY3NzQyMy02MDRiLTQ1OTAtOWM5Ny1jOTQ1MDdjMGJmYTAucGRm#page=12",
+      "tm2": [
+        163868.78708511102,
+        2541973.8998122583
+      ]
+    }
+  ]
+}

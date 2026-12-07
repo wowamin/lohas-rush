@@ -1,5 +1,20 @@
 # 樂活狂飆 LOHAS RUSH
 
+## P0 地理定位查核：停在 Phase C（2026-12-07）
+
+已完成盤點、共用投影函式、官方37區GeoJSON、36筆據點定位比對表與開發用Debug Map。已讀取使用者提供的[座標表](https://docs.google.com/spreadsheets/d/1w2Ko5cQUQEu6OsjUrADfOFLd-_gT80gkjQHGEMNhtDQ/edit)30筆，保留原始數值、列號與來源；F欄緯度／G欄經度明確轉為[經度,緯度]。既有五站與樂活島人工配置的現況仍與真實位置不符；本輪候選的行政區已可比對。**依要求停在Phase C人工確認點，正式建築、地形、道路及任務尚未搬移。** 下方2026-12-04的敘述是歷史版本記錄。
+
+- [錯誤原因、受影響檔案、修正方案及實測限制](docs/geography/audit.md)
+- [全部據點定位比對表](docs/geography/facility-comparison.md)／[CSV](docs/geography/facility-comparison.csv)／[JSON](docs/geography/facility-comparison.json)
+- [官方行政區俯視圖](docs/geography/overview.svg)／[現況道路、碰撞與觸發圖](docs/geography/current-layout.svg)
+- 開發預覽：`http://127.0.0.1:5231/?scene=debug-map`。執行 `npm.cmd run dev -- --host 127.0.0.1 --port 5231 --strictPort` 後可縮放／拖曳、切圖層、選據點查來源及匯出。正式版移除整個除錯頁、CSS與區界資料，不增加HUD或離線下載。
+
+本輪查核使用[樂活官網](https://happy-life-group.com/)地址及[國土測繪中心官方區界](https://data.gov.tw/dataset/7441)（[政府資料開放授權條款第1版](https://data.gov.tw/license)），來源、版本、查核日與SHA-256均已保存。沿用現有台南外輪廓，不新增模型或重複生成資源。太陽花依使用者指示排除；新營日照／住宿在查核資料中共用既有xinying建築，相鄰門牌保持獨立。
+
+目前28筆可檢視候選：27筆台南行政區套疊相符，1筆高雄路竹為本期範圍外。基金會溪南辦公室已由使用者確認為安南區海佃路四段17號（電話06-2651319、傳真06-2651310），永春街來源改為僅留紀錄、不列現行候選；辦公室精確座標及入口仍pending。永春居家長照則維持使用者先前確認的永春街9號，金華路座標繼續排除。36筆查核紀錄中8筆沒有可採用候選（含舊來源紀錄），所有正式場景定位仍`pending`。沒有新增模型或任務；同門牌不逕自合併建築。來源未明示CRS，以WGS84近似檢視。更新／重現：`npm.cmd run geography:coordinates`。
+
+初次盤點通過132項既有測試；最近地址更正的地理測試、建置與Chrome實測記於盤點報告。既有dev服務持續提供5231，重新啟動遇到port occupied時沿用原服務。建置使用`npm_config_ignore_scripts=true`略過資產再生成prebuild。未重跑五站與支線長程、上下車／室內、鏡頭完整回歸、真機／Safari或PWA離線更新，未做搬移後驗收。
+
 ## Tainan World 地理環境（2026-12-04）
 
 新增官方台南行政輪廓、西側淺藍海景與沙岸、風格化農田／魚塭及東側低面數丘陵森林。現有城市、中央噴水池、環路、出生點與五站主線保留原座標；樂活島依本次確認改至西南濱海 `(-1080,900)`，停車互動點 `(-1080,940)`，沿新支線接回原外環。所有既有識別 ID、日記與模型沿用。

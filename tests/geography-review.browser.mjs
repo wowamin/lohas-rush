@@ -1,0 +1,63 @@
+import { chromium, expect } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dismissDrivingGuide } from './browser-support.mjs';
+
+const base=process.env.TEST_BASE_URL||'http://127.0.0.1:5231/';
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const folder='.test-artifacts/geography-review';await mkdir(folder,{recursive:true});
+const results=[];
+try {
+  for(const [name,width,height]of [['desktop',1440,1000],['mobile',390,844]]) {
+    const page=await browser.newPage({viewport:{width,height}}), errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const url=new URL(base);url.searchParams.set('scene','debug-map');
+    await page.goto(url.href);await expect(page.locator('[data-debug-map]')).toHaveAttribute('data-district-count','37');
+    assert.equal(await page.locator('[data-review-district]').count(),37);
+    assert.equal(await page.locator('[data-facility-row]').count(),36);
+    await expect(page.locator('[data-debug-map]')).toHaveAttribute('data-candidate-count','28');
+    await expect(page.locator('[data-debug-map]')).toHaveAttribute('data-source-row-count','30');
+    assert.equal(await page.locator('[data-candidate-facility]').count(),28);
+    await expect(page.locator('[data-candidate-facility="yongchun-home-care"]')).toHaveCount(0);
+    await expect(page.locator('[data-candidate-facility="foundation-sheet-office"]')).toHaveCount(0);
+    await expect(page.locator('.geo-detail')).toContainText('pending');
+    const original=await page.locator('.geo-map svg').getAttribute('viewBox');
+    await page.getByRole('button',{name:'放大',exact:true}).click();assert.notEqual(await page.locator('.geo-map svg').getAttribute('viewBox'),original);
+    await page.getByRole('button',{name:'台南全域',exact:true}).click();assert.equal(await page.locator('.geo-map svg').getAttribute('viewBox'),original);
+    await page.screenshot({path:`${folder}/${name}-overview.png`});
+    await page.getByLabel('選擇據點').selectOption('foundation-south');
+    await expect(page.locator('.geo-detail')).toContainText('海佃路四段17號');
+    await expect(page.locator('.geo-detail')).toContainText('06-2651319');
+    await expect(page.locator('.geo-detail')).toContainText('06-2651310');
+    await expect(page.locator('.geo-detail')).toContainText('pending-office-coordinate');
+    await page.screenshot({path:`${folder}/${name}-foundation.png`});
+    await page.getByLabel('選擇據點').selectOption('yongchun-home-care');
+    await expect(page.locator('.geo-detail')).toContainText('永春街9號');
+    await expect(page.locator('.geo-detail')).toContainText('pending-coordinate-address-mismatch');
+    await page.getByLabel('選擇據點').selectOption('kaohsiung-show-chwan-care-center');
+    await expect(page.locator('.geo-detail')).toContainText('台南市外：高雄市／路竹區');
+    await page.getByRole('button',{name:'全部候選含市外',exact:true}).click();
+    const sharedX=await page.locator('[data-candidate-facility="xinying"] circle').getAttribute('cx');
+    assert.equal(sharedX,await page.locator('[data-candidate-facility="xinying-residential"] circle').getAttribute('cx'));
+    await page.getByLabel('選擇據點').selectOption('lohas-island');
+    await expect(page.locator('.geo-detail')).toContainText('安平區');
+    await page.getByRole('button',{name:'現行遊戲範圍',exact:true}).click();
+    for(const label of ['碰撞範圍','任務／探索觸發','開放通行區','入口與停車'])await page.getByLabel(label,{exact:true}).check();
+    for(const selector of ['[data-review-collisions]','[data-review-triggers]','[data-review-walkable]','[data-review-entrances]'])await expect(page.locator(selector)).toHaveCount(1);
+    await page.screenshot({path:`${folder}/${name}-current.png`});
+    const before=await page.evaluate(()=>JSON.stringify(localStorage));
+    await page.getByRole('button',{name:'檢視此據點',exact:true}).click();
+    const download=page.waitForEvent('download');await page.getByRole('button',{name:'匯出定位比對 JSON',exact:true}).click();await(await download).saveAs(`${folder}/${name}-comparison.json`);
+    assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),before,'review cannot change saved progress');
+    assert.deepEqual(errors,[]);results.push({name,districts:37,rows:36,sourceRows:30,candidates:28,foundationOfficeConfirmed:true,oldFoundationCandidateExcluded:true,conflictExcluded:true,outsideCityLabeled:true,sharedBuildingPoint:true,zoom:true,layers:true,export:true,progressUnchanged:true,pageErrors:errors});await page.close();
+  }
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  await page.goto(base);await dismissDrivingGuide(page);
+  await expect(page.locator('[data-debug-map]')).toHaveCount(0);
+  await expect(page.locator('.route-map')).toBeVisible();await expect(page.locator('.speed-panel')).toBeVisible();
+  const start=await page.locator('.map-vehicle').getAttribute('transform');
+  await page.keyboard.down('w');await expect.poll(()=>page.locator('.map-vehicle').getAttribute('transform'),{timeout:10000}).not.toBe(start);await page.keyboard.up('w');
+  await page.keyboard.press('r');await expect(page.locator('.map-vehicle')).toHaveAttribute('transform',start);
+  await page.screenshot({path:`${folder}/game-smoke.png`});await page.close();
+  await writeFile(`${folder}/validation.json`,JSON.stringify({passed:true,results,gameSmoke:{map:true,hud:true,drive:true,reset:true}},null,2));
+  console.log('PASS: Chrome desktop/mobile Debug Map, 36 review rows, 30 source rows, 28 candidates, foundation contact/address confirmation, exclusions, scope, shared building, layers/export and game smoke.');
+} finally {await browser.close();}
