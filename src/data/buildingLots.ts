@@ -2,13 +2,12 @@ import { roads, nodeById, polar, RING_SEGMENTS, cityBlocks } from './roadNetwork
 import { landscapeObstacles } from './landscape.ts';
 import { servicePoints } from './services.ts';
 import { generateCity, type SpawnPoint } from './cityGenerator.ts';
-import { centerDistrictIds } from './streetGrid.ts';
 import { campusSpawnPoints, campusReservations } from './centerCampuses.ts';
 import { lohasIslandReservation } from './lohasIsland.ts';
 
 export const CITY_SEED = 20261103;
 export const centerIds = ['daihe', 'annan', 'longshan', 'yihe', 'xinying'];
-export const CITY_GENERATION_RULES = { minShopGap: 8, minCenterDistance: 220, centerDistricts: centerDistrictIds };
+export const CITY_GENERATION_RULES = { minShopGap: 8, minCenterDistance: 220, centerDistricts: campusSpawnPoints.map(site=>site.district!) };
 export const shopPrefabs = [
   { id: 'grocer', name: '巷口雜貨店', color: '#c8d8b7', height: 5 },
   { id: 'breakfast', name: '街角早餐店', color: '#edc6a9', height: 4 },

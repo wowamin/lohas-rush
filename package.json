@@ -45,7 +45,9 @@
     "test:geography": "node --test --test-isolation=none tests/geography-review.test.mjs",
     "geography:report": "node tools/geography-review-report.mjs",
     "geography:coordinates": "node tools/apply-facility-coordinates.mjs && node tools/geography-review-report.mjs",
+    "geography:phase-d1": "node tools/geography-phase-d1-report.mjs",
     "test:geography:browser": "node tests/geography-review.browser.mjs",
+    "test:map-preview": "node tests/map-preview.browser.mjs",
     "test:tainan": "node --test --test-isolation=none tests/tainan-world.test.mjs",
     "test:tainan:browser": "node tests/tainan-world.browser.mjs"
   },

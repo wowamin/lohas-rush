@@ -77,8 +77,10 @@ canvas.is-orbiting{cursor:grabbing}@media(any-pointer:coarse){.mouse-look-hint{d
 @media(max-height:500px) and (orientation:landscape){#mission-details:not([hidden]){max-height:80px}.objective .mission-guidance{display:block}}
 .map-center-mobile-dot{display:none}
 .route-map-canvas{position:relative;isolation:isolate}
+.route-map.is-geographic [data-map-center],.route-map.is-geographic [data-map-facility]{pointer-events:all;cursor:pointer}
 .route-map-scope{position:absolute;top:6px;right:48px;z-index:1;pointer-events:auto;padding:5px 8px;font-size:9px;line-height:1.2;background:#fffdf1d9}
-.route-map.is-geographic .map-center-label{transform:translate(-50%,-50%)}
+.route-map.is-geographic .map-center-label,.route-map.is-geographic .map-island-label{transform:translate(-50%,calc(-100% - 1.5em));font-size:8pt}
+.route-map.is-geographic .map-island-label::after{display:none}
 .route-map.is-geographic{background:#fffdf1f5;opacity:1}
 .graphics-controls.is-open{z-index:34}
 .map-geography-region{position:absolute;z-index:0;font-size:12px;letter-spacing:2px;color:#52725f}.map-ocean-region{left:5%;top:16%;writing-mode:vertical-rl;color:#316c82}.map-plain-region{left:30%;top:32%}.map-mountain-region{left:66%;top:22%;writing-mode:vertical-rl;color:#f6f5e9;background:#315946cc;padding:3px 2px;border-radius:3px}

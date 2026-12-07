@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { CenterCampus } from '../../data/centerCampuses.ts';
+import { campusAccessHalfWidth } from '../../data/centerCampuses.ts';
 import { createSurface } from '../rendering/materials.ts';
 
 type Surface = 'tile' | 'asphalt' | 'marking' | 'fixture' | 'green';
@@ -42,7 +43,8 @@ export function createCampusModel(site:CenterCampus){
     const c=Math.cos(rotation),s=Math.sin(rotation);
     add(new THREE.BoxGeometry(.18,.014,2),'marking',[x-s,.14,z-c],'#f8f4de',rotation);
   };
-  arrow(-32,64,Math.PI);arrow(-14,40,Math.PI/2);arrow(32,64,0);
+  const access=campusAccessHalfWidth(site);
+  arrow(-access,64,Math.PI);arrow(-14,40,Math.PI/2);arrow(access,64,0);
   for(const side of [-1,1]){
     const x=side*(site.courtHalfWidth-3);
     box([x,.4,14],[2.8,.8,4],'fixture','#c3b8a7');

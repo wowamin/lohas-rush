@@ -10,8 +10,66 @@ import { polygonContains, requireUniqueIds } from '../src/world/systems/coordina
 import { facilities, sharedBuildings } from '../src/world/data/facilities.ts';
 import { reviewBuildings } from '../src/world/data/buildings.ts';
 import { compareFacilities } from '../src/world/systems/facilityPlacement.ts';
+import { candidateCenterDistance, candidateEnvelopes, candidatePlacements, previewOverlaps, tainanPreviewRows } from '../src/world/systems/facilityPreview.ts';
 import { toWorld } from '../src/data/geography/tainanWorld.ts';
 import { locations } from '../src/data/locations.ts';
+import { reviewEntrances, reviewTriggers } from '../src/world/data/buildings.ts';
+import { centeredView, mapScreenPoint, mapWorldPoint, zoomMapView } from '../src/world/geo/mapViewport.ts';
+
+test('unified viewport uses one inverse transform and keeps the cursor anchor fixed during zoom', () => {
+  assert.deepEqual(mapScreenPoint([150,-50],{x:100,z:-100,size:100}),[.5,.5]);
+  const center=[-849.2775616688991,330.7722596732341];
+  for(const size of [8063,1600,220]) {
+    const view=centeredView(center,size),anchor=[center[0]+size*.2,center[1]-size*.1];
+    const screen=mapScreenPoint(anchor,view),zoomed=zoomMapView(view,.8,anchor);
+    assert(Math.hypot(...mapScreenPoint(anchor,zoomed).map((v,i)=>v-screen[i]))<1e-12);
+    assert(Math.hypot(...mapWorldPoint(screen,view).map((v,i)=>v-anchor[i]))<1e-9);
+  }
+});
+
+test('six sourced anchors preserve geographic ordering and match official districts', () => {
+  const rows = compareFacilities(districts), placements = candidatePlacements(rows);
+  const point = id => placements.find(p => p.facilityId === id).worldPosition;
+  assert.equal(placements.length, 6);
+  for (const p of placements) {
+    assert.equal(rows.find(r => r.facilityId === p.facilityId).districtMatch, true);
+    if (p.facilityId !== 'xinying') assert(point('xinying')[2] < p.worldPosition[2]);
+  }
+  assert(point('longshan')[0] < point('yihe')[0] && point('longshan')[2] < point('yihe')[2]);
+  assert(point('annan')[0] < point('daihe')[0] && point('annan')[2] < point('daihe')[2]);
+  assert(point('lohas-island')[0] < point('daihe')[0] && point('lohas-island')[2] > point('daihe')[2]);
+});
+
+test('candidate building colliders and attached access/trigger offsets move together; roads stay unverified', () => {
+  const placements = candidatePlacements(compareFacilities(districts));
+  for (const p of placements) {
+    const b = reviewBuildings.find(b => b.buildingId === p.buildingId);
+    assert.deepEqual([p.collider.x, p.collider.z], [p.worldPosition[0], p.worldPosition[2]]);
+    assert.equal(p.collider.halfX, b.halfX); assert.equal(p.collider.halfZ, b.halfZ);
+    const entrance = reviewEntrances.find(e => e.id === p.facilityId);
+    if (entrance) assert(Math.hypot(p.entrance[0]-p.collider.x-(entrance.position[0]-b.x), p.entrance[1]-p.collider.z-(entrance.position[1]-b.z)) < 1e-9);
+    assert.equal(p.triggers.length, p.facilityId === 'lohas-island' ? 2 : 3);
+    for (const t of p.triggers) {
+      const old = reviewTriggers.find(old => old.id === t.id);
+      assert(Math.hypot(t.position[0]-p.collider.x-(old.position[0]-b.x), t.position[1]-p.collider.z-(old.position[1]-b.z)) < 1e-9);
+      assert(Math.hypot(t.position[0]-p.collider.x,t.position[1]-p.collider.z) < 100);
+    }
+    assert(p.parking.length >= 4); assert.equal(p.roadStatus,'unverified-not-open');
+    assert(p.nearestRoad.distanceWorld > p.nearestRoad.width/2, 'none of the six proposed arrivals is on an existing road');
+  }
+});
+
+test('candidate world anchors and SVG projections stay coincident through uniform zoom and pan', () => {
+  for (const p of candidatePlacements(compareFacilities(districts))) {
+    const projected = worldMapPoint([p.worldPosition[0],p.worldPosition[2]]);
+    assert.deepEqual(projected,p.envelope.center);
+    for (const [x,z,size] of [[-2400,-5800,9000],[-2000,-1500,1500],[projected[0]-110,projected[1]-110,220]]) {
+      const screen = projected.map((v,i)=>(v-[x,z][i])/size*900);
+      assert(Math.abs(screen[0]/900*size+x-p.worldPosition[0]) < 1e-9);
+      assert(Math.abs(screen[1]/900*size+z-p.worldPosition[2]) < 1e-9);
+    }
+  }
+});
 
 const raw = readFileSync('src/world/geo/tainan-districts.geojson');
 const geo = JSON.parse(raw), source = JSON.parse(readFileSync('src/world/geo/district-sources.json'));
@@ -109,4 +167,18 @@ test('confirmed foundation south office retains contacts and excludes the old ad
   assert.equal(old.supersededByFacilityId,'foundation-south');
   assert.equal(old.providedCoordinate.longitude,120.1914062);assert.equal(old.providedCoordinate.latitude,22.9647421);
   assert.notEqual(office.buildingId,rows.find(r=>r.facilityId==='annan').buildingId,'same postal address does not confirm physical building/entrance sharing');
+});
+
+test('Phase D-1 preview excludes out-of-scope candidates and audits only known building envelopes', () => {
+  const rows=compareFacilities(districts),preview=tainanPreviewRows(rows),envelopes=candidateEnvelopes(preview);
+  assert.equal(preview.length,27);
+  assert(!preview.some(row=>row.facilityId==='kaohsiung-show-chwan-care-center'));
+  assert.equal(new Set(envelopes.map(envelope=>envelope.buildingId)).size,8);
+  assert.equal(envelopes.filter(envelope=>envelope.buildingId==='xinying').length,1);
+  assert.deepEqual(previewOverlaps(preview),[]);
+  const distance=(a,b)=>candidateCenterDistance(rows.find(row=>row.facilityId===a),rows.find(row=>row.facilityId===b));
+  assert(Math.abs(distance('clinic','cixiang')-1.2413565651)<1e-8);
+  assert(Math.abs(distance('kangjian','kangtai')-4.0699284345)<1e-8);
+  assert(Math.abs(distance('meiliyuan','yukangmei')-3.4254481878)<1e-8);
+  assert(rows.every(row=>row.status==='pending'&&!row.humanApproved));
 });

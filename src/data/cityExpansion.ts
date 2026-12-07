@@ -1,6 +1,6 @@
 import type { Road, RoadNode } from './roadNetwork.ts';
 import type { Building } from './city.ts';
-import { centerCampuses, campusPoint, campusArrivalNode, campusBoulevardOffset, CAMPUS_ARRIVAL_OFFSET, CAMPUS_LANE_WIDTH } from './centerCampuses.ts';
+import { centerCampuses, vacatedCampuses, campusPoint, campusArrivalNode, campusBoulevardOffset, campusAccessHalfWidth, CAMPUS_ARRIVAL_OFFSET, CAMPUS_LANE_WIDTH } from './centerCampuses.ts';
 import { streetNodes } from './streetGrid.ts';
 import { lohasIslandCampus } from './lohasIsland.ts';
 import { coastalAccess, coastalFrontage } from './geography/tainanWorld.ts';
@@ -40,10 +40,10 @@ for (const [from, x, z] of [
 
 // Keep boulevard joins explicit, including any future outer campus placement.
 // Current inner campuses join their existing district perimeter nodes below.
-const campuses=[...centerCampuses,lohasIslandCampus];
-const entrances=campuses.flatMap(site=>[-32,32].map(x=>campusPoint(site,x,campusBoulevardOffset(site))));
+const campuses=[...centerCampuses,lohasIslandCampus,...vacatedCampuses];
+const entrances=campuses.flatMap(site=>[-1,1].map(side=>campusPoint(site,side*campusAccessHalfWidth(site),campusBoulevardOffset(site))));
 for(const z of [-OUTER_AVENUE,OUTER_AVENUE]){
-  const xs=[-OUTER_AVENUE,0,80,100,OUTER_AVENUE,...entrances.filter(p=>p[1]===z).map(p=>p[0])];
+  const xs=[-OUTER_AVENUE,0,80,100,OUTER_AVENUE,...(z===-OUTER_AVENUE?[-96]:[]),...entrances.filter(p=>p[1]===z).map(p=>p[0])];
   avenue([...new Set(xs)].sort((a,b)=>a-b).map(x=>[x,z]));
 }
 for(const x of [-OUTER_AVENUE,OUTER_AVENUE]){
@@ -58,10 +58,14 @@ expansionRoads.push({from:'1-20',to:node(0,-480),width:12,kind:'street'});
 // One authored coastal connector; no real Tainan streets are imported.
 avenue(coastalAccess);
 avenue(coastalFrontage);
+// The north-centre parcel is beyond the outer road. Only a short west-side
+// frontage joins it; keep the existing north/south central spine unchanged.
+avenue([[-96,-708],[-96,-660],[-96,-OUTER_AVENUE]]);
 for(const site of campuses){
   node(...campusPoint(site,0,CAMPUS_ARRIVAL_OFFSET),campusArrivalNode(site));
   const frontage=campusBoulevardOffset(site);
-  const path=[[-32,frontage],[-32,CAMPUS_ARRIVAL_OFFSET],[0,CAMPUS_ARRIVAL_OFFSET],[32,CAMPUS_ARRIVAL_OFFSET],[32,frontage]];
+  const halfWidth=campusAccessHalfWidth(site);
+  const path=[[-halfWidth,frontage],[-halfWidth,CAMPUS_ARRIVAL_OFFSET],[0,CAMPUS_ARRIVAL_OFFSET],[halfWidth,CAMPUS_ARRIVAL_OFFSET],[halfWidth,frontage]];
   for(let i=1;i<path.length;i++){
     const a=campusPoint(site,path[i-1][0],path[i-1][1]),b=campusPoint(site,path[i][0],path[i][1]);
     expansionRoads.push({from:node(...a),to:node(...b),width:CAMPUS_LANE_WIDTH,kind:'access'});

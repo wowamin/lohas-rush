@@ -13,12 +13,15 @@ const ChihkanTowerPreview = lazy(() => import('./components/ChihkanTowerEmbed'))
 const DaheInteriorPreview = lazy(() => import('./features/dahe/DaheInterior'));
 // Removed with its lazy chunk in production builds.
 const DebugMap = import.meta.env.DEV ? lazy(() => import('./world/debug/DebugMap')) : null;
+const MapArtPreview = import.meta.env.DEV ? lazy(() => import('./world/debug/MapArtPreview')) : null;
 const params = new URLSearchParams(window.location.search);
 const scene = params.get('scene');
 const interior = resolveInterior(params);
 const debugMap = import.meta.env.DEV && scene === 'debug-map' && DebugMap;
+const mapArtPreview = import.meta.env.DEV && scene === 'map-art-preview' && MapArtPreview;
 createRoot(document.getElementById('root')!).render(<React.StrictMode>
-  {debugMap && DebugMap ? <Suspense fallback={<p>正在載入地理定位檢視…</p>}><DebugMap /></Suspense> :
+  {mapArtPreview && MapArtPreview ? <Suspense fallback={<p>正在載入地圖視覺預覽…</p>}><MapArtPreview /></Suspense> :
+  debugMap && DebugMap ? <Suspense fallback={<p>正在載入地理定位檢視…</p>}><DebugMap /></Suspense> :
   interior ? <Suspense fallback={<p>正在打開{interior.name}的門…</p>}><DaheInteriorPreview key={interior.id} center={interior} /></Suspense> : scene === 'chihkan' ? <Suspense fallback={<p>正在載入赤崁樓模型頁…</p>}><ChihkanTowerPreview /></Suspense> : scene === 'pedestrian' ? <Suspense fallback={<p>Loading street study…</p>}><PedestrianStreetPreview /></Suspense> : <Suspense fallback={<p>正在載入樂活城市…</p>}><App /></Suspense>
   }
 </React.StrictMode>);

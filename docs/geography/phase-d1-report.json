@@ -1,0 +1,1498 @@
+{
+  "checkedAt": "2026-12-07",
+  "phase": "D-1",
+  "humanApproved": false,
+  "summary": {
+    "reviewFacilities": 36,
+    "sourceSheetRows": 30,
+    "allCandidatesIncludingOutsideScope": 28,
+    "tainanMapCandidates": 27,
+    "outsideTainanExcludedFromMap": [
+      "kaohsiung-show-chwan-care-center"
+    ],
+    "noUsableCandidate": [
+      {
+        "facilityId": "yongchun-home-care",
+        "name": "永春居家長照機構",
+        "status": "pending-coordinate-address-mismatch"
+      },
+      {
+        "facilityId": "foundation-south",
+        "name": "財團法人樂活基金會溪南辦公室",
+        "status": "pending-office-coordinate"
+      },
+      {
+        "facilityId": "headquarters",
+        "name": "樂活集團總部",
+        "status": "pending"
+      },
+      {
+        "facilityId": "meal-factory",
+        "name": "樂活現煮食團膳工廠",
+        "status": "pending"
+      },
+      {
+        "facilityId": "nursing-placeholder",
+        "name": "長照住宿式機構（遊戲佔位）",
+        "status": "pending"
+      },
+      {
+        "facilityId": "home-care-placeholder",
+        "name": "居家長照服務（遊戲佔位）",
+        "status": "pending"
+      },
+      {
+        "facilityId": "hospital-fictional",
+        "name": "社區綜合醫院（虛構）",
+        "status": "pending"
+      },
+      {
+        "facilityId": "foundation-sheet-office",
+        "name": "樂活基金會（表列永春街地址；僅留來源紀錄）",
+        "status": "excluded-for-current-south-office"
+      }
+    ],
+    "pendingTainanCandidates": [
+      {
+        "facilityId": "daihe",
+        "name": "永春大和日照中心",
+        "buildingId": "daihe",
+        "xz": [
+          -849.2775616688991,
+          330.7722596732341
+        ],
+        "district": "北區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "annan",
+        "name": "樂活安南日照中心",
+        "buildingId": "annan",
+        "xz": [
+          -1067.5805234991385,
+          -113.67521561253815
+        ],
+        "district": "安南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "longshan",
+        "name": "樂活七股龍山日照中心",
+        "buildingId": "longshan",
+        "xz": [
+          -1578.5041202488728,
+          -1265.3628384920396
+        ],
+        "district": "七股區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "yihe",
+        "name": "樂活七股義合日照中心",
+        "buildingId": "yihe",
+        "xz": [
+          -1331.5502022425342,
+          -899.6407938535139
+        ],
+        "district": "七股區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "xinying",
+        "name": "樂活新營日照中心",
+        "buildingId": "xinying",
+        "xz": [
+          718.7315766476746,
+          -3523.3340810109303
+        ],
+        "district": "新營區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "lohas-island",
+        "name": "樂活島日間作業設施",
+        "buildingId": "yuguang-community-center",
+        "xz": [
+          -1217.5783315932588,
+          844.523557079751
+        ],
+        "district": "安平區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "xinying-residential",
+        "name": "樂活新營住宿式長照機構",
+        "buildingId": "xinying",
+        "xz": [
+          718.7315766476746,
+          -3523.3340810109303
+        ],
+        "district": "新營區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "yongchun-nursing",
+        "name": "永春護理之家",
+        "buildingId": "site-yongchun-nursing",
+        "xz": [
+          -830.604760111532,
+          1008.7662238563224
+        ],
+        "district": "南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "wannian",
+        "name": "萬年護理之家",
+        "buildingId": "site-wannian",
+        "xz": [
+          -899.0783907930634,
+          1410.540763423629
+        ],
+        "district": "南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "cixiang",
+        "name": "慈祥護理之家",
+        "buildingId": "site-cixiang",
+        "xz": [
+          -88.52925066970637,
+          932.7775712217203
+        ],
+        "district": "仁德區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "lanting",
+        "name": "蘭亭居護理之家",
+        "buildingId": "site-lanting",
+        "xz": [
+          758.9881108888518,
+          1769.7767610813862
+        ],
+        "district": "歸仁區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "lohas-house",
+        "name": "樂活屋老人長期照顧中心",
+        "buildingId": "site-lohas-house",
+        "xz": [
+          -790.2613756635412,
+          836.120404325556
+        ],
+        "district": "南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "dongyuan",
+        "name": "東園老人長期照顧中心",
+        "buildingId": "site-dongyuan",
+        "xz": [
+          -1320.008771129233,
+          -515.1314191320911
+        ],
+        "district": "安南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "kangjian",
+        "name": "康健老人長期照顧中心",
+        "buildingId": "site-kangjian",
+        "xz": [
+          -1097.420781227143,
+          -1479.8123047776148
+        ],
+        "district": "佳里區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "kangtai",
+        "name": "康泰老人長期照顧中心",
+        "buildingId": "site-kangtai",
+        "xz": [
+          -1101.3903338429332,
+          -1478.9139899704232
+        ],
+        "district": "佳里區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "yukangmei",
+        "name": "裕康美老人長照中心",
+        "buildingId": "site-yukangmei",
+        "xz": [
+          -1428.33734320916,
+          -229.2596958209574
+        ],
+        "district": "安南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "meiliyuan",
+        "name": "美麗園老人長照中心",
+        "buildingId": "site-meiliyuan",
+        "xz": [
+          -1431.637565533421,
+          -230.17742557279766
+        ],
+        "district": "安南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "clinic",
+        "name": "樂活全齡綜合診所",
+        "buildingId": "clinic",
+        "xz": [
+          -89.56927531156107,
+          932.099843499083
+        ],
+        "district": "仁德區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "yongxia-home-care",
+        "name": "永夏居家長照機構",
+        "buildingId": "site-yongxia-home-care",
+        "xz": [
+          559.2881605824327,
+          -3608.267701144852
+        ],
+        "district": "新營區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "yongchun-home-nursing",
+        "name": "永春居家護理所",
+        "buildingId": "transport",
+        "xz": [
+          -899.4893457623873,
+          1414.7365430513955
+        ],
+        "district": "南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "municipal-hospital-care-center",
+        "name": "市醫第一看護中心",
+        "buildingId": "site-municipal-hospital-care-center",
+        "xz": [
+          -398.93488500023375,
+          956.1414121799916
+        ],
+        "district": "東區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "tainan-hospital-care-center",
+        "name": "部立臺南醫院第一看護中心",
+        "buildingId": "site-tainan-hospital-care-center",
+        "xz": [
+          -612.708980458884,
+          588.681677341964
+        ],
+        "district": "中西區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "annan-hospital-care-center",
+        "name": "安南醫院第一看護中心",
+        "buildingId": "site-annan-hospital-care-center",
+        "xz": [
+          -423.3170818584692,
+          -322.00472975341603
+        ],
+        "district": "安南區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "tainan-sinlau-care-center",
+        "name": "臺南新樓第一看護中心",
+        "buildingId": "site-tainan-sinlau-care-center",
+        "xz": [
+          -559.475081256344,
+          684.5253907150961
+        ],
+        "district": "東區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "madou-sinlau-care-center",
+        "name": "麻豆新樓第一看護中心",
+        "buildingId": "site-madou-sinlau-care-center",
+        "xz": [
+          -303.71826482859205,
+          -1861.3390135150216
+        ],
+        "district": "麻豆區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "yongkang-chimei-care-center",
+        "name": "永康奇美群富旺看護中心",
+        "buildingId": "site-yongkang-chimei-care-center",
+        "xz": [
+          -468.57693411784476,
+          281.4097946583107
+        ],
+        "district": "永康區",
+        "status": "pending"
+      },
+      {
+        "facilityId": "liuying-chimei-care-center",
+        "name": "柳營奇美群富旺看護中心",
+        "buildingId": "site-liuying-chimei-care-center",
+        "xz": [
+          674.2496229780209,
+          -3163.625196173284
+        ],
+        "district": "柳營區",
+        "status": "pending"
+      }
+    ],
+    "existingBuildingEnvelopes": [
+      {
+        "facilityId": "daihe",
+        "name": "永春大和日照中心",
+        "buildingId": "daihe",
+        "center": [
+          -849.2775616688991,
+          330.7722596732341
+        ],
+        "halfX": 7,
+        "halfZ": 6,
+        "height": 13
+      },
+      {
+        "facilityId": "annan",
+        "name": "樂活安南日照中心",
+        "buildingId": "annan",
+        "center": [
+          -1067.5805234991385,
+          -113.67521561253815
+        ],
+        "halfX": 6,
+        "halfZ": 7,
+        "height": 9.2
+      },
+      {
+        "facilityId": "longshan",
+        "name": "樂活七股龍山日照中心",
+        "buildingId": "longshan",
+        "center": [
+          -1578.5041202488728,
+          -1265.3628384920396
+        ],
+        "halfX": 6,
+        "halfZ": 6,
+        "height": 7
+      },
+      {
+        "facilityId": "yihe",
+        "name": "樂活七股義合日照中心",
+        "buildingId": "yihe",
+        "center": [
+          -1331.5502022425342,
+          -899.6407938535139
+        ],
+        "halfX": 6,
+        "halfZ": 6,
+        "height": 7
+      },
+      {
+        "facilityId": "xinying",
+        "name": "樂活新營日照中心",
+        "buildingId": "xinying",
+        "center": [
+          718.7315766476746,
+          -3523.3340810109303
+        ],
+        "halfX": 7,
+        "halfZ": 7,
+        "height": 27.6
+      },
+      {
+        "facilityId": "lohas-island",
+        "name": "樂活島日間作業設施",
+        "buildingId": "yuguang-community-center",
+        "center": [
+          -1217.5783315932588,
+          844.523557079751
+        ],
+        "halfX": 11.35,
+        "halfZ": 7.35,
+        "height": 12
+      },
+      {
+        "facilityId": "clinic",
+        "name": "樂活全齡綜合診所",
+        "buildingId": "clinic",
+        "center": [
+          -89.56927531156107,
+          932.099843499083
+        ],
+        "halfX": 2.5000000000000004,
+        "halfZ": 5,
+        "height": 13
+      },
+      {
+        "facilityId": "yongchun-home-nursing",
+        "name": "永春居家護理所",
+        "buildingId": "transport",
+        "center": [
+          -899.4893457623873,
+          1414.7365430513955
+        ],
+        "halfX": 4,
+        "halfZ": 4,
+        "height": 5
+      }
+    ],
+    "knownEnvelopeOverlapCount": 0,
+    "knownEnvelopeOverlaps": [],
+    "modelEnvelopeCoverage": {
+      "uniqueTainanBuildingIds": 26,
+      "availableEnvelopeBuildingIds": 8
+    },
+    "specialProximityPairs": [
+      {
+        "facilities": [
+          "樂活全齡綜合診所",
+          "慈祥護理之家"
+        ],
+        "facilityIds": [
+          "clinic",
+          "cixiang"
+        ],
+        "worldUnits": 1.24,
+        "straightLineMetres": 10,
+        "knownEnvelopeIds": [
+          "clinic"
+        ],
+        "status": "pending-model-and-entrance-review"
+      },
+      {
+        "facilities": [
+          "康健老人長期照顧中心",
+          "康泰老人長期照顧中心"
+        ],
+        "facilityIds": [
+          "kangjian",
+          "kangtai"
+        ],
+        "worldUnits": 4.07,
+        "straightLineMetres": 34,
+        "knownEnvelopeIds": [],
+        "status": "pending-model-and-entrance-review"
+      },
+      {
+        "facilities": [
+          "美麗園老人長照中心",
+          "裕康美老人長照中心"
+        ],
+        "facilityIds": [
+          "meiliyuan",
+          "yukangmei"
+        ],
+        "worldUnits": 3.43,
+        "straightLineMetres": 29,
+        "knownEnvelopeIds": [],
+        "status": "pending-model-and-entrance-review"
+      }
+    ],
+    "fiveDayCenterStraightLineDistances": [
+      {
+        "from": "永春大和日照中心",
+        "to": "樂活安南日照中心",
+        "worldUnits": 495.17,
+        "straightLineMetres": 4126,
+        "gameSecondsAtDisplayed120Kmh": 15,
+        "groundSecondsAt30Kmh": 495,
+        "groundSecondsAt60Kmh": 248,
+        "groundSecondsAt120Kmh": 124
+      },
+      {
+        "from": "永春大和日照中心",
+        "to": "樂活七股龍山日照中心",
+        "worldUnits": 1754.83,
+        "straightLineMetres": 14624,
+        "gameSecondsAtDisplayed120Kmh": 53,
+        "groundSecondsAt30Kmh": 1755,
+        "groundSecondsAt60Kmh": 877,
+        "groundSecondsAt120Kmh": 439
+      },
+      {
+        "from": "永春大和日照中心",
+        "to": "樂活七股義合日照中心",
+        "worldUnits": 1321.55,
+        "straightLineMetres": 11013,
+        "gameSecondsAtDisplayed120Kmh": 40,
+        "groundSecondsAt30Kmh": 1322,
+        "groundSecondsAt60Kmh": 661,
+        "groundSecondsAt120Kmh": 330
+      },
+      {
+        "from": "永春大和日照中心",
+        "to": "樂活新營日照中心",
+        "worldUnits": 4160.86,
+        "straightLineMetres": 34674,
+        "gameSecondsAtDisplayed120Kmh": 125,
+        "groundSecondsAt30Kmh": 4161,
+        "groundSecondsAt60Kmh": 2080,
+        "groundSecondsAt120Kmh": 1040
+      },
+      {
+        "from": "樂活安南日照中心",
+        "to": "樂活七股龍山日照中心",
+        "worldUnits": 1259.93,
+        "straightLineMetres": 10499,
+        "gameSecondsAtDisplayed120Kmh": 38,
+        "groundSecondsAt30Kmh": 1260,
+        "groundSecondsAt60Kmh": 630,
+        "groundSecondsAt120Kmh": 315
+      },
+      {
+        "from": "樂活安南日照中心",
+        "to": "樂活七股義合日照中心",
+        "worldUnits": 829.11,
+        "straightLineMetres": 6909,
+        "gameSecondsAtDisplayed120Kmh": 25,
+        "groundSecondsAt30Kmh": 829,
+        "groundSecondsAt60Kmh": 415,
+        "groundSecondsAt120Kmh": 207
+      },
+      {
+        "from": "樂活安南日照中心",
+        "to": "樂活新營日照中心",
+        "worldUnits": 3849.24,
+        "straightLineMetres": 32077,
+        "gameSecondsAtDisplayed120Kmh": 115,
+        "groundSecondsAt30Kmh": 3849,
+        "groundSecondsAt60Kmh": 1925,
+        "groundSecondsAt120Kmh": 962
+      },
+      {
+        "from": "樂活七股龍山日照中心",
+        "to": "樂活七股義合日照中心",
+        "worldUnits": 441.29,
+        "straightLineMetres": 3677,
+        "gameSecondsAtDisplayed120Kmh": 13,
+        "groundSecondsAt30Kmh": 441,
+        "groundSecondsAt60Kmh": 221,
+        "groundSecondsAt120Kmh": 110
+      },
+      {
+        "from": "樂活七股龍山日照中心",
+        "to": "樂活新營日照中心",
+        "worldUnits": 3221.14,
+        "straightLineMetres": 26843,
+        "gameSecondsAtDisplayed120Kmh": 97,
+        "groundSecondsAt30Kmh": 3221,
+        "groundSecondsAt60Kmh": 1611,
+        "groundSecondsAt120Kmh": 805
+      },
+      {
+        "from": "樂活七股義合日照中心",
+        "to": "樂活新營日照中心",
+        "worldUnits": 3329.78,
+        "straightLineMetres": 27748,
+        "gameSecondsAtDisplayed120Kmh": 100,
+        "groundSecondsAt30Kmh": 3330,
+        "groundSecondsAt60Kmh": 1665,
+        "groundSecondsAt120Kmh": 832
+      }
+    ],
+    "entrancesAvailableForExistingModels": 5,
+    "campusParkingLayoutsAvailable": 6,
+    "existingCollisionAabbs": 2152,
+    "existingRoadSegments": 374,
+    "transform": {
+      "worldUnitsPerProjectedMetre": 0.12,
+      "projectedMetresPerWorldUnit": 8.333333333333334,
+      "vehicleMaxDisplayedKmh": 120.00000000000001
+    },
+    "envelopeBasis": "Configured halfX, halfZ, height and rotation from city.ts; mesh vertex bounds are not measured.",
+    "approvals": {
+      "allCandidatePositionsPending": true,
+      "productionSceneChanged": false
+    }
+  },
+  "candidatePlacements": [
+    {
+      "facilityId": "daihe",
+      "buildingId": "daihe",
+      "name": "永春大和日照中心",
+      "worldPosition": [
+        -849.2775616688991,
+        0,
+        330.7722596732341
+      ],
+      "envelope": {
+        "facilityId": "daihe",
+        "name": "永春大和日照中心",
+        "buildingId": "daihe",
+        "center": [
+          -849.2775616688991,
+          330.7722596732341
+        ],
+        "halfX": 7,
+        "halfZ": 6,
+        "height": 13
+      },
+      "collider": {
+        "x": -849.2775616688991,
+        "z": 330.7722596732341,
+        "halfX": 7,
+        "halfZ": 6,
+        "kind": "building"
+      },
+      "entrance": [
+        -848.5275616688991,
+        338.17225967323407
+      ],
+      "parking": [
+        [
+          -870.2775616688991,
+          388.7722596732341
+        ],
+        [
+          -863.2775616688991,
+          388.7722596732341
+        ],
+        [
+          -835.2775616688991,
+          388.7722596732341
+        ],
+        [
+          -828.2775616688991,
+          388.7722596732341
+        ]
+      ],
+      "triggers": [
+        {
+          "id": "mission-daihe",
+          "position": [
+            -849.2775616688991,
+            370.7722596732341
+          ],
+          "radius": 4,
+          "kind": "mission-arrival"
+        },
+        {
+          "id": "discover-daihe",
+          "position": [
+            -849.2775616688991,
+            370.7722596732341
+          ],
+          "radius": 28,
+          "kind": "discovery"
+        },
+        {
+          "id": "interact-daihe",
+          "position": [
+            -849.2775616688991,
+            370.7722596732341
+          ],
+          "radius": 8,
+          "kind": "interaction"
+        }
+      ],
+      "arrival": [
+        -849.2775616688991,
+        370.7722596732341
+      ],
+      "campusReservation": {
+        "x": -849.2775616688991,
+        "z": 357.7722596732341,
+        "halfX": 48,
+        "halfZ": 43,
+        "kind": "campus-reservation"
+      },
+      "originalRoadNode": "campus-daihe-arrival",
+      "nearestRoad": {
+        "from": "expansion--640-0",
+        "to": "expansion--640-640",
+        "point": [
+          -640,
+          370.77225967323415
+        ],
+        "distanceWorld": 209.27756166889912,
+        "width": 16
+      },
+      "roadStatus": "unverified-not-open",
+      "basis": "existing-local-offsets-not-surveyed-entrances"
+    },
+    {
+      "facilityId": "annan",
+      "buildingId": "annan",
+      "name": "樂活安南日照中心",
+      "worldPosition": [
+        -1067.5805234991385,
+        0,
+        -113.67521561253815
+      ],
+      "envelope": {
+        "facilityId": "annan",
+        "name": "樂活安南日照中心",
+        "buildingId": "annan",
+        "center": [
+          -1067.5805234991385,
+          -113.67521561253815
+        ],
+        "halfX": 6,
+        "halfZ": 7,
+        "height": 9.2
+      },
+      "collider": {
+        "x": -1067.5805234991385,
+        "z": -113.67521561253815,
+        "halfX": 6,
+        "halfZ": 7,
+        "kind": "building"
+      },
+      "entrance": [
+        -1067.5805234991385,
+        -105.27521561253815
+      ],
+      "parking": [
+        [
+          -1088.5805234991385,
+          -55.67521561253818
+        ],
+        [
+          -1081.5805234991385,
+          -55.67521561253818
+        ],
+        [
+          -1053.5805234991385,
+          -55.67521561253818
+        ],
+        [
+          -1046.5805234991385,
+          -55.67521561253818
+        ]
+      ],
+      "triggers": [
+        {
+          "id": "mission-annan",
+          "position": [
+            -1067.5805234991385,
+            -73.67521561253818
+          ],
+          "radius": 4,
+          "kind": "mission-arrival"
+        },
+        {
+          "id": "discover-annan",
+          "position": [
+            -1067.5805234991385,
+            -73.67521561253818
+          ],
+          "radius": 28,
+          "kind": "discovery"
+        },
+        {
+          "id": "interact-annan",
+          "position": [
+            -1067.5805234991385,
+            -73.67521561253818
+          ],
+          "radius": 8,
+          "kind": "interaction"
+        }
+      ],
+      "arrival": [
+        -1067.5805234991385,
+        -73.67521561253818
+      ],
+      "campusReservation": {
+        "x": -1067.5805234991385,
+        "z": -86.67521561253818,
+        "halfX": 48,
+        "halfZ": 43,
+        "kind": "campus-reservation"
+      },
+      "originalRoadNode": "campus-annan-arrival",
+      "nearestRoad": {
+        "from": "expansion--640--640",
+        "to": "expansion--640-0",
+        "point": [
+          -640,
+          -73.67521561253818
+        ],
+        "distanceWorld": 427.5805234991385,
+        "width": 16
+      },
+      "roadStatus": "unverified-not-open",
+      "basis": "existing-local-offsets-not-surveyed-entrances"
+    },
+    {
+      "facilityId": "longshan",
+      "buildingId": "longshan",
+      "name": "樂活七股龍山日照中心",
+      "worldPosition": [
+        -1578.5041202488728,
+        0,
+        -1265.3628384920396
+      ],
+      "envelope": {
+        "facilityId": "longshan",
+        "name": "樂活七股龍山日照中心",
+        "buildingId": "longshan",
+        "center": [
+          -1578.5041202488728,
+          -1265.3628384920396
+        ],
+        "halfX": 6,
+        "halfZ": 6,
+        "height": 7
+      },
+      "collider": {
+        "x": -1578.5041202488728,
+        "z": -1265.3628384920396,
+        "halfX": 6,
+        "halfZ": 6,
+        "kind": "building"
+      },
+      "entrance": [
+        -1578.5041202488728,
+        -1257.9628384920395
+      ],
+      "parking": [
+        [
+          -1600.5041202488728,
+          -1207.3628384920396
+        ],
+        [
+          -1592.5041202488728,
+          -1207.3628384920396
+        ],
+        [
+          -1584.5041202488728,
+          -1207.3628384920396
+        ],
+        [
+          -1572.5041202488728,
+          -1207.3628384920396
+        ],
+        [
+          -1564.5041202488728,
+          -1207.3628384920396
+        ],
+        [
+          -1556.5041202488728,
+          -1207.3628384920396
+        ]
+      ],
+      "triggers": [
+        {
+          "id": "mission-longshan",
+          "position": [
+            -1578.5041202488728,
+            -1225.3628384920396
+          ],
+          "radius": 4,
+          "kind": "mission-arrival"
+        },
+        {
+          "id": "discover-longshan",
+          "position": [
+            -1578.5041202488728,
+            -1225.3628384920396
+          ],
+          "radius": 28,
+          "kind": "discovery"
+        },
+        {
+          "id": "interact-longshan",
+          "position": [
+            -1578.5041202488728,
+            -1225.3628384920396
+          ],
+          "radius": 8,
+          "kind": "interaction"
+        }
+      ],
+      "arrival": [
+        -1578.5041202488728,
+        -1225.3628384920396
+      ],
+      "campusReservation": {
+        "x": -1578.5041202488728,
+        "z": -1238.3628384920396,
+        "halfX": 48,
+        "halfZ": 43,
+        "kind": "campus-reservation"
+      },
+      "originalRoadNode": "campus-longshan-arrival",
+      "nearestRoad": {
+        "from": "expansion--640--640",
+        "to": "expansion-0--640",
+        "point": [
+          -640,
+          -640
+        ],
+        "distanceWorld": 1106.0920560295008,
+        "width": 16
+      },
+      "roadStatus": "unverified-not-open",
+      "basis": "existing-local-offsets-not-surveyed-entrances"
+    },
+    {
+      "facilityId": "yihe",
+      "buildingId": "yihe",
+      "name": "樂活七股義合日照中心",
+      "worldPosition": [
+        -1331.5502022425342,
+        0,
+        -899.6407938535139
+      ],
+      "envelope": {
+        "facilityId": "yihe",
+        "name": "樂活七股義合日照中心",
+        "buildingId": "yihe",
+        "center": [
+          -1331.5502022425342,
+          -899.6407938535139
+        ],
+        "halfX": 6,
+        "halfZ": 6,
+        "height": 7
+      },
+      "collider": {
+        "x": -1331.5502022425342,
+        "z": -899.6407938535139,
+        "halfX": 6,
+        "halfZ": 6,
+        "kind": "building"
+      },
+      "entrance": [
+        -1331.5502022425342,
+        -892.2407938535139
+      ],
+      "parking": [
+        [
+          -1353.5502022425342,
+          -841.6407938535139
+        ],
+        [
+          -1345.5502022425342,
+          -841.6407938535139
+        ],
+        [
+          -1337.5502022425342,
+          -841.6407938535139
+        ],
+        [
+          -1325.5502022425342,
+          -841.6407938535139
+        ],
+        [
+          -1317.5502022425342,
+          -841.6407938535139
+        ],
+        [
+          -1309.5502022425342,
+          -841.6407938535139
+        ]
+      ],
+      "triggers": [
+        {
+          "id": "mission-yihe",
+          "position": [
+            -1331.5502022425342,
+            -859.6407938535139
+          ],
+          "radius": 4,
+          "kind": "mission-arrival"
+        },
+        {
+          "id": "discover-yihe",
+          "position": [
+            -1331.5502022425342,
+            -859.6407938535139
+          ],
+          "radius": 28,
+          "kind": "discovery"
+        },
+        {
+          "id": "interact-yihe",
+          "position": [
+            -1331.5502022425342,
+            -859.6407938535139
+          ],
+          "radius": 8,
+          "kind": "interaction"
+        }
+      ],
+      "arrival": [
+        -1331.5502022425342,
+        -859.6407938535139
+      ],
+      "campusReservation": {
+        "x": -1331.5502022425342,
+        "z": -872.6407938535139,
+        "halfX": 48,
+        "halfZ": 43,
+        "kind": "campus-reservation"
+      },
+      "originalRoadNode": "campus-yihe-arrival",
+      "nearestRoad": {
+        "from": "expansion--640--640",
+        "to": "expansion-0--640",
+        "point": [
+          -640,
+          -640
+        ],
+        "distanceWorld": 725.5920069476315,
+        "width": 16
+      },
+      "roadStatus": "unverified-not-open",
+      "basis": "existing-local-offsets-not-surveyed-entrances"
+    },
+    {
+      "facilityId": "xinying",
+      "buildingId": "xinying",
+      "name": "樂活新營日照中心",
+      "worldPosition": [
+        718.7315766476746,
+        0,
+        -3523.3340810109303
+      ],
+      "envelope": {
+        "facilityId": "xinying",
+        "name": "樂活新營日照中心",
+        "buildingId": "xinying",
+        "center": [
+          718.7315766476746,
+          -3523.3340810109303
+        ],
+        "halfX": 7,
+        "halfZ": 7,
+        "height": 27.6
+      },
+      "collider": {
+        "x": 718.7315766476746,
+        "z": -3523.3340810109303,
+        "halfX": 7,
+        "halfZ": 7,
+        "kind": "building"
+      },
+      "entrance": [
+        717.2815766476746,
+        -3514.93408101093
+      ],
+      "parking": [
+        [
+          697.7315766476746,
+          -3465.3340810109303
+        ],
+        [
+          704.7315766476746,
+          -3465.3340810109303
+        ],
+        [
+          732.7315766476746,
+          -3465.3340810109303
+        ],
+        [
+          739.7315766476746,
+          -3465.3340810109303
+        ]
+      ],
+      "triggers": [
+        {
+          "id": "mission-xinying",
+          "position": [
+            718.7315766476746,
+            -3483.3340810109303
+          ],
+          "radius": 4,
+          "kind": "mission-arrival"
+        },
+        {
+          "id": "discover-xinying",
+          "position": [
+            718.7315766476746,
+            -3483.3340810109303
+          ],
+          "radius": 28,
+          "kind": "discovery"
+        },
+        {
+          "id": "interact-xinying",
+          "position": [
+            718.7315766476746,
+            -3483.3340810109303
+          ],
+          "radius": 8,
+          "kind": "interaction"
+        }
+      ],
+      "arrival": [
+        718.7315766476746,
+        -3483.3340810109303
+      ],
+      "campusReservation": {
+        "x": 718.7315766476746,
+        "z": -3496.3340810109303,
+        "halfX": 48,
+        "halfZ": 43,
+        "kind": "campus-reservation"
+      },
+      "originalRoadNode": "campus-xinying-arrival",
+      "nearestRoad": {
+        "from": "expansion-100--640",
+        "to": "expansion-640--640",
+        "point": [
+          640,
+          -640
+        ],
+        "distanceWorld": 2844.4239060659897,
+        "width": 16
+      },
+      "roadStatus": "unverified-not-open",
+      "basis": "existing-local-offsets-not-surveyed-entrances"
+    },
+    {
+      "facilityId": "lohas-island",
+      "buildingId": "yuguang-community-center",
+      "name": "樂活島日間作業設施",
+      "worldPosition": [
+        -1217.5783315932588,
+        0,
+        844.523557079751
+      ],
+      "envelope": {
+        "facilityId": "lohas-island",
+        "name": "樂活島日間作業設施",
+        "buildingId": "yuguang-community-center",
+        "center": [
+          -1217.5783315932588,
+          844.523557079751
+        ],
+        "halfX": 11.35,
+        "halfZ": 7.35,
+        "height": 12
+      },
+      "collider": {
+        "x": -1217.5783315932588,
+        "z": 844.523557079751,
+        "halfX": 11.35,
+        "halfZ": 7.35,
+        "kind": "building"
+      },
+      "entrance": null,
+      "parking": [
+        [
+          -1238.5783315932586,
+          902.5235570797508
+        ],
+        [
+          -1231.5783315932586,
+          902.5235570797508
+        ],
+        [
+          -1203.5783315932586,
+          902.5235570797508
+        ],
+        [
+          -1196.5783315932586,
+          902.5235570797508
+        ]
+      ],
+      "triggers": [
+        {
+          "id": "discover-day-work",
+          "position": [
+            -1217.5783315932586,
+            884.5235570797508
+          ],
+          "radius": 32,
+          "kind": "discovery"
+        },
+        {
+          "id": "interact-day-work",
+          "position": [
+            -1217.5783315932586,
+            884.5235570797508
+          ],
+          "radius": 8,
+          "kind": "interaction"
+        }
+      ],
+      "arrival": [
+        -1217.5783315932586,
+        884.5235570797508
+      ],
+      "campusReservation": {
+        "x": -1217.5783315932586,
+        "z": 871.5235570797508,
+        "halfX": 42,
+        "halfZ": 43,
+        "kind": "campus-reservation"
+      },
+      "originalRoadNode": null,
+      "nearestRoad": {
+        "from": "expansion--1112-980",
+        "to": "expansion--1112-940",
+        "point": [
+          -1112,
+          940
+        ],
+        "distanceWorld": 119.26617215748865,
+        "width": 12
+      },
+      "roadStatus": "unverified-not-open",
+      "basis": "existing-local-offsets-not-surveyed-entrances"
+    }
+  ],
+  "distancePairs": [
+    {
+      "from": "永春大和日照中心",
+      "to": "樂活安南日照中心",
+      "worldUnits": 495.17,
+      "straightLineMetres": 4126,
+      "gameSecondsAtDisplayed120Kmh": 15,
+      "groundSecondsAt30Kmh": 495,
+      "groundSecondsAt60Kmh": 248,
+      "groundSecondsAt120Kmh": 124
+    },
+    {
+      "from": "永春大和日照中心",
+      "to": "樂活七股龍山日照中心",
+      "worldUnits": 1754.83,
+      "straightLineMetres": 14624,
+      "gameSecondsAtDisplayed120Kmh": 53,
+      "groundSecondsAt30Kmh": 1755,
+      "groundSecondsAt60Kmh": 877,
+      "groundSecondsAt120Kmh": 439
+    },
+    {
+      "from": "永春大和日照中心",
+      "to": "樂活七股義合日照中心",
+      "worldUnits": 1321.55,
+      "straightLineMetres": 11013,
+      "gameSecondsAtDisplayed120Kmh": 40,
+      "groundSecondsAt30Kmh": 1322,
+      "groundSecondsAt60Kmh": 661,
+      "groundSecondsAt120Kmh": 330
+    },
+    {
+      "from": "永春大和日照中心",
+      "to": "樂活新營日照中心",
+      "worldUnits": 4160.86,
+      "straightLineMetres": 34674,
+      "gameSecondsAtDisplayed120Kmh": 125,
+      "groundSecondsAt30Kmh": 4161,
+      "groundSecondsAt60Kmh": 2080,
+      "groundSecondsAt120Kmh": 1040
+    },
+    {
+      "from": "樂活安南日照中心",
+      "to": "樂活七股龍山日照中心",
+      "worldUnits": 1259.93,
+      "straightLineMetres": 10499,
+      "gameSecondsAtDisplayed120Kmh": 38,
+      "groundSecondsAt30Kmh": 1260,
+      "groundSecondsAt60Kmh": 630,
+      "groundSecondsAt120Kmh": 315
+    },
+    {
+      "from": "樂活安南日照中心",
+      "to": "樂活七股義合日照中心",
+      "worldUnits": 829.11,
+      "straightLineMetres": 6909,
+      "gameSecondsAtDisplayed120Kmh": 25,
+      "groundSecondsAt30Kmh": 829,
+      "groundSecondsAt60Kmh": 415,
+      "groundSecondsAt120Kmh": 207
+    },
+    {
+      "from": "樂活安南日照中心",
+      "to": "樂活新營日照中心",
+      "worldUnits": 3849.24,
+      "straightLineMetres": 32077,
+      "gameSecondsAtDisplayed120Kmh": 115,
+      "groundSecondsAt30Kmh": 3849,
+      "groundSecondsAt60Kmh": 1925,
+      "groundSecondsAt120Kmh": 962
+    },
+    {
+      "from": "樂活七股龍山日照中心",
+      "to": "樂活七股義合日照中心",
+      "worldUnits": 441.29,
+      "straightLineMetres": 3677,
+      "gameSecondsAtDisplayed120Kmh": 13,
+      "groundSecondsAt30Kmh": 441,
+      "groundSecondsAt60Kmh": 221,
+      "groundSecondsAt120Kmh": 110
+    },
+    {
+      "from": "樂活七股龍山日照中心",
+      "to": "樂活新營日照中心",
+      "worldUnits": 3221.14,
+      "straightLineMetres": 26843,
+      "gameSecondsAtDisplayed120Kmh": 97,
+      "groundSecondsAt30Kmh": 3221,
+      "groundSecondsAt60Kmh": 1611,
+      "groundSecondsAt120Kmh": 805
+    },
+    {
+      "from": "樂活七股義合日照中心",
+      "to": "樂活新營日照中心",
+      "worldUnits": 3329.78,
+      "straightLineMetres": 27748,
+      "gameSecondsAtDisplayed120Kmh": 100,
+      "groundSecondsAt30Kmh": 3330,
+      "groundSecondsAt60Kmh": 1665,
+      "groundSecondsAt120Kmh": 832
+    }
+  ],
+  "specialPairs": [
+    {
+      "facilities": [
+        "樂活全齡綜合診所",
+        "慈祥護理之家"
+      ],
+      "facilityIds": [
+        "clinic",
+        "cixiang"
+      ],
+      "worldUnits": 1.24,
+      "straightLineMetres": 10,
+      "knownEnvelopeIds": [
+        "clinic"
+      ],
+      "status": "pending-model-and-entrance-review"
+    },
+    {
+      "facilities": [
+        "康健老人長期照顧中心",
+        "康泰老人長期照顧中心"
+      ],
+      "facilityIds": [
+        "kangjian",
+        "kangtai"
+      ],
+      "worldUnits": 4.07,
+      "straightLineMetres": 34,
+      "knownEnvelopeIds": [],
+      "status": "pending-model-and-entrance-review"
+    },
+    {
+      "facilities": [
+        "美麗園老人長照中心",
+        "裕康美老人長照中心"
+      ],
+      "facilityIds": [
+        "meiliyuan",
+        "yukangmei"
+      ],
+      "worldUnits": 3.43,
+      "straightLineMetres": 29,
+      "knownEnvelopeIds": [],
+      "status": "pending-model-and-entrance-review"
+    }
+  ],
+  "candidateEnvelopes": [
+    {
+      "facilityId": "daihe",
+      "name": "永春大和日照中心",
+      "buildingId": "daihe",
+      "center": [
+        -849.2775616688991,
+        330.7722596732341
+      ],
+      "halfX": 7,
+      "halfZ": 6,
+      "height": 13
+    },
+    {
+      "facilityId": "annan",
+      "name": "樂活安南日照中心",
+      "buildingId": "annan",
+      "center": [
+        -1067.5805234991385,
+        -113.67521561253815
+      ],
+      "halfX": 6,
+      "halfZ": 7,
+      "height": 9.2
+    },
+    {
+      "facilityId": "longshan",
+      "name": "樂活七股龍山日照中心",
+      "buildingId": "longshan",
+      "center": [
+        -1578.5041202488728,
+        -1265.3628384920396
+      ],
+      "halfX": 6,
+      "halfZ": 6,
+      "height": 7
+    },
+    {
+      "facilityId": "yihe",
+      "name": "樂活七股義合日照中心",
+      "buildingId": "yihe",
+      "center": [
+        -1331.5502022425342,
+        -899.6407938535139
+      ],
+      "halfX": 6,
+      "halfZ": 6,
+      "height": 7
+    },
+    {
+      "facilityId": "xinying",
+      "name": "樂活新營日照中心",
+      "buildingId": "xinying",
+      "center": [
+        718.7315766476746,
+        -3523.3340810109303
+      ],
+      "halfX": 7,
+      "halfZ": 7,
+      "height": 27.6
+    },
+    {
+      "facilityId": "lohas-island",
+      "name": "樂活島日間作業設施",
+      "buildingId": "yuguang-community-center",
+      "center": [
+        -1217.5783315932588,
+        844.523557079751
+      ],
+      "halfX": 11.35,
+      "halfZ": 7.35,
+      "height": 12
+    },
+    {
+      "facilityId": "clinic",
+      "name": "樂活全齡綜合診所",
+      "buildingId": "clinic",
+      "center": [
+        -89.56927531156107,
+        932.099843499083
+      ],
+      "halfX": 2.5000000000000004,
+      "halfZ": 5,
+      "height": 13
+    },
+    {
+      "facilityId": "yongchun-home-nursing",
+      "name": "永春居家護理所",
+      "buildingId": "transport",
+      "center": [
+        -899.4893457623873,
+        1414.7365430513955
+      ],
+      "halfX": 4,
+      "halfZ": 4,
+      "height": 5
+    }
+  ],
+  "knownEnvelopeOverlaps": []
+}

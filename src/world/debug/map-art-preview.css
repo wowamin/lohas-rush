@@ -1,0 +1,293 @@
+.map-art-preview{
+  --map-brand-green:#234e35;
+  --map-cream:#fff9e8;
+  --map-grass:#bedf91;
+  --map-grass-light:#d7e9a4;
+  --map-grass-shadow:#acd47c;
+  --map-forest:#579b4a;
+  --map-mountain:#387a4c;
+  --map-mountain-highlight:#a6d75c;
+  --map-mountain-mid:#81bd4c;
+  --map-mountain-shadow:#3e8249;
+  --map-ocean:#57b8d5;
+  --map-ocean-light:#b4e5e3;
+  --map-ocean-deep:#369ebc;
+  --map-road:#999f96;
+  --map-road-marking:#fff;
+  --map-sand:#eedda8;
+  --map-mission:#d5aa42;
+  --map-player:#e9443d;
+  --map-site-name-size:26px;
+  --map-order-size:31px;
+  --map-caption-size:10px;
+  --map-radius:20px;
+  --map-shadow:0 12px 34px #284b3820;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100dvh;
+  min-height:520px;
+  overflow:hidden;
+  padding:0 24px;
+  color:var(--map-brand-green);
+  background:
+    radial-gradient(ellipse at 50% 28%,#fffdf2 0,#f6f2df 72%,#e9eddc 100%);
+  font-family:'Noto Sans TC',system-ui,sans-serif;
+}
+.map-art-header{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex:none;
+  height:82px;
+  padding:10px 24px;
+  background:linear-gradient(180deg,#fff9e8f5,#fff9e8a8 72%,transparent);
+}
+.map-art-header h1{
+  margin:0;
+  color:var(--map-brand-green);
+  font-size:clamp(20px,2.4vw,32px);
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.map-art-eyebrow{
+  margin:0 0 4px;
+  color:#71856a;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+}
+.map-art-status{
+  border:1px solid #d5dfc2;
+  border-radius:999px;
+  padding:8px 14px;
+  background:#fffdf1e8;
+  color:#5f745b;
+  font-size:12px;
+  font-weight:700;
+  box-shadow:0 3px 12px #38543b12;
+}
+.map-art-stage{
+  position:relative;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+  border:1px solid #ffffffc9;
+  border-radius:var(--map-radius);
+  background:#d9e9dd;
+  box-shadow:var(--map-shadow);
+}
+.map-art-svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.map-art-nameplate{
+  filter:drop-shadow(0 5px 5px #36533d25);
+}
+g[data-facility-marker]:focus-visible{
+  outline:none;
+}
+g[data-facility-marker]:focus-visible .map-art-marker-hit-target{
+  stroke:#e9a23b;
+  stroke-width:7;
+}
+.map-art-marker-badge{
+  filter:drop-shadow(0 4px 4px #36533d30);
+}
+.map-art-order{
+  fill:#234e35;
+  font:800 var(--map-order-size) 'Noto Sans TC',system-ui,sans-serif;
+}
+.map-art-site-name{
+  fill:#234e35;
+  font:700 var(--map-site-name-size) 'Noto Sans TC',system-ui,sans-serif;
+}
+.map-art-branch-tag{
+  fill:#71856a;
+  font:700 14px 'Noto Sans TC',system-ui,sans-serif;
+  letter-spacing:.05em;
+}
+.map-art-branch-tag{fill:#287890}
+.map-art-region-label{
+  fill:#fff9e8;
+  font:800 52px 'Noto Sans TC',system-ui,sans-serif;
+  text-anchor:middle;
+}
+.map-art-region-note{
+  fill:#edf4d8;
+  font:600 22px 'Noto Sans TC',system-ui,sans-serif;
+  text-anchor:middle;
+}
+.map-art-compass-label{
+  fill:#234e35;
+  font:800 26px system-ui,sans-serif;
+}
+.map-art-tools{
+  position:absolute;
+  top:18px;
+  right:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.map-art-level,.map-art-tools button{
+  min-height:38px;
+  border:1px solid #d7dfca;
+  border-radius:999px;
+  padding:8px 14px;
+  background:#fff9e8f2;
+  color:#31583c;
+  font-size:12px;
+  font-weight:700;
+  box-shadow:0 4px 12px #284b381a;
+}
+.map-art-tools button:disabled{
+  cursor:default;
+  opacity:.88;
+}
+.map-art-legend{
+  position:absolute;
+  right:18px;
+  bottom:60px;
+  z-index:1;
+  width:210px;
+  border:1px solid #fffdf5;
+  border-radius:18px;
+  padding:15px 17px;
+  background:#fff9e8ed;
+  box-shadow:0 8px 24px #26493827;
+  backdrop-filter:blur(8px);
+}
+.map-art-legend h2{
+  margin:0 0 10px;
+  color:#234e35;
+  font-size:17px;
+}
+.map-art-legend>div{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:28px;
+  color:#385a3d;
+  font-size:12px;
+  font-weight:650;
+}
+.map-art-legend small{
+  margin-left:auto;
+  color:#78856b;
+  font-size:9px;
+  font-weight:500;
+}
+.map-art-legend i{
+  display:inline-block;
+  flex:none;
+  width:20px;
+  height:12px;
+}
+.legend-player{
+  width:14px!important;
+  height:14px!important;
+  border:3px solid #fff;
+  border-radius:50%;
+  background:var(--map-player);
+  box-shadow:0 0 0 2px var(--map-player);
+}
+.legend-facility{
+  width:14px!important;
+  height:14px!important;
+  border:3px solid #fff9e8;
+  border-radius:50%;
+  background:var(--map-forest);
+  box-shadow:0 0 0 2px #4f8050;
+}
+.legend-branch{
+  width:14px!important;
+  height:14px!important;
+  border:3px solid #fff9e8;
+  border-radius:50%;
+  background:#57b8d5;
+  box-shadow:0 0 0 2px #347f95;
+}
+.legend-road{
+  height:7px!important;
+  border-top:2px dashed #fff;
+  border-bottom:5px solid var(--map-road);
+}
+.legend-land{
+  width:20px!important;
+  height:13px!important;
+  border-radius:4px;
+  background:var(--map-grass);
+}
+.legend-mountain{
+  width:0!important;
+  height:0!important;
+  border-right:10px solid transparent;
+  border-bottom:15px solid var(--map-mountain);
+  border-left:10px solid transparent;
+}
+.legend-water{
+  height:8px!important;
+  border-top:3px dashed var(--map-ocean);
+  border-bottom:3px dashed var(--map-ocean);
+}
+.map-art-ocean-label{
+  position:absolute;
+  top:38%;
+  left:2.5%;
+  color:#fff9e8;
+  font-size:clamp(14px,1.8vw,22px);
+  font-weight:800;
+  letter-spacing:.08em;
+  text-shadow:0 2px 6px #23698766;
+  writing-mode:vertical-rl;
+}
+.map-art-caveat{
+  position:absolute;
+  bottom:12px;
+  left:16px;
+  max-width:min(620px,calc(100% - 260px));
+  margin:0;
+  border-radius:8px;
+  padding:5px 9px;
+  background:#fff9e8c9;
+  color:#61745b;
+  font-size:var(--map-caption-size);
+  line-height:1.55;
+}
+.map-art-footer{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex:none;
+  min-height:38px;
+  padding:9px 10px 0;
+  color:#72806b;
+  font-size:var(--map-caption-size);
+}
+@media(max-width:760px){
+  .map-art-preview{padding:0 10px}
+  .map-art-header{height:68px;padding:8px 10px}
+  .map-art-eyebrow{font-size:8px}
+  .map-art-status{max-width:132px;padding:6px 9px;font-size:10px;text-align:center}
+  .map-art-stage{border-radius:14px}
+  .map-art-tools{top:10px;right:10px;gap:6px}
+  .map-art-level,.map-art-tools button{min-height:32px;padding:6px 9px;font-size:10px}
+  .map-art-legend{right:9px;bottom:44px;width:152px;padding:9px 11px;border-radius:13px}
+  .map-art-legend h2{margin-bottom:5px;font-size:14px}
+  .map-art-legend>div{min-height:23px;gap:7px;font-size:10px}
+  .map-art-legend small{font-size:8px}
+  .map-art-caveat{bottom:8px;left:8px;max-width:calc(100% - 170px);font-size:8px}
+  .map-art-footer{flex-direction:column;gap:2px;padding:5px 4px 2px;font-size:8px}
+  .map-art-branch-tag{font-size:11px}
+  .map-art-order{--map-order-size:28px}
+  .map-art-site-name{--map-site-name-size:24px}
+  .map-art-region-label{font-size:44px}
+  .map-art-region-note{font-size:18px}
+}

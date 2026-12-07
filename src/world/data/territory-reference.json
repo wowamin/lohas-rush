@@ -1,0 +1,47 @@
+{
+  "title": "樂活集團實際版圖",
+  "originalFileName": "樂活集團版圖_20261102-01.jpg",
+  "imageDateFromFileName": "2026-11-02",
+  "receivedAt": "2026-12-07",
+  "source": "user-provided-image",
+  "evidence": "使用者確認：這是我們實際的版圖位置",
+  "imagePath": "../references/lohas-territory-20261102.jpg",
+  "sha256": "73c4e22b407464ddc185e2c7c2c33907dc932db2192ff366c380af2236d0d625",
+  "confirmationScope": "actual-territory-layout",
+  "interpretation": "以原圖連線終點判讀相對分布及行政區；圖上沒有經緯度、比例尺或投影資訊，不由像素產生座標。圖檔日期取自檔名，不代表已證實製圖日期。",
+  "resolutions": [
+    {
+      "facilityId": "yongxia-home-care",
+      "confirmedAt": "2026-12-07",
+      "address": "臺南市新營區新北街204號1樓",
+      "source": "user-message",
+      "evidence": "使用者回覆：新營區新北街204號1樓",
+      "decision": "保留現有新營區地址及表列座標；圖上南區點位保留為來源差異，已釐清採用位置。"
+    }
+  ],
+  "entries": [
+    { "id": "xinying", "label": "樂活新營日照中心", "facilityId": "xinying", "district": "新營區", "note": "與新營住宿機構維持兩筆服務、共用既有xinying建築識別。" },
+    { "id": "xinying-residential", "label": "樂活新營長照住宿機構", "facilityId": "xinying-residential", "district": "新營區", "note": "沿用既有共享建築決定；不從圖示推定入口。" },
+    { "id": "foundation-north", "label": "溪北辦公室", "facilityId": null, "district": "柳營區", "note": "現有查核名冊沒有對應辦公室；保留圖示紀錄，地址及經緯度待補，不以柳營奇美看護中心代替。" },
+    { "id": "kangjian", "label": "康健老人長照中心", "facilityId": "kangjian", "district": "佳里區", "note": "與康泰分列，不因圖點靠近而合併。" },
+    { "id": "kangtai", "label": "康泰老人長照中心", "facilityId": "kangtai", "district": "佳里區", "note": "與康健分列，不因圖點靠近而合併。" },
+    { "id": "longshan", "label": "樂活七股龍山日照中心", "facilityId": "longshan", "district": "七股區", "note": "圖示位於義合西北側。" },
+    { "id": "yihe", "label": "樂活七股義合日照中心", "facilityId": "yihe", "district": "七股區", "note": "圖示位於龍山東南側。" },
+    { "id": "dongyuan", "label": "東園老人長照中心", "facilityId": "dongyuan", "district": "安南區", "note": "圖示位於七股據點南側。" },
+    { "id": "meiliyuan", "label": "美麗園老人長照中心", "facilityId": "meiliyuan", "district": "安南區", "note": "與裕康美分列，不因圖點靠近而合併。" },
+    { "id": "yukangmei", "label": "裕康美老人長照中心", "facilityId": "yukangmei", "district": "安南區", "note": "與美麗園分列，不因圖點靠近而合併。" },
+    { "id": "annan", "label": "樂活安南日照中心", "facilityId": "annan", "district": "安南區", "note": "圖示位於大和日照北側。" },
+    { "id": "daihe", "label": "大和日照中心", "facilityId": "daihe", "district": "北區", "note": "對應現有永春大和日照中心。" },
+    { "id": "lohas-island", "label": "樂活島日間作業設施", "facilityId": "lohas-island", "district": "安平區", "note": "圖示位於西南沿海；地理定位沿用有來源的表列候選。" },
+    { "id": "lohas-house", "label": "樂活屋老人長照中心", "facilityId": "lohas-house", "district": "南區", "note": "圖示位於永春／萬年群聚的北側。" },
+    { "id": "yongchun-nursing", "label": "永春護理之家&A單位", "facilityId": "yongchun-nursing", "district": "南區", "note": "以護理之家對應既有紀錄；A單位服務名稱保留在圖示標籤，不另生成建築或座標。" },
+    { "id": "wannian", "label": "萬年護理之家", "facilityId": "wannian", "district": "南區", "note": "圖示位於永春護理之家南側。" },
+    { "id": "yongxia-home-care", "label": "永夏居家", "facilityId": "yongxia-home-care", "district": "南區", "note": "圖示南區；使用者已確認以新營區新北街204號1樓為準，保留現有新營地址及座標。" },
+    { "id": "cixiang", "label": "慈祥護理之家", "facilityId": "cixiang", "district": "仁德區", "note": "與診所分列，不由接近的圖點推定同棟。" },
+    { "id": "lanting", "label": "蘭亭居護理之家", "facilityId": "lanting", "district": "歸仁區", "note": "圖示位於集團南部據點群東南側。" },
+    { "id": "yongchun-home-care", "label": "永春居家", "facilityId": "yongchun-home-care", "district": "南區", "note": "沿用使用者已確認的永春街9號地址；圖示不解除金華路座標排除決定。" },
+    { "id": "yongchun-home-nursing", "label": "永春居護所", "facilityId": "yongchun-home-nursing", "district": "南區", "note": "圖示位於萬年護理之家附近，仍保留獨立紀錄。" },
+    { "id": "clinic", "label": "樂活全齡綜合診所", "facilityId": "clinic", "district": "仁德區", "note": "圖示位於慈祥護理之家附近，仍保留獨立紀錄。" },
+    { "id": "foundation-image", "label": "樂活基金會", "facilityId": null, "district": "南區", "note": "圖示未標明溪南或溪北，身分待釐清；已確認的溪南辦公室仍為安南區海佃路四段17號，不能用本圖覆寫或恢復永春街舊候選。" }
+  ]
+}

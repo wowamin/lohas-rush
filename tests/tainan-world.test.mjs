@@ -40,7 +40,7 @@ test('simplification introduces no crossing boundary segments',()=>{
 test('the existing city remains on flat southwest land while eastern terrain is a closed background',()=>{
   for(let x=-720;x<=720;x+=120)for(let z=-720;z<=720;z+=120){assert(insideTainan(x,z),`${x},${z} city land`);assert.equal(terrainHeight(x,z),-.12);}
   assert.deepEqual([SPAWN.x,SPAWN.z],[0,32]);
-  assert.deepEqual(locations.map(l=>l.position),[[-308,0,-228],[308,0,-228],[-308,0,196],[308,0,196],[0,0,356]]);
+  assert.deepEqual(locations.map(l=>l.position),[[308,0,196],[308,0,-228],[-308,0,196],[-308,0,-228],[0,0,-684]]);
   assert(terrainHeight(3000,0)>150);assert.equal(insideOpenedArea(3000,0),false);assert(collides(3000,0));
   assert.equal(insideOpenedArea(-5000,900),false);assert(collides(-5000,900));
 });

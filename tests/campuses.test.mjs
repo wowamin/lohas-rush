@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Box3} from 'three';
-import {centerCampuses,campusPoint,campusArrivalNode,campusReservations,CAMPUS_BOULEVARD_OFFSET} from '../src/data/centerCampuses.ts';
-import {locations,obstacles,streetFurniture} from '../src/data/city.ts';
+import {centerCampuses,campusPoint,campusArrivalNode,campusReservations,campusAccessHalfWidth,CAMPUS_BOULEVARD_OFFSET} from '../src/data/centerCampuses.ts';
+import {buildings,locations,obstacles,streetFurniture} from '../src/data/city.ts';
 import {roads,nodeById,roadNodes,cityBlocks,findRoadRoute,CITY_LIMIT} from '../src/data/roadNetwork.ts';
 import {collides} from '../src/game/collision/collisionSystem.ts';
 import {transferAreaClear} from '../src/game/vehicle/passengerTransfer.ts';
@@ -10,26 +10,42 @@ import {wheelchairCollides} from '../src/game/vehicle/wheelchairController.ts';
 import {createCampusModel} from '../src/game/buildings/campusModel.ts';
 import {disposeModels} from '../src/game/assets/GameAssets.ts';
 
+test('virtual campus revision preserves station order, leaves the former south parcel empty and keeps its roads',()=>{
+  assert.deepEqual(locations.map(l=>l.id),['daihe','annan','longshan','yihe','xinying']);
+  assert.deepEqual(locations.map(l=>l.position),[[308,0,196],[308,0,-228],[-308,0,196],[-308,0,-228],[0,0,-684]]);
+  assert(!buildings.some(b=>Math.abs(b.x)<48+b.halfX&&Math.abs(b.z-383)<43+b.halfZ),'former Xinying parcel has no replacement building');
+  assert(!streetFurniture.some(f=>Math.abs(f.x)<48&&Math.abs(f.z-383)<43),'vacant parcel stays free of generated fixtures');
+  assert(roadNodes.some(n=>n.point[0]===0&&n.point[1]===396),'former drop-off road is retained');
+  for(const site of centerCampuses){
+    const building=buildings.find(b=>b.id===site.id);
+    assert.deepEqual([building.x,building.z],[site.x,site.z]);
+    assert(obstacles.some(o=>o.kind==='building'&&o.x===building.x&&o.z===building.z&&o.halfX===building.halfX&&o.halfZ===building.halfZ));
+  }
+});
+
 test('five campuses have navigable two-ended loops, clear parking, and distinct reserved land',()=>{
   assert.deepEqual(centerCampuses.map(s=>s.id),locations.map(l=>l.id));
-  assert.equal(new Set(centerCampuses.map(s=>s.courtHalfWidth)).size,1,'all campuses share the same plot width');
+  assert(centerCampuses.every(s=>s.courtHalfWidth===(s.id==='xinying'?30:46)),'only the north parcel needs a narrower forecourt');
   assert.equal(new Set(roadNodes.map(n=>n.id)).size,roadNodes.length);
   assert.equal(new Set(roadNodes.map(n=>n.point.join(','))).size,roadNodes.length);
   for(const site of centerCampuses){
     const location=locations.find(l=>l.id===site.id);
     assert.deepEqual(nodeById.get(campusArrivalNode(site)).point,location.arrival);
-    for(const point of [[site.x-64,site.z],[site.x+64,site.z],[site.x,site.z-64],campusPoint(site,0,CAMPUS_BOULEVARD_OFFSET)]){
+    for(const point of site.id==='xinying'?[]:[[site.x-64,site.z],[site.x+64,site.z],[site.x,site.z-64],campusPoint(site,0,CAMPUS_BOULEVARD_OFFSET)]){
       assert(roadNodes.some(node=>node.point[0]===point[0]&&node.point[1]===point[1]),`${site.id} shares the same connected district perimeter`);
     }
     const frontageLots=cityBlocks.filter(block=>block.district===site.district&&nodeById.has(block.lot.roadNode));
-    assert(frontageLots.some(block=>block.lot.arrival[1]===site.z-64),`${site.id} has shops facing its rear street`);
-    assert(frontageLots.some(block=>block.lot.arrival[1]===site.z+CAMPUS_BOULEVARD_OFFSET),`${site.id} has shops facing its frontage street`);
+    if(site.id!=='xinying'){
+      assert(frontageLots.some(block=>block.lot.arrival[1]===site.z-64),`${site.id} has shops facing its rear street`);
+      assert(frontageLots.some(block=>block.lot.arrival[1]===site.z+CAMPUS_BOULEVARD_OFFSET),`${site.id} has shops facing its frontage street`);
+    }
     assert(findRoadRoute('0-0',location.roadNode).length>1);
     for(const side of [-1,1]){
-      const point=campusPoint(site,side*32,CAMPUS_BOULEVARD_OFFSET);
+      const point=campusPoint(site,side*campusAccessHalfWidth(site),CAMPUS_BOULEVARD_OFFSET);
       const entrance=roadNodes.find(n=>n.point[0]===point[0]&&n.point[1]===point[1]);
       assert(entrance);
-      assert.equal(roads.filter(r=>r.from===entrance.id||r.to===entrance.id).length,3,'each entrance joins both boulevard directions');
+      const degree=roads.filter(r=>r.from===entrance.id||r.to===entrance.id).length;
+      assert(site.id==='xinying'?degree>=2:degree===3,'each entrance connects to the road graph');
     }
     for(const x of site.parkingXs)assert.equal(collides(...campusPoint(site,x,58)),false,'parking has no hidden collision');
     const reserve=campusReservations[centerCampuses.indexOf(site)];

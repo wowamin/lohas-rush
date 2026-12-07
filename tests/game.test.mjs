@@ -32,7 +32,7 @@ test('expanded city provides a 1440 m map and keeps the old and new outer roads 
   const nodes=roadNodes.filter(n=>n.id.startsWith('expansion-'));
   assert.ok(nodes.length>10);
   for(const node of nodes){assert.equal(collides(...node.point),false);assert.ok(findRoadRoute('0-0',node.id).length>1);}
-  assert.deepEqual(locations.map(l=>l.position),[[-308,0,-228],[308,0,-228],[-308,0,196],[308,0,196],[0,0,356]]);
+  assert.deepEqual(locations.map(l=>l.position),[[308,0,196],[308,0,-228],[-308,0,196],[-308,0,-228],[0,0,-684]]);
   const daihe = buildings.find(building => building.id === 'daihe');
   assert.ok(daihe);
   assert.deepEqual([daihe.halfX, daihe.halfZ, daihe.height], [7, 6, 13]);
@@ -180,7 +180,7 @@ test('100 sampled seeds keep generated buildings separate and preserve full arri
         assert.equal(collides(point.arrival[0] + Math.cos(angle) * 4, point.arrival[1] + Math.sin(angle) * 4), false);
       }
     }
-    assert.deepEqual(generated.centers.map(center => center.point.district), centerDistrictIds, 'exactly one center in each outer district');
+    assert.deepEqual(generated.centers.map(center => center.point.district), CITY_GENERATION_RULES.centerDistricts, 'exactly one center in each outer district');
     let previousIndex = -1;
     const shopLots = new Set(generated.shops.map(shop => shop.point.id));
     for (let i = 0; i < generated.centers.length; i++) {
@@ -210,7 +210,7 @@ test('infeasible density or spacing reports errors rather than dropping centers 
 });
 
 test('all candidate lots in different center districts meet the physical separation guarantee', () => {
-  const groups = centerDistrictIds.map(district => spawnPoints.filter(point => point.district === district));
+  const groups = CITY_GENERATION_RULES.centerDistricts.map(district => spawnPoints.filter(point => point.district === district));
   for (const group of groups) assert.equal(group.length, 1, 'each center has one deliberately reserved campus site');
   for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {
     for (const a of groups[i]) for (const b of groups[j]) {

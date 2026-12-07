@@ -26,7 +26,31 @@ try{
   const outline=await page.locator('[data-map-geography]').getAttribute('d');assert(outline.length>1000);
   await page.getByRole('button',{name:'展開完整 GPS 地圖',exact:true}).click();
   await expect(page.locator('.route-map svg')).toHaveAttribute('viewBox',`${worldMap.minX} ${worldMap.minZ} ${worldMap.size} ${worldMap.size}`);
-  await expect(page.locator('.map-current-dot')).toBeVisible();await expect(page.locator('[data-map-label="lohas-island"]')).toBeVisible();
+  await expect(page.locator('[data-map-terrain]')).toBeVisible();
+  await expect(page.locator('[data-map-mountains]')).toBeVisible();
+  await expect(page.locator('[data-map-coastline]')).toBeVisible();
+  await expect(page.locator('[data-open-playable-area]')).toBeVisible();
+  await expect(page.locator('[data-map-road]')).not.toHaveCount(0);
+  await expect(page.locator('[data-map-isometric-building]')).toHaveCount(0);
+  await expect(page.locator('[data-map-center] .map-center-dot')).toHaveCount(5);
+  await expect(page.locator('[data-map-facility] .map-island-dot')).toBeVisible();
+  await expect(page.locator('.map-current-dot')).toBeVisible();
+  await expect(page.locator('[data-map-label]')).toHaveCount(0);
+  const firstSite=page.locator('[data-map-center]').first(),firstSiteId=await firstSite.getAttribute('data-map-center');
+  await firstSite.focus();await page.keyboard.press('Enter');
+  await expect(page.locator(`[data-map-label="${firstSiteId}"]`)).toBeVisible();
+  await page.locator('[data-map-facility="lohas-island"]').click();
+  await expect(page.locator('[data-map-label]')).toHaveCount(1);
+  await expect(page.locator('[data-map-label="lohas-island"]')).toBeVisible();
+  const globalLabels=await page.locator('[data-map-label]').evaluateAll(labels=>labels.map(label=>{
+    const markerId=label.dataset.mapLabel;
+    const marker=document.querySelector(`[data-map-center="${markerId}"]`)??document.querySelector(`[data-map-facility="${markerId}"]`);
+    const labelBounds=label.getBoundingClientRect(),markerBounds=marker.getBoundingClientRect();
+    return{fontSize:parseFloat(getComputedStyle(label).fontSize),above:labelBounds.bottom<markerBounds.top,centered:Math.abs((labelBounds.left+labelBounds.right-markerBounds.left-markerBounds.right)/2)<1};
+  }));
+  assert.equal(globalLabels.length,1);assert(globalLabels.every(label=>Math.abs(label.fontSize-8*96/72)<.1&&label.above&&label.centered),JSON.stringify(globalLabels));
+  await page.locator('[data-map-facility="lohas-island"]').click();
+  await expect(page.locator('[data-map-label]')).toHaveCount(0);
   await expect(page.locator('.map-ocean-region')).toHaveText('臺灣海峽');
   await page.getByRole('button',{name:'畫面設定',exact:true}).click();
   assert(await page.evaluate(()=>Number(getComputedStyle(document.querySelector('.graphics-controls')).zIndex)>Number(getComputedStyle(document.querySelector('.route-map')).zIndex)),'quality controls remain above the expanded map');
@@ -34,6 +58,9 @@ try{
   await page.locator('.route-map').screenshot({path:`${folder}/map-desktop.png`});
   await page.getByRole('button',{name:'市區放大',exact:true}).click();
   await expect(page.locator('.route-map svg')).toHaveAttribute('viewBox','-722 -722 1444 1444');
+  await expect(page.locator('[data-map-city-block]')).not.toHaveCount(0);
+  await expect(page.locator('[data-map-city-buildings]')).toBeVisible();
+  await expect(page.locator('[data-map-fountain]')).toBeVisible();
   assert.equal(await page.locator('[data-map-geography]').getAttribute('d'),outline);
   await page.locator('.route-map').screenshot({path:`${folder}/map-city.png`});
   await page.getByRole('button',{name:'台南全域',exact:true}).click();
@@ -68,6 +95,8 @@ try{
   }
   assert.deepEqual(await read(),before);
   await page.setViewportSize({width:390,height:844});await dismissOrientationNotice(page);
+  const mobileMarkerDisplay=await page.locator('[data-map-center] .map-center-dot').first().evaluate(node=>getComputedStyle(node).display);
+  assert.notEqual(mobileMarkerDisplay,'none','facility dots stay visible in the mobile global map');
   await page.locator('.route-map').screenshot({path:`${folder}/map-mobile.png`});
   assert.equal(await page.locator('[data-map-geography]').getAttribute('d'),outline);
   for(const file of ['boundary.geojson','sources.json'])assert.equal((await page.request.get(new URL(`data/tainan/${file}`,page.url()).href)).status(),200);

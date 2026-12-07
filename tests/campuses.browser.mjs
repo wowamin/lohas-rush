@@ -23,11 +23,15 @@ try{
     const scene=_roots.get(document.querySelector('canvas')).store.getState().scene;
     return centerCampuses.map(site=>{
       const grounds=scene.getObjectByName(`campus-${site.id}-grounds`),building=scene.getObjectByName(`${site.id}-center-building`);
-      return{id:site.id,position:building.position.toArray(),groundsPosition:grounds.position.toArray(),rotation:grounds.rotation.y,parking:grounds.userData.parkingSpaces,arrival:locations.find(l=>l.id===site.id).arrival,expectedArrival:campusPoint(site,0,40)};
+      const marker=document.querySelector(`[data-map-center="${site.id}"] circle`);
+      return{id:site.id,position:building.position.toArray(),expectedPosition:[site.x,0,site.z],marker:[Number(marker.getAttribute('cx')),Number(marker.getAttribute('cy'))],groundsPosition:grounds.position.toArray(),rotation:grounds.rotation.y,parking:grounds.userData.parkingSpaces,arrival:locations.find(l=>l.id===site.id).arrival,expectedArrival:campusPoint(site,0,40)};
     });
   });
-  for(const site of sites){assert.deepEqual(site.position,site.groundsPosition);assert.deepEqual(site.arrival,site.expectedArrival);assert.equal(site.parking,['longshan','yihe'].includes(site.id)?6:4);}
+  for(const site of sites){assert.deepEqual(site.position,site.expectedPosition);assert.deepEqual(site.position,site.groundsPosition);assert.deepEqual(site.marker,[site.position[0],site.position[2]]);assert.deepEqual(site.arrival,site.expectedArrival);assert.equal(site.parking,['longshan','yihe'].includes(site.id)?6:4);}
   await page.locator('.route-map').screenshot({path:`${folder}/gps-desktop.png`});
+  await page.getByRole('button',{name:'市區放大',exact:true}).click();
+  await page.locator('.route-map').screenshot({path:`${folder}/gps-campus-layout.png`});
+  await page.getByRole('button',{name:'台南全域',exact:true}).click();
   // Independent views of the actual live scene. This never moves the car,
   // advances a mission, or replaces the game's main camera.
   const capture=async(id)=>{
@@ -48,7 +52,7 @@ try{
     await page.locator('#campus-review').screenshot({path:`${folder}/${id??'map-overview'}.png`});
     await page.evaluate(()=>{const r=window.__campusReviewRenderer;r.domElement.remove();r.dispose();r.forceContextLoss();delete window.__campusReviewRenderer;});
   };
-  await capture(null);await capture('longshan');await capture('yihe');await capture('lohas-island');
+  await capture(null);await capture('daihe');await capture('xinying');await capture('longshan');await capture('yihe');await capture('lohas-island');
   await page.keyboard.down('w');
   await expect.poll(()=>page.locator('.speed-panel strong').innerText().then(Number),{timeout:15000}).toBeGreaterThan(5);
   await page.keyboard.up('w');await page.keyboard.down('Space');

@@ -18,7 +18,10 @@ try {
   });
   await page.goto(baseURL); await dismissDrivingGuide(page);
   await page.bringToFront();
-  await page.locator('.target-label').filter({ hasText: '大和' }).waitFor();
+  // The first destination can be behind the initial chase camera after a
+  // campus move; readiness must not require its distant HTML label on screen.
+  await page.locator('.target-label').filter({ hasText: '大和' }).waitFor({state:'attached'});
+  await page.waitForFunction(()=>window.__LOHAS_RENDERING__?.environment==='ready');
   const rendererInfo=await page.evaluate(async()=>{
     const {_roots}=await import('/node_modules/.vite/deps/@react-three_fiber.js');
     const gl=_roots.get(document.querySelector('canvas')).store.getState().gl.getContext(),extension=gl.getExtension('WEBGL_debug_renderer_info');
