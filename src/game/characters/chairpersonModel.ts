@@ -167,14 +167,17 @@ export function createChairpersonModel() {
   curve([[-.06, 1.387, faceZ(-.06, 1.387) + .006], [0, 1.378, faceZ(0, 1.378) + .006],
     [.06, 1.387, faceZ(.06, 1.387) + .006]], .0022, '#b76a65', 'skin');
 
-  // Continuous bob shell with swept strands and silver-to-honey shading.
+  // Flowing shoulder-length shell with swept strands and silver-to-honey shading.
   const hairPoint = (phi: number, t: number, lift = 0): Point => {
     const wrap = Math.abs(Math.atan2(Math.sin(phi), Math.cos(phi)));
     const blend = THREE.MathUtils.smoothstep(wrap, .25, 1.35);
-    const theta = t * (.93 + 1.35 * blend);
+    const theta = t * (.93 + 1.8 * blend);
     const width = theta > Math.PI / 2 ? 1 - (theta - Math.PI / 2) * .08 : Math.sin(theta);
-    return [Math.sin(phi) * (.298 + lift) * width,
-      1.50 + (.325 + lift) * Math.cos(theta), -.035 + Math.cos(phi) * (.247 + lift) * width];
+    const flow = Math.sin(t * Math.PI * 2 + wrap * .8) * .055 * blend * t;
+    const sway = Math.sin(t * Math.PI * 2.15 + phi * 1.35) * .06 * blend * t;
+    return [Math.sin(phi) * (.298 + lift) * width + Math.sign(Math.sin(phi)) * flow + Math.cos(phi) * sway,
+      1.50 + (.325 + lift) * Math.cos(theta) - .42 * blend * t ** 3,
+      -.035 + Math.cos(phi) * (.247 + lift) * width - Math.sin(phi) * sway];
   };
   const positions: number[] = [], indices: number[] = [], rows = 28, columns = 80;
   for (let i = 0; i <= rows; i++) for (let j = 0; j <= columns; j++) positions.push(...hairPoint(j / columns * Math.PI * 2, Math.max(.001, i / rows)));

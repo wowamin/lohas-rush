@@ -1,5 +1,11 @@
 # 樂活長照城市與《樂活狂飆》開發紀錄
 
+## 2026-12-07｜董事長 IP 長髮造型
+
+將董事長角色原有短髮外殼延長至腰上，沿用既有髮色、髮絲線條與材質；以側向波浪及髮尾擺動塑造長髮飄逸感。未改動角色比例、姿勢、互動或場景碰撞。
+
+驗證：`npm.cmd run build` 通過（略過既有資產最佳化 prebuild）；`node tests/chairperson.browser.mjs` 桌機／手機測試通過，包含髮長、角色位置、單一實例、招呼動畫、重置及執行錯誤檢查。預覽截圖：`.test-artifacts/chairperson-closeup.png`、`chairperson-desktop.png`、`chairperson-mobile.png`。本次僅修改本機工作樹，未提交、推送或部署。
+
 ## 2026-12-07｜虛擬園區三站調整，暫停真實台南地圖擴建
 
 依使用者本輪新範圍，只調整現有虛擬園區。開始先執行pwd、git status及Git根目錄確認為D:/lohas-rush，保留既有未提交的地理預覽工作，未操作lohas_islands或執行破壞性Git操作。

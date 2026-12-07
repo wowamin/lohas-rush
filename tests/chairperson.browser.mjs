@@ -24,19 +24,21 @@ try {
       const headquarters=buildings.find(b=>b.id==='headquarters');
       const npc = state.scene.getObjectByName('headquarters-chairperson');
       const bounds = new Box3().setFromObject(npc);
+      const hair = npc.getObjectByName('chairperson-body-hair');
+      hair.geometry.computeBoundingBox();
       let count = 0;
       state.scene.traverse(node => { if (node.name === 'chairperson-character') count++; });
       return { position: npc.position.toArray(), min: bounds.min.toArray(), max: bounds.max.toArray(),
-        greeting: npc.getObjectByName('chairperson-greeting').rotation.z, count,
+        hairBottom: hair.geometry.boundingBox.min.y, greeting: npc.getObjectByName('chairperson-greeting').rotation.z, count,
         expected:[chairperson.x,chairperson.y,chairperson.z],facadeZ:headquarters.z+headquarters.halfZ };
     });
     const before = await inspect();
     assert.deepEqual(before.position, before.expected);
     assert.equal(before.count, 1, 'StrictMode leaves exactly one character');
     assert.ok(before.min[1] >= .31 && before.min[1] < .33, 'shoes rest on the entrance pavement');
+    assert.ok(before.hairBottom < .9, `long hair reaches the waist (${before.hairBottom})`);
     assert.ok(before.min[2] > before.facadeZ+.1 && before.max[2] < before.facadeZ+1, 'character clears the expanded facade and stays on pavement');
-    await page.waitForTimeout(450);
-    assert.notEqual((await inspect()).greeting, before.greeting, 'greeting animates');
+    await expect.poll(async () => (await inspect()).greeting).not.toBe(before.greeting);
     await page.keyboard.press('r');
     assert.deepEqual((await inspect()).position, before.position, 'reset preserves the NPC at headquarters');
     // Camera override for the inspection image only, after the game's camera update.
