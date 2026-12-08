@@ -30,6 +30,7 @@ export function TouchControls({ready}:{ready:boolean}) {
   const [showHint,setShowHint]=useState(()=>matchMedia('(max-width: 699px) and (orientation: portrait)').matches);
   const [pressed, setPressed] = useState<Record<number, TouchAction>>({});
   const [joystick, setJoystick] = useState<{ pointerId: number; originX: number; originY: number; left: number; top: number; offset: number } | null>(null);
+  const [hasTouchedJoystick,setHasTouchedJoystick]=useState(false);
   const joystickRef = useRef<HTMLButtonElement>(null);
   const activeJoystick = useRef<typeof joystick>(null);
   useEffect(() => {
@@ -86,6 +87,7 @@ export function TouchControls({ready}:{ready:boolean}) {
         onPointerDown={event => {
           if (event.button !== 0) return;
           event.preventDefault();
+          setHasTouchedJoystick(true);
           touchFeedback(event.pointerType);
           event.currentTarget.setPointerCapture(event.pointerId);
           const bounds=event.currentTarget.getBoundingClientRect();
@@ -108,7 +110,7 @@ export function TouchControls({ready}:{ready:boolean}) {
           if (event.code === 'ArrowLeft' || event.code === 'ArrowRight') { event.preventDefault(); touchController.release(-100); }
         }}
         onBlur={() => touchController.release(-100)}
-      >{joystick&&<span className="joystick-base" style={{left:joystick.left,top:joystick.top}}><span className="joystick-thumb" style={{transform:`translateX(${joystick.offset}px)`}} /></span>}<span className="sr-only">方向搖桿</span></button>
+      >{!hasTouchedJoystick&&ready&&!paused&&view==='game'&&<span className="joystick-hint" aria-hidden="true"><span className="joystick-hint-pad"><span className="joystick-hint-thumb">↔</span></span><span>拇指左右拖曳轉向</span></span>}{joystick&&<span className="joystick-base" style={{left:joystick.left,top:joystick.top}}><span className="joystick-thumb" style={{transform:`translateX(${joystick.offset}px)`}} /></span>}<span className="sr-only">方向搖桿</span></button>
       {controls.map(({ action, label, symbol }, index) =>
       <button key={action} type="button" className={`touch-button touch-${action}`}
         aria-label={outside ? action==='gas' ? '前進' : action==='reverse' ? '後退' : action==='brake' ? '停下' : label : label} aria-pressed={Object.values(pressed).includes(action)}

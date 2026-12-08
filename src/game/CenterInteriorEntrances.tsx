@@ -19,9 +19,8 @@ function Entrance({ center }: { center: CenterInterior }) {
   return <>
     <EntrancePortal id={center.id} position={position} rotation={location.rotation} onActivate={()=>{if(!isWorldOverview)enter();}}/>
     {!isWorldOverview&&<Html position={[position[0],4.9,position[1]]} center zIndexRange={[14, 0]} style={{ pointerEvents: 'auto' }}>
-      <a className="interior-entrance entrance-portal-prompt" href={href} aria-label={`進入${center.name}室內`} onPointerDown={event => event.stopPropagation()} onClick={() => useGame.getState().flushProgress()}>
-        <strong>進入室內 <span aria-hidden="true">→</span></strong>
-        <small>{center.name}・奶奶的室內散策</small>
+      <a className="interior-entrance entrance-portal-prompt" href={href} aria-label="進入室內" onPointerDown={event => event.stopPropagation()} onClick={() => useGame.getState().flushProgress()}>
+        <strong>進入室內</strong>
       </a>
     </Html>}
   </>;

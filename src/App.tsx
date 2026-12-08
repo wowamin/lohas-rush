@@ -29,7 +29,7 @@ function supported() {
   try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
 }
 function GraphicsFallback() {
-  return <div className="error"><span>LOHAS RUSH</span><h2>暫時無法啟動 3D 城市</h2><p>請使用支援 WebGL 2 的瀏覽器，開啟硬體加速後重新載入。</p><button onClick={() => window.location.reload()}>重新載入</button></div>;
+  return <div className="error"><span>LOHAS LOOP</span><h2>暫時無法啟動 3D 城市</h2><p>請使用支援 WebGL 2 的瀏覽器，開啟硬體加速後重新載入。</p><button onClick={() => window.location.reload()}>重新載入</button></div>;
 }
 class GraphicsBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -70,7 +70,7 @@ function HUD({touch, ready, onHelp, onJournal}:{touch:boolean;ready:boolean;onHe
           ? '已接近目的地。慢慢駛入金色圓環，即可記錄抵達並更新下一站。'
           : locations[mission].description;
   return <>
-    <header><a className="brand" href="./"><span className="brand-mark">樂</span><div><h1>樂活狂飆</h1><small className="brand-subtitle">LOHAS RUSH</small></div></a><div className="header-actions"><div className="city-tag"><i /> 虛構城市・遊戲情境 <span>V0.2-A</span></div><button type="button" className="guide-help journal-toggle" onClick={onJournal}>探索日記</button><button type="button" className="guide-help" onClick={onHelp}>操作說明</button></div></header>
+    <header><a className="brand" href="./"><span className="brand-mark">樂</span><div><h1>樂活兜一圈</h1><small className="brand-subtitle">Lohas Loop</small></div></a><div className="header-actions"><div className="city-tag"><i /> 虛構城市・遊戲情境 <span>V0.2-A</span></div><button type="button" className="guide-help journal-toggle" onClick={onJournal}>探索日記</button><button type="button" className="guide-help" onClick={onHelp}>操作說明</button></div></header>
     <aside className={`mission-panel${missionCollapsed ? ' is-collapsed' : ''}`} aria-label="服務路線">
       <div className="mission-summary">
         <div aria-hidden={missionCollapsed}><strong>{completed ? '五站任務完成' : `下一站：${locations[mission].name}`}</strong><small>{completed ? `${locations.length} 站皆已抵達` : `第 ${mission + 1} / ${locations.length} 站 · ${distance} m`}</small></div>

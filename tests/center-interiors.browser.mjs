@@ -33,9 +33,11 @@ try {
       }
     }, { saved, centers: CENTER_INTERIORS });
     await page.goto(base); await dismissDrivingGuide(page);
-    const entrance = page.getByRole('link', { name: `進入${center.name}室內`, exact: true });
+    const entrance = page.getByRole('link', { name: '進入室內', exact: true });
     await target(page, entrance);
     await expect(page.locator('.interior-entrance')).toHaveCount(1);
+    await expect(entrance).toHaveText('進入室內');
+    assert.equal(await entrance.evaluate(node => getComputedStyle(node).boxShadow), 'none');
     assert.equal(new URL(await entrance.getAttribute('href'), page.url()).href, new URL(interiorHref(center, './'), base).href);
     await page.screenshot({ path: `${folder}/${center.id}-${mobile ? 'mobile' : 'desktop'}-entrance.png` });
     const journal = await page.evaluate(() => localStorage.getItem('lohas-rush:exploration'));

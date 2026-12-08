@@ -46,7 +46,7 @@ export default function ReferenceWorldPreview() {
   };
   return <main className="reference-world-preview" data-reference-world-preview data-activated={String(layout.enabled)} data-mode={mode}>
     <header className="rw-header">
-      <div><span className="rw-eyebrow">LOHAS RUSH / REFERENCE WORLD</span><h1>把參考圖，變成同一個世界。</h1>
+      <div><span className="rw-eyebrow">LOHAS LOOP / REFERENCE WORLD</span><h1>把參考圖，變成同一個世界。</h1>
         <p>Phase 1 配置已確認，Phase 2 成果待審核。此頁僅呈現藍圖；模型、碰撞與實際可達性尚待驗收。</p></div>
       <a href="?scene=world-overview">檢視實際 3D 世界</a>
     </header>

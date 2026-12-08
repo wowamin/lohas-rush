@@ -117,7 +117,7 @@ export default function MapArtPreview() {
   return <main className="map-art-preview" data-map-art-preview>
     <header className="map-art-header">
       <div>
-        <p className="map-art-eyebrow">LOHAS RUSH · PHASE 2 VISUAL PREVIEW</p>
+        <p className="map-art-eyebrow">LOHAS LOOP · PHASE 2 VISUAL PREVIEW</p>
         <h1>台南地景・遊戲道路</h1>
       </div>
       <span className="map-art-status">開發預覽 · 不影響正式遊戲</span>

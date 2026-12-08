@@ -56,11 +56,15 @@ try{
   await page.screenshot({path:'.test-artifacts/mobile-interface/portrait-notice.png'});
   await page.setViewportSize({width:844,height:390});
   await expect(notice).toHaveCount(0);await expect.poll(async()=>(await read(page)).paused).toBe(false);await zones(page,844,390);
+  await expect(page.locator('.joystick-hint')).toBeVisible();
+  const joystickHintOpacity=Number(await page.locator('.joystick-hint').evaluate(node=>getComputedStyle(node).opacity));
+  assert(joystickHintOpacity>0&&joystickHintOpacity<1,'direction joystick hint is semi-transparent');
   await page.screenshot({path:'.test-artifacts/mobile-interface/landscape.png'});
   const cdp=await page.context().newCDPSession(page);
   const joy=await page.locator('.touch-joystick').boundingBox(),gas=await page.locator('.touch-gas').boundingBox();
   const joystickPoint={id:1,x:joy.x+joy.width*.7,y:joy.y+joy.height*.55};
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[joystickPoint,{id:2,x:gas.x+gas.width/2,y:gas.y+gas.height/2}]});
+  await expect(page.locator('.joystick-hint')).toHaveCount(0);
   await expect.poll(async()=>(await read(page)).throttle).toBe(1);
   const joystickBase=await page.locator('.joystick-base').boundingBox();
   assert(joystickBase&&Math.abs(joystickBase.x+joystickBase.width/2-joystickPoint.x)<2&&Math.abs(joystickBase.y+joystickBase.height/2-joystickPoint.y)<2,'floating joystick centers at initial finger position');

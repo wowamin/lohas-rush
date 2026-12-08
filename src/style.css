@@ -78,6 +78,9 @@
   .touch-controls{--landscape-gas-width:clamp(74px,11vw,96px);--landscape-brake-width:clamp(68px,10vw,82px);--landscape-pedal-gap:20px}
   .touch-joystick{display:block;position:absolute;left:0;top:50%;bottom:var(--controls-bottom);width:50vw;height:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:transparent;touch-action:none;pointer-events:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   .touch-joystick:hover,.touch-joystick:active,.touch-joystick[aria-pressed=true]{background:transparent}
+  .joystick-hint{position:absolute;left:50%;top:62%;display:grid;justify-items:center;gap:7px;transform:translate(-50%,-50%);color:#fff;font-size:11px;font-weight:600;white-space:nowrap;opacity:.72;text-shadow:0 1px 4px #173c39;pointer-events:none}
+  .joystick-hint-pad{display:grid;place-items:center;width:82px;height:82px;border:1px solid #fff9;border-radius:50%;background:#284c4466;box-shadow:0 3px 14px #173c3940}
+  .joystick-hint-thumb{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffffd9;border-radius:50%;background:#fffdf1db;box-shadow:0 2px 8px #304b3d38;color:#315946;font-size:20px;line-height:1}
   .touch-left,.touch-right{display:none}
   .touch-controls:not(.is-wheelchair) .touch-brake{right:calc(var(--controls-right) + var(--landscape-gas-width) + var(--landscape-pedal-gap));width:var(--landscape-brake-width);height:clamp(82px,26vh,108px)}
   .touch-controls:not(.is-wheelchair) .touch-gas{width:var(--landscape-gas-width);height:clamp(92px,30vh,122px)}
@@ -92,13 +95,13 @@
 .transfer-button:hover:not(:disabled){background:#2f5e4c;color:#fff8e2}
 
 canvas.is-orbiting{cursor:grabbing}@media(any-pointer:coarse){.mouse-look-hint{display:none}}
-.brand small.brand-subtitle{letter-spacing:.5px;font-size:10px;line-height:1.5}
+.brand small.brand-subtitle{letter-spacing:.5px;font-size:18pt;line-height:1.2}
 .journey-intro{font-size:12px;line-height:1.8;color:#526b5b;margin:12px 0}
 .scenario-note{font-size:11px;line-height:1.8;color:#65745e;background:#edf0e1;border-radius:7px;padding:9px;margin:10px 0 18px}
 .objective .arrival-note{color:#466b50;margin:8px 0}
 #mission-details:not([hidden]){max-height:max(100px,calc(100dvh - 570px))}
 .objective{margin-bottom:18px}
-@media(any-pointer:coarse),(max-width:850px){.brand small.brand-subtitle{font-size:8px;letter-spacing:0}.journey-intro{font-size:11px;line-height:1.7;margin:10px 0}.scenario-note{font-size:10px;line-height:1.7;margin:8px 0;padding:7px}#mission-details:not([hidden]){max-height:max(70px,calc(100dvh - 400px))}.objective .mission-guidance{display:block;font-size:11px;line-height:1.7}}
+@media(any-pointer:coarse),(max-width:850px){.brand small.brand-subtitle{font-size:18pt;letter-spacing:0}.journey-intro{font-size:11px;line-height:1.7;margin:10px 0}.scenario-note{font-size:10px;line-height:1.7;margin:8px 0;padding:7px}#mission-details:not([hidden]){max-height:max(70px,calc(100dvh - 400px))}.objective .mission-guidance{display:block;font-size:11px;line-height:1.7}}
 @media(max-height:500px) and (orientation:landscape){#mission-details:not([hidden]){max-height:80px}.objective .mission-guidance{display:block}}
 .map-center-mobile-dot{display:none}
 .route-map-canvas{position:relative;isolation:isolate}
@@ -158,7 +161,7 @@ canvas.is-orbiting{cursor:grabbing}@media(any-pointer:coarse){.mouse-look-hint{d
 @media(any-pointer:coarse) and (orientation:landscape),(max-width:850px) and (orientation:landscape){.route-map.is-collapsed{top:calc(78px + env(safe-area-inset-top));bottom:auto;width:min(80px,22vh)}.destination-strip{right:max(104px,calc(104px + env(safe-area-inset-right)))}}
 .orientation-notice{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #d7dece;border-radius:20px;background:#fffdf4;color:#284c44;padding:24px;text-align:center;box-shadow:0 20px 60px #173c3940;font-size:16px;line-height:1.8}.orientation-notice::backdrop{background:#173c3977}.orientation-notice h2{font-size:25px;margin:12px 0}.orientation-notice p{margin:12px 0}.orientation-notice button{width:100%;min-height:48px;margin:8px 0 12px;background:#356f5e;color:#fffdf4;font-size:16px}.orientation-notice small{display:block;font-size:14px}.rotate-phone{display:flex;align-items:center;justify-content:center;gap:12px;height:56px}.rotate-phone span{display:block;width:29px;height:45px;border:3px solid #356f5e;border-radius:6px;transform:rotate(-30deg)}.rotate-phone b{font-size:38px;font-weight:400}.guide-landscape-tip{background:#e6eee2;padding:12px;border-radius:9px}
 .touch-hint p{background:#173c39e8;border-radius:999px;box-shadow:0 3px 12px #173c3940;color:#fff;text-shadow:0 1px 2px #102623!important}.drive-caption{background:#fffdf1e8;border-radius:10px;padding:10px 14px;box-shadow:0 3px 12px #173c3920;top:140px}.drive-caption p{font-size:14px;letter-spacing:0;margin:4px 0}.world-label{background:#fffdf1f2;text-shadow:0 1px 1px #fff}
-.interior-entrance{display:grid;gap:4px;min-height:48px;min-width:164px;padding:11px 15px;border:1px solid #fffdf4;border-radius:12px;background:#356f5ef2;color:#fff9e6;text-align:center;text-decoration:none;box-shadow:0 5px 18px #173c3933;white-space:nowrap;touch-action:manipulation;cursor:pointer}.interior-entrance:hover{background:#284f43}.interior-entrance strong{font-size:14px;font-weight:600}.interior-entrance strong span{margin-left:8px}.interior-entrance small{font-size:10px;color:#e0ebd8}
+.interior-entrance{display:grid;gap:4px;min-height:48px;min-width:164px;padding:11px 15px;border:1px solid #fffdf4;border-radius:12px;background:#356f5ef2;color:#fff9e6;text-align:center;text-decoration:none;white-space:nowrap;touch-action:manipulation;cursor:pointer}.interior-entrance:hover{background:#284f43}.interior-entrance strong{font-size:14px;font-weight:600}.interior-entrance small{font-size:10px;color:#e0ebd8}
 @media(max-width:850px) and (orientation:portrait),(any-pointer:coarse) and (orientation:portrait){.interior-entrance{transform:translateY(130px)}}
 @media(any-pointer:coarse) and (orientation:landscape),(max-width:850px) and (orientation:landscape){
   main{--landscape-control-right:max(36px,calc(env(safe-area-inset-right) + 24px))}

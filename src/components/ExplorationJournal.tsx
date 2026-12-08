@@ -49,7 +49,7 @@ export function ExplorationJournal({onClose}:{onClose:()=>void}){
   };
   const list=explorationLocations.filter(location=>(category==='all'||location.category===category)&&(status==='all'||explorationStatus(entries[location.id])===status));
   return <dialog className="exploration-journal" ref={dialog} aria-labelledby="journal-heading" onCancel={event=>{event.preventDefault();if(confirmClear)setConfirmClear(false);else close();}}>
-    <div className="journal-heading"><div><span className="eyebrow">LOHAS RUSH · 我的城市探索</span><h2 id="journal-heading">探索日記</h2></div><button type="button" onClick={close} aria-label="關閉探索日記">關閉 ×</button></div>
+    <div className="journal-heading"><div><span className="eyebrow">LOHAS LOOP · 我的城市探索</span><h2 id="journal-heading">探索日記</h2></div><button type="button" onClick={close} aria-label="關閉探索日記">關閉 ×</button></div>
     {confirmClear?<section className="journal-clear-confirm" aria-labelledby="journal-clear-heading">
       <h3 id="journal-clear-heading">確定清除探索資料？</h3><p>這會刪除本機的所有據點發現與探索完成紀錄。五站主線進度、車輛位置與操作引導設定不受影響。</p>
       <div className="journal-actions"><button ref={cancelClear} type="button" onClick={()=>setConfirmClear(false)}>取消，保留日記</button><button type="button" className="journal-danger" onClick={()=>{explorationStore.getState().clearJournal(true);setSelection(null);setFeedback('探索日記已清除，主線進度不變。');setConfirmClear(false);}}>確定清除探索資料</button></div>

@@ -46,7 +46,7 @@ export function OfflinePanel({ onClose }: { onClose: () => void }) {
     </section>
     <section><h3>加到主畫面</h3>
       {pwa.installed ? <p>目前已在應用程式模式中遊玩。</p> : <>
-        {pwa.installPrompt && <button type="button" className="offline-primary" disabled={installing} onClick={() => void install()}>{installing ? '正在開啟安裝提示…' : '安裝樂活狂飆'}</button>}
+        {pwa.installPrompt && <button type="button" className="offline-primary" disabled={installing} onClick={() => void install()}>{installing ? '正在開啟安裝提示…' : '安裝樂活兜一圈'}</button>}
         <p>iPhone／iPad：在 Safari 按「分享」，選「加入主畫面」。<br/>Android／桌機：在瀏覽器選單選「安裝應用程式」或「加入主畫面」（依瀏覽器支援而定）。</p>
         <p>從主畫面啟動時會優先使用全螢幕；部分裝置以獨立視窗顯示。</p>
       </>}

@@ -17,7 +17,7 @@ export function DrivingGuide({touch, onClose}:{touch:boolean;onClose:()=>void}) 
     return ()=>modal?.close();
   },[]);
   return <dialog className="driving-guide" ref={dialog} aria-labelledby="guide-title" aria-describedby="guide-intro" onCancel={event=>{event.preventDefault();finish();}}>
-    <span className="eyebrow">LOHAS RUSH · 操作引導</span>
+    <span className="eyebrow">LOHAS LOOP · 操作引導</span>
     <h2 id="guide-title">開車探索城市，從每一站認識樂活。</h2>
     <p id="guide-intro">自由駕駛，或跟著金色導航依序走訪大和、安南、龍山、義合、新營。駛入圓環會自動記錄抵達；奶奶上下車是可自由選擇的體驗。</p>
     <h3>{touch?'手機／平板觸控':'桌機鍵盤與滑鼠'}</h3>
