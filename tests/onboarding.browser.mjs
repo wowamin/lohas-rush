@@ -41,7 +41,7 @@ try{
       if(expanded)await mobile.getByRole('button',{name:'展開資訊欄',exact:true}).click();
       if(expanded)await expect(mobile.locator('.mission-panel')).toHaveCSS('transform','none');
       else await expect.poll(async()=>Math.abs((await mobile.locator('.mission-panel').boundingBox()).x+(await mobile.locator('.mission-panel').boundingBox()).width)).toBeLessThan(1);
-      const boxes=await mobile.locator('.mission-panel:not(.is-collapsed), .mission-panel.is-collapsed .mission-toggle, .destination-strip, .route-map, .speed-panel, .passenger-panel, .touch-button, .touch-joystick').evaluateAll(nodes=>nodes.filter(n=>n.checkVisibility()).map(n=>{const r=n.getBoundingClientRect();return {name:n.className,x:r.x,y:r.y,right:r.right,bottom:r.bottom};}));
+      const boxes=await mobile.locator('.mission-panel:not(.is-collapsed), .mission-panel.is-collapsed .mission-toggle, .destination-strip, .route-map, .speed-panel, .passenger-panel, .touch-button').evaluateAll(nodes=>nodes.filter(n=>n.checkVisibility()).map(n=>{const r=n.getBoundingClientRect();return {name:n.className,x:r.x,y:r.y,right:r.right,bottom:r.bottom};}));
       for(const b of boxes)assert.ok(b.x>=-1&&b.y>=-1&&b.right<=width+1&&b.bottom<=height+1,JSON.stringify({name,expanded,outside:b}));
       for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++)assert.ok(!overlap(boxes[i],boxes[j]),JSON.stringify({name,expanded,overlap:[boxes[i],boxes[j]]}));
       assert.equal(await mobile.evaluate(()=>document.documentElement.scrollHeight>innerHeight),false);
@@ -52,6 +52,10 @@ try{
   }
   await mobile.locator('.route-map-toggle').click();
   await expect(mobile.locator('.route-map')).not.toHaveClass(/is-collapsed/);
+  const expandedMap=await mobile.locator('.route-map').boundingBox();
+  assert(expandedMap.x>=20&&expandedMap.y>=20&&expandedMap.x+expandedMap.width<=568-20&&expandedMap.y+expandedMap.height<=320-20,'expanded landscape map remains within safe visual margins');
+  const destination=await mobile.locator('.destination-strip').boundingBox();
+  assert(!overlap(expandedMap,{x:destination.x,y:destination.y,right:destination.x+destination.width,bottom:destination.y+destination.height}),'expanded landscape map does not cover destination information');
   await mobile.locator('.route-map-toggle').click();
   await expect(mobile.locator('.route-map')).toHaveClass(/is-collapsed/);
   await mobile.close();

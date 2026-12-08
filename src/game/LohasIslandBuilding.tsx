@@ -9,6 +9,9 @@ import { useGame } from '../stores/game';
 import { createLohasIslandModel, attachLohasIslandReplacement } from './buildings/lohasIslandModel';
 import { disposeModels } from './assets/GameAssets';
 import { createGltfLoader } from './assets/gltfLoader';
+import { EntrancePortal } from './portals/EntrancePortal';
+import { isWorldOverview } from '../world/debug/overviewMode';
+import { entrancePortals } from '../data/entrancePortals';
 
 function createSignage() {
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1024;
@@ -29,13 +32,18 @@ export function LohasIslandEntrance({ onExplore }: { onExplore: () => void }) {
   const x = useGame(s => s.x), z = useGame(s => s.z), speed = useGame(s => s.speed), paused = useGame(s => s.controlsPaused);
   const entry = useStore(explorationStore, s => s.entries[lohasIslandFacility.legacyExplorationId]);
   const point = explorationLocations.find(p => p.id === lohasIslandFacility.legacyExplorationId)!;
-  if (paused || Math.hypot(x - point.position[0], z - point.position[1]) > point.interactionRadius) return null;
+  const distance=Math.hypot(x-point.position[0],z-point.position[1]);
   const ready = speed === 0 && explorationStore.getState().interactionProblem(point.id) === null;
-  return <Html position={[point.position[0], 2.4, point.position[1]]} center zIndexRange={[16, 12]}>
-    <button className="interior-entrance" data-lohas-island-prompt disabled={!ready} type="button" onClick={() => {
+  const activate=()=>{if(!paused&&ready&&explorationStore.getState().beginInteraction(point.id))onExplore();};
+  if(distance>60&&!isWorldOverview)return null;
+  return <>
+    <EntrancePortal id={lohasIslandFacility.facilityId} position={entrancePortals.find(p=>p.facilityId===lohasIslandFacility.facilityId)!.position} rotation={lohasIslandPlacement.rotation} onActivate={activate}/>
+    {!paused&&!isWorldOverview&&distance<=point.interactionRadius&&<Html position={[point.position[0],4.9,point.position[1]]} center zIndexRange={[16, 12]}>
+    <button className="interior-entrance entrance-portal-prompt" data-lohas-island-prompt disabled={!ready} type="button" onClick={() => {
       if (explorationStore.getState().beginInteraction(point.id)) onExplore();
     }}><strong>{entry?.completedAt != null ? '重讀樂活島日記' : '了解樂活島'}</strong><small>{ready ? '身心障礙日間作業設施' : '請先完全停穩再互動'}</small></button>
-  </Html>;
+  </Html>}
+  </>;
 }
 
 export function LohasIslandBuilding({ modelUrl = lohasIslandAsset.glbUrl }: { modelUrl?: string | null }) {

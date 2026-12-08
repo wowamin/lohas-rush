@@ -1,7 +1,7 @@
 import {referenceWorldLayout} from '../src/world/data/referenceWorld.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createVehicle, interpolateVehicle, stepVehicle, MAX_FORWARD_SPEED } from '../src/game/vehicle/drivingPhysics.ts';
+import { createVehicle, interpolateVehicle, stepVehicle, resolveBrakeReverse, MAX_FORWARD_SPEED } from '../src/game/vehicle/drivingPhysics.ts';
 import { collides, CAR_RADIUS } from '../src/game/collision/collisionSystem.ts';
 import { hasArrived } from '../src/game/missions/missionSystem.ts';
 import { locations, obstacles, CITY_LIMIT } from '../src/data/city.ts';
@@ -310,6 +310,13 @@ test('braking and coasting reduce speed; throttle with brake remains slow', () =
   assert.ok(coast.speed < 7);
   drive(brake, { ...idle, throttle: 1, brake: true }, 120);
   assert.ok(brake.speed < 1.4);
+});
+
+test('combined touch brake brakes forward and reverses from rest or reverse speed', () => {
+  assert.deepEqual(resolveBrakeReverse(4, true), { brake: true, reverse: false });
+  assert.deepEqual(resolveBrakeReverse(0, true), { brake: false, reverse: true });
+  assert.deepEqual(resolveBrakeReverse(-1, true), { brake: false, reverse: true });
+  assert.deepEqual(resolveBrakeReverse(4, false), { brake: false, reverse: false });
 });
 
 test('top-speed approaches cannot tunnel through buildings or city limits; reverse escapes contact', () => {

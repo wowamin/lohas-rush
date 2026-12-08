@@ -56,7 +56,7 @@ try{
   assert(await page.evaluate(()=>Number(getComputedStyle(document.querySelector('.graphics-controls')).zIndex)>Number(getComputedStyle(document.querySelector('.route-map')).zIndex)),'quality controls remain above the expanded map');
   await page.getByRole('button',{name:'畫面設定',exact:true}).click();
   await page.locator('.route-map').screenshot({path:`${folder}/map-desktop.png`});
-  await page.getByRole('button',{name:'市區放大',exact:true}).click();
+  await page.getByRole('button',{name:'放大',exact:true}).click();
   await expect(page.locator('.route-map svg')).toHaveAttribute('viewBox','-722 -722 1444 1444');
   await expect(page.locator('[data-map-city-block]')).not.toHaveCount(0);
   await expect(page.locator('[data-map-city-buildings]')).toBeVisible();

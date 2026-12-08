@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { locations } from '../data/city';
 import { useGame } from '../stores/game';
-import { createVehicle, interpolateVehicle, MAX_SUBSTEPS, STEP, stepVehicle } from './vehicle/drivingPhysics';
+import { createVehicle, interpolateVehicle, MAX_SUBSTEPS, resolveBrakeReverse, STEP, stepVehicle } from './vehicle/drivingPhysics';
 import { useDrivingInput } from './vehicle/useDrivingInput';
 import { touchController } from './vehicle/touchController';
 import { hasArrived } from './missions/missionSystem';
@@ -81,10 +81,12 @@ export function Car({ lowDetail = false }: { lowDetail?: boolean }) {
         steer:controlsChanged ? 0 : Math.max(-1,Math.min(1,steer-touchController.InputSteer)),
         brake:controlsChanged || pressed.has('Space') || touchController.InputBrake>0,
       },s,STEP);
-      const throttle = Math.max(forward, touchController.InputThrottle) - Math.max(reverse, touchController.InputReverse);
-      const reversing = Math.max(reverse, touchController.InputReverse) > 0;
+      const brakeReverse = resolveBrakeReverse(s.speed, touchController.InputBrake > 0);
+      const combinedReverse = oldPhase !== 'outside' && brakeReverse.reverse;
+      const throttle = Math.max(forward, touchController.InputThrottle) - Math.max(reverse, touchController.InputReverse, Number(combinedReverse));
+      const reversing = Math.max(reverse, touchController.InputReverse, Number(combinedReverse)) > 0;
       const steering = Math.max(-1, Math.min(1, steer - touchController.InputSteer));
-      const braking = pressed.has('Space') || touchController.InputBrake > 0;
+      const braking = pressed.has('Space') || (oldPhase === 'outside' ? touchController.InputBrake > 0 : brakeReverse.brake);
       if (transfer.current.locked || lockInputsThisFrame) s.speed = 0;
       else stepVehicle(s, { throttle, steer: steering, brake: braking });
       const turning = transfer.current.phase === 'stowed' && !lockInputsThisFrame && Math.abs(s.speed) >= 0.5 && Math.abs(steering) >= 0.15;

@@ -31,13 +31,14 @@ export function RouteMap() {
   const mission = useGame(s => s.missionIndex), completed = useGame(s => s.completed);
   const node = nearestRoadNode(x, z);
   const route = useMemo(() => findRoadRoute(node, locations[mission].roadNode).map(p => p.join(',')).join(' '), [node, mission]);
-  const extent = global?worldMap.size/2:CITY_LIMIT+2;
-  const localExtent = 34;
+  const cityMapRadius=(CITY_LIMIT+2)/5;
+  const extent = global?worldMap.size/2:cityMapRadius;
+  const localExtent = cityMapRadius;
   const viewExtent = collapsed ? localExtent : extent;
   const mapScale = collapsed ? localExtent / extent : 1;
   const markerScale = extent / 162;
   const waveTile = worldMap.size * .055;
-  const nearX=Math.abs(x)<=CITY_LIMIT&&Math.abs(z)<=CITY_LIMIT?0:x,nearZ=Math.abs(x)<=CITY_LIMIT&&Math.abs(z)<=CITY_LIMIT?0:z;
+  const nearX=global?0:x,nearZ=global?0:z;
   const percent=(px:number,pz:number)=>global?mapPercent(px,pz):{left:`${(px-nearX+extent)/(extent*2)*100}%`,top:`${(pz-nearZ+extent)/(extent*2)*100}%`};
   const visibleCityBuildings=useMemo(()=>!collapsed&&!global
     ?localBuildings.filter(building=>Math.abs(building.x-nearX)<=extent&&Math.abs(building.z-nearZ)<=extent):[],
@@ -51,10 +52,10 @@ export function RouteMap() {
       <small>{global ? 'WORLD MAP' : 'CITY EXPLORATION'}</small>
       <strong>{global ? '台南地景・遊戲道路' : '市區園區・遊戲道路'}</strong>
     </div>}
-    {!collapsed&&<button type="button" className="route-map-scope" onClick={()=>{setScope(value=>value==='world'?'city':'world');setSelectedMapLabel(null);}}>{global?'市區放大':'台南全域'}</button>}
+    {!collapsed&&<button type="button" className="route-map-scope" onClick={()=>{setScope(value=>value==='world'?'city':'world');setSelectedMapLabel(null);}}>{global?'放大':'台南全域'}</button>}
     <button type="button" className="route-map-toggle" onClick={() => {setCollapsed(value => !value);setSelectedMapLabel(null);}} aria-expanded={!collapsed} aria-controls="route-map-content" aria-label={collapsed ? '展開完整 GPS 地圖' : '縮小 GPS 地圖'} title={collapsed ? '點擊小地圖放大' : '縮小地圖'}><span>{collapsed ? '展開' : '縮小'}</span></button>
     <div className="route-map-canvas">
-    <svg id="route-map-content" data-map-renderer viewBox={`${collapsed ? x-localExtent:global?worldMap.minX:nearX-extent} ${collapsed ? z-localExtent:global?worldMap.minZ:nearZ-extent} ${viewExtent*2} ${viewExtent*2}`} role="img" aria-label={collapsed?'目前位置周邊放大導航地圖':'台南地景與遊戲道路；北方朝上，據點名稱可點擊查看'}>
+    <svg id="route-map-content" data-map-renderer viewBox={`${collapsed ? x-localExtent:global?worldMap.minX:nearX-extent} ${collapsed ? z-localExtent:global?worldMap.minZ:nearZ-extent} ${viewExtent*2} ${viewExtent*2}`} role="img" aria-label={collapsed?'目前位置周邊半徑約 1 公里的導航地圖':global?'台南地景與遊戲道路；北方朝上，據點名稱可點擊查看':'以目前位置為中心的半徑約 1 公里概念地圖；北方朝上，據點名稱可點擊查看'}>
     <defs>
       <clipPath id="route-map-land-clip"><path d={boundaryPath} fillRule="evenodd"/></clipPath>
       <clipPath id="route-map-water-clip"><polygon points={seaPoints}/></clipPath>

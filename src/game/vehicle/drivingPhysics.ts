@@ -7,6 +7,9 @@ export const MAX_SUBSTEPS = 12;
 export const MAX_FORWARD_SPEED = 120 / 3.6;
 export const MAX_REVERSE_SPEED = 8;
 export const createVehicle = (): VehicleState => ({ ...SPAWN });
+export function resolveBrakeReverse(speed: number, pressed: boolean) {
+  return { brake: pressed && speed > 0, reverse: pressed && speed <= 0 };
+}
 // Render between completed simulation steps without changing collision/mission state.
 export function interpolateVehicle(previous: VehicleState, current: VehicleState, alpha: number, output: VehicleState) {
   const t = Math.max(0, Math.min(1, alpha));

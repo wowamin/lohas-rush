@@ -55,7 +55,8 @@
     "test:world-reference:browser": "node tests/reference-world.browser.mjs",
     "test:world-phase2": "node --test --test-isolation=none tests/reference-world-phase2.test.mjs",
     "test:world-phase2:browser": "node tests/reference-world-phase2.browser.mjs",
-    "world:phase2:report": "node tools/reference-world-phase2-report.mjs"
+    "world:phase2:report": "node tools/reference-world-phase2-report.mjs",
+    "test:entrance-portals": "node --test --test-isolation=none tests/entrance-portals.test.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

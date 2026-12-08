@@ -63,7 +63,7 @@ try {
     await page.getByLabel('顯示路網推算路徑').uncheck();
     for (const label of ['設定碰撞範圍','入口、抵達點與車格','任務與探索觸發圈']) await page.getByLabel(label,{exact:true}).uncheck();
     const originalView = await svg.getAttribute('viewBox');
-    await page.getByRole('button',{name:'市區放大',exact:true}).click();
+    await page.getByRole('button',{name:'放大',exact:true}).click();
     const zoomView = await svg.getAttribute('viewBox'); assert.notEqual(zoomView,originalView);
     await svg.scrollIntoViewIfNeeded();
     const box = await svg.boundingBox();

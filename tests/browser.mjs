@@ -147,7 +147,7 @@ try {
     assert.ok(box, `${label} is visible`);
     return { x: box.x + box.width / 2, y: box.y + box.height / 2, id };
   };
-  const gas = await point('油門', 1), left = await point('左轉', 2), brake = await point('煞車', 3);
+  const gas = await point('油門', 1), left = await point('左轉', 2), brake = await point('煞車／倒車', 3);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [gas] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [gas, left] });
   await mobile.waitForTimeout(900);
@@ -178,25 +178,25 @@ try {
   assert.equal(await mobile.locator('.touch-button[aria-pressed=true]').count(), 0);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 
-  const reverse = await point('倒車', 4);
+  const brakeReverse = await point('煞車／倒車', 4);
   const positionZ = () => mobile.locator('.map-vehicle').getAttribute('transform').then(value => Number(value.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/g)[1]));
   const initialZ = await positionZ();
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [reverse] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [brakeReverse] });
   await mobile.waitForTimeout(900);
-  assert.ok(await mobileSpeed() > 0, 'touch reverse moves the vehicle');
-  assert.ok(await positionZ() > initialZ, 'reverse moves backward regardless of randomized destination');
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [reverse, left] });
+  assert.ok(await mobileSpeed() > 0, 'held combined brake/reverse moves the vehicle backward from rest');
+  assert.ok(await positionZ() > initialZ, 'combined brake/reverse moves backward regardless of randomized destination');
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [brakeReverse, left] });
   await expect(mobile.locator('.touch-button[aria-pressed=true]')).toHaveCount(2);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
   await expect(mobile.locator('.touch-button[aria-pressed=true]')).toHaveCount(0);
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [reverse] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [brakeReverse] });
   await mobile.getByRole('button', { name: '重新開始' }).evaluate(button => button.click());
   await mobile.waitForTimeout(400);
-  assert.equal(await mobileSpeed(), 0, 'reset clears held reverse');
+  assert.equal(await mobileSpeed(), 0, 'reset clears held combined brake/reverse');
   await expect(mobile.locator('.touch-button[aria-pressed=true]')).toHaveCount(0);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 
-  for (const [width, height, name] of [[390, 844, 'portrait'], [844, 390, 'landscape'], [320, 568, 'small']]) {
+  for (const [width, height, name] of [[320, 568, 'small-portrait'], [390, 844, 'portrait'], [568, 320, 'small-landscape'], [844, 390, 'landscape']]) {
     await mobile.setViewportSize({ width, height });
     await expect.poll(async()=>{const r=await mobile.locator('.mission-panel').boundingBox();return Math.abs(r.x+r.width);}).toBeLessThan(1);
     const bounds = await mobile.locator('.touch-button, .touch-joystick, .mission-panel:not(.is-collapsed), .mission-toggle, .destination-strip, .speed-panel, .camera-switch').evaluateAll(elements =>
@@ -205,7 +205,7 @@ try {
     const mission = await mobile.locator('.mission-panel.is-collapsed .mission-toggle, .mission-panel:not(.is-collapsed)').boundingBox();
     // The controls now use a transparent full-viewport positioning container.
     // Compare actual interactive controls, not their full-screen parent.
-    const controls = await mobile.locator('.touch-button, .touch-joystick').evaluateAll(elements => elements.map(element => {
+    const controls = await mobile.locator('.touch-button').evaluateAll(elements => elements.map(element => {
       const r = element.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height };
     }));
     for(const control of controls) assert.ok(mission.x + mission.width <= control.x || control.x + control.width <= mission.x

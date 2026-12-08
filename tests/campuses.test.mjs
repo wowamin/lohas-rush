@@ -65,6 +65,17 @@ test('campus scenery is finite, batched and leaves the pickup lane physically fl
       const bounds=new Box3().setFromObject(model);
       assert(bounds.min.x>=-site.courtHalfWidth-1e-5&&bounds.max.x<=site.courtHalfWidth+1e-5);
       assert(bounds.min.z>=-16-1e-5&&bounds.max.z<=72+1e-5);
+      const marking=model.getObjectByName(`campus-${site.id}-marking`).geometry.getAttribute('position');
+      for(const x of site.parkingXs){
+        const loopZ=[],stemZ=[];
+        for(let i=0;i<marking.count;i++){
+          const px=marking.getX(i),pz=marking.getZ(i);
+          if(Math.abs(px-(x+.5))<.08&&pz>=57&&pz<=59)loopZ.push(pz);
+          if(Math.abs(px-(x-.5))<.08&&pz>=57&&pz<=59)stemZ.push(pz);
+        }
+        assert(loopZ.length>0&&Math.min(...loopZ)<57.2&&Math.max(...loopZ)<58.1,'P loop faces the upper side of its parking bay');
+        assert(stemZ.length>0&&Math.max(...stemZ)>58.9,'P stem continues below its loop');
+      }
     }finally{disposeModels([model]);}
   }
 });

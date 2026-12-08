@@ -1,0 +1,1806 @@
+{
+  "date": "2026-12-08",
+  "phase": 2,
+  "status": "implemented-final-browser-and-build-verification-pending",
+  "blueprintApproval": {
+    "date": "2026-12-08",
+    "source": "user: 已確認",
+    "scope": "Phase 1 positions, orientations, connectors, scale and ellipse; proceed to Phase 2"
+  },
+  "worldBounds": {
+    "minX": -1536,
+    "maxX": 1536,
+    "minZ": -1024,
+    "maxZ": 1024
+  },
+  "roadNodes": 320,
+  "roadSegments": 330,
+  "facilities": [
+    {
+      "facilityId": "daihe",
+      "buildingId": "daihe",
+      "position": [
+        568,
+        404
+      ],
+      "rotation": -1.5880359979894265,
+      "door": [
+        560.588171,
+        404.622321
+      ],
+      "portal": [
+        557.388646,
+        404.567157
+      ],
+      "arrival": [
+        528.005944,
+        403.310447
+      ],
+      "parking": [
+        [
+          510.370634,
+          382.003269
+        ],
+        [
+          510.249962,
+          389.002229
+        ],
+        [
+          509.767275,
+          416.998068
+        ],
+        [
+          509.646604,
+          423.997028
+        ]
+      ]
+    },
+    {
+      "facilityId": "annan",
+      "buildingId": "annan",
+      "position": [
+        702,
+        -96
+      ],
+      "rotation": -0.5880026035475675,
+      "door": [
+        697.340518,
+        -89.010778
+      ],
+      "portal": [
+        695.565478,
+        -86.348217
+      ],
+      "arrival": [
+        679.811992,
+        -62.717988
+      ],
+      "parking": [
+        [
+          652.354332,
+          -59.389787
+        ],
+        [
+          658.178684,
+          -55.506886
+        ],
+        [
+          681.476093,
+          -39.97528
+        ],
+        [
+          687.300445,
+          -36.092379
+        ]
+      ]
+    },
+    {
+      "facilityId": "longshan",
+      "buildingId": "longshan",
+      "position": [
+        -542,
+        400
+      ],
+      "rotation": 0,
+      "door": [
+        -542,
+        407.4
+      ],
+      "portal": [
+        -542,
+        410.6
+      ],
+      "arrival": [
+        -542,
+        440
+      ],
+      "parking": [
+        [
+          -564,
+          458
+        ],
+        [
+          -556,
+          458
+        ],
+        [
+          -548,
+          458
+        ],
+        [
+          -536,
+          458
+        ],
+        [
+          -528,
+          458
+        ],
+        [
+          -520,
+          458
+        ]
+      ]
+    },
+    {
+      "facilityId": "yihe",
+      "buildingId": "yihe",
+      "position": [
+        -602,
+        -116
+      ],
+      "rotation": 0.5571243901593956,
+      "door": [
+        -598.087268,
+        -109.719035
+      ],
+      "portal": [
+        -596.395275,
+        -107.002942
+      ],
+      "arrival": [
+        -580.850095,
+        -82.048836
+      ],
+      "parking": [
+        [
+          -590.005777,
+          -55.138365
+        ],
+        [
+          -583.215545,
+          -59.368346
+        ],
+        [
+          -576.425312,
+          -63.598327
+        ],
+        [
+          -566.239963,
+          -69.943299
+        ],
+        [
+          -559.44973,
+          -74.17328
+        ],
+        [
+          -552.659497,
+          -78.403261
+        ]
+      ]
+    },
+    {
+      "facilityId": "xinying",
+      "buildingId": "xinying",
+      "position": [
+        18,
+        -482
+      ],
+      "rotation": 0,
+      "door": [
+        16.55,
+        -473.6
+      ],
+      "portal": [
+        16.55,
+        -470.4
+      ],
+      "arrival": [
+        18,
+        -442
+      ],
+      "parking": [
+        [
+          -3,
+          -424
+        ],
+        [
+          4,
+          -424
+        ],
+        [
+          32,
+          -424
+        ],
+        [
+          39,
+          -424
+        ]
+      ]
+    },
+    {
+      "facilityId": "lohas-island",
+      "buildingId": "yuguang-community-center",
+      "position": [
+        -834,
+        740
+      ],
+      "rotation": 2.217427315821716,
+      "door": [
+        -831.353691,
+        729.231665
+      ],
+      "portal": [
+        -802.075274,
+        715.899962
+      ],
+      "arrival": [
+        -802.075274,
+        715.899962
+      ],
+      "parking": [
+        [
+          -775.056627,
+          721.815426
+        ],
+        [
+          -779.274133,
+          716.228598
+        ],
+        [
+          -796.14416,
+          693.88129
+        ],
+        [
+          -800.361667,
+          688.294463
+        ]
+      ]
+    }
+  ],
+  "secondaryBuildings": [
+    {
+      "id": "shop-outer-lot-4",
+      "position": [
+        -758.085909,
+        484.748974
+      ],
+      "rotation": -0.9978301839061905,
+      "arrival": [
+        -769.429914,
+        492.067687
+      ]
+    },
+    {
+      "id": "shop-outer-lot-6",
+      "position": [
+        280,
+        -41.5
+      ],
+      "rotation": 0,
+      "arrival": [
+        280,
+        -28
+      ]
+    },
+    {
+      "id": "shop-outer-lot-14",
+      "position": [
+        -749.262294,
+        604.969587
+      ],
+      "rotation": 2.597312168643813,
+      "arrival": [
+        -742.271958,
+        593.420336
+      ]
+    },
+    {
+      "id": "shop-outer-lot-16",
+      "position": [
+        464.615532,
+        -263.265318
+      ],
+      "rotation": 0.34097895349634944,
+      "arrival": [
+        469.130065,
+        -250.542543
+      ]
+    },
+    {
+      "id": "shop-outer-lot-18",
+      "position": [
+        -419.6,
+        211.5
+      ],
+      "rotation": 3.141592653589793,
+      "arrival": [
+        -419.6,
+        198
+      ]
+    },
+    {
+      "id": "shop-outer-lot-22",
+      "position": [
+        -240.083333,
+        -336.5
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -240.083333,
+        -350
+      ]
+    },
+    {
+      "id": "shop-outer-lot-24",
+      "position": [
+        -9.5,
+        378.909091
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        4,
+        378.909091
+      ]
+    },
+    {
+      "id": "shop-outer-lot-26",
+      "position": [
+        -260.5,
+        -35.785714
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -274,
+        -35.785714
+      ]
+    },
+    {
+      "id": "shop-outer-lot-34",
+      "position": [
+        389.70866,
+        512.444036
+      ],
+      "rotation": -2.6311043316730176,
+      "arrival": [
+        383.112515,
+        500.665205
+      ]
+    },
+    {
+      "id": "shop-outer-lot-36",
+      "position": [
+        -837.914091,
+        536.251026
+      ],
+      "rotation": 2.143762469683603,
+      "arrival": [
+        -826.570086,
+        528.932313
+      ]
+    },
+    {
+      "id": "shop-west-block-0-0-lot",
+      "position": [
+        280,
+        53.5
+      ],
+      "rotation": 3.141592653589793,
+      "arrival": [
+        280,
+        40
+      ]
+    },
+    {
+      "id": "shop-west-block-1-0-lot",
+      "position": [
+        -510.8,
+        211.5
+      ],
+      "rotation": 3.141592653589793,
+      "arrival": [
+        -510.8,
+        198
+      ]
+    },
+    {
+      "id": "shop-west-block-0-1-lot",
+      "position": [
+        496.384468,
+        -173.734682
+      ],
+      "rotation": -2.800613700093444,
+      "arrival": [
+        491.869935,
+        -186.457457
+      ]
+    },
+    {
+      "id": "shop-west-block-1-1-lot",
+      "position": [
+        -450,
+        116.5
+      ],
+      "rotation": 0,
+      "arrival": [
+        -450,
+        130
+      ]
+    },
+    {
+      "id": "shop-west-block-0-2-lot",
+      "position": [
+        -240.083333,
+        -431.5
+      ],
+      "rotation": 0,
+      "arrival": [
+        -240.083333,
+        -418
+      ]
+    },
+    {
+      "id": "shop-west-block-1-2-lot",
+      "position": [
+        85.5,
+        350.181818
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        72,
+        350.181818
+      ]
+    },
+    {
+      "id": "shop-west-block-0-3-lot",
+      "position": [
+        -355.5,
+        -35.785714
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -342,
+        -35.785714
+      ]
+    },
+    {
+      "id": "shop-west-block-1-3-lot",
+      "position": [
+        343.799478,
+        429.111471
+      ],
+      "rotation": -0.10827059086045604,
+      "arrival": [
+        342.340679,
+        442.532421
+      ]
+    },
+    {
+      "id": "shop-south-block-0-0-lot",
+      "position": [
+        -269.9334,
+        501.241549
+      ],
+      "rotation": -2.6224465393432705,
+      "arrival": [
+        -276.631276,
+        489.520267
+      ]
+    },
+    {
+      "id": "shop-south-block-1-0-lot",
+      "position": [
+        252.571429,
+        -41.5
+      ],
+      "rotation": 0,
+      "arrival": [
+        252.571429,
+        -28
+      ]
+    },
+    {
+      "id": "shop-south-block-2-0-lot",
+      "position": [
+        -9.5,
+        206.545455
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        4,
+        206.545455
+      ]
+    },
+    {
+      "id": "shop-south-block-3-0-lot",
+      "position": [
+        -158.583333,
+        -431.5
+      ],
+      "rotation": 0,
+      "arrival": [
+        -158.583333,
+        -418
+      ]
+    },
+    {
+      "id": "shop-south-block-0-1-lot",
+      "position": [
+        -450,
+        211.5
+      ],
+      "rotation": 3.141592653589793,
+      "arrival": [
+        -450,
+        198
+      ]
+    },
+    {
+      "id": "shop-south-block-1-1-lot",
+      "position": [
+        -212.916667,
+        -336.5
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -212.916667,
+        -350
+      ]
+    },
+    {
+      "id": "shop-south-block-2-1-lot",
+      "position": [
+        -9.5,
+        350.181818
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        4,
+        350.181818
+      ]
+    },
+    {
+      "id": "shop-south-block-3-1-lot",
+      "position": [
+        -260.5,
+        -63.642857
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -274,
+        -63.642857
+      ]
+    },
+    {
+      "id": "shop-northwest-block-0-0-lot",
+      "position": [
+        333.533856,
+        523.555195
+      ],
+      "rotation": 3.0333220627293374,
+      "arrival": [
+        334.992655,
+        510.134245
+      ]
+    },
+    {
+      "id": "shop-northwest-block-1-0-lot",
+      "position": [
+        -478.5,
+        116.6
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -492,
+        116.6
+      ]
+    },
+    {
+      "id": "shop-northwest-block-2-0-lot",
+      "position": [
+        252.571429,
+        53.5
+      ],
+      "rotation": 3.141592653589793,
+      "arrival": [
+        252.571429,
+        40
+      ]
+    },
+    {
+      "id": "shop-northwest-block-3-0-lot",
+      "position": [
+        -204.783803,
+        473.270222
+      ],
+      "rotation": -2.770701364777131,
+      "arrival": [
+        -209.676828,
+        460.688159
+      ]
+    },
+    {
+      "id": "shop-northwest-block-0-4-lot",
+      "position": [
+        -131.416667,
+        -336.5
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -131.416667,
+        -350
+      ]
+    },
+    {
+      "id": "shop-northwest-block-1-4-lot",
+      "position": [
+        -9.5,
+        264
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        4,
+        264
+      ]
+    },
+    {
+      "id": "shop-northwest-block-2-4-lot",
+      "position": [
+        -212.916667,
+        -431.5
+      ],
+      "rotation": 0,
+      "arrival": [
+        -212.916667,
+        -418
+      ]
+    },
+    {
+      "id": "shop-northwest-block-3-4-lot",
+      "position": [
+        85.5,
+        321.454545
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        72,
+        321.454545
+      ]
+    },
+    {
+      "id": "shop-southwest-block-0-0-lot",
+      "position": [
+        -355.5,
+        -63.642857
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -342,
+        -63.642857
+      ]
+    },
+    {
+      "id": "shop-southwest-block-1-0-lot",
+      "position": [
+        313.132811,
+        425.778138
+      ],
+      "rotation": -0.10827059086045604,
+      "arrival": [
+        311.674012,
+        439.199088
+      ]
+    },
+    {
+      "id": "shop-southwest-block-2-0-lot",
+      "position": [
+        -573.5,
+        116.6
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -560,
+        116.6
+      ]
+    },
+    {
+      "id": "shop-southwest-block-3-0-lot",
+      "position": [
+        425.732741,
+        -106.024021
+      ],
+      "rotation": -1.9138202672156,
+      "arrival": [
+        413.019225,
+        -110.564562
+      ]
+    },
+    {
+      "id": "shop-southwest-block-0-4-lot",
+      "position": [
+        -799.928961,
+        574.30292
+      ],
+      "rotation": 2.597312168643813,
+      "arrival": [
+        -792.938625,
+        562.753669
+      ]
+    },
+    {
+      "id": "shop-southwest-block-1-4-lot",
+      "position": [
+        381.412428,
+        -216.587572
+      ],
+      "rotation": 0.7853981633974483,
+      "arrival": [
+        390.95837,
+        -207.04163
+      ]
+    },
+    {
+      "id": "shop-southwest-block-2-4-lot",
+      "position": [
+        -480.4,
+        211.5
+      ],
+      "rotation": 3.141592653589793,
+      "arrival": [
+        -480.4,
+        198
+      ]
+    },
+    {
+      "id": "shop-southwest-block-3-4-lot",
+      "position": [
+        -185.75,
+        -336.5
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -185.75,
+        -350
+      ]
+    },
+    {
+      "id": "shop-far-south-block-0-0-lot",
+      "position": [
+        -9.5,
+        321.454545
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        4,
+        321.454545
+      ]
+    },
+    {
+      "id": "shop-far-south-block-1-0-lot",
+      "position": [
+        -260.5,
+        -91.5
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -274,
+        -91.5
+      ]
+    },
+    {
+      "id": "shop-far-south-block-2-0-lot",
+      "position": [
+        302.867189,
+        520.221862
+      ],
+      "rotation": 3.0333220627293374,
+      "arrival": [
+        304.325988,
+        506.800912
+      ]
+    },
+    {
+      "id": "shop-far-south-block-3-0-lot",
+      "position": [
+        -478.5,
+        85
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -492,
+        85
+      ]
+    },
+    {
+      "id": "shop-far-south-block-0-4-lot",
+      "position": [
+        328.5,
+        -93.75
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        342,
+        -93.75
+      ]
+    },
+    {
+      "id": "shop-far-south-block-1-4-lot",
+      "position": [
+        78.253455,
+        471.684347
+      ],
+      "rotation": 3.0890095919788516,
+      "arrival": [
+        78.962999,
+        458.203006
+      ]
+    },
+    {
+      "id": "shop-far-south-block-2-4-lot",
+      "position": [
+        448.587572,
+        -149.412428
+      ],
+      "rotation": -2.356194490192345,
+      "arrival": [
+        439.04163,
+        -158.95837
+      ]
+    },
+    {
+      "id": "shop-far-south-block-3-4-lot",
+      "position": [
+        -9.5,
+        235.272727
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        4,
+        235.272727
+      ]
+    },
+    {
+      "id": "shop-southeast-block-0-0-lot",
+      "position": [
+        -185.75,
+        -431.5
+      ],
+      "rotation": 0,
+      "arrival": [
+        -185.75,
+        -418
+      ]
+    },
+    {
+      "id": "shop-southeast-block-1-0-lot",
+      "position": [
+        85.5,
+        292.727273
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        72,
+        292.727273
+      ]
+    },
+    {
+      "id": "shop-southeast-block-2-0-lot",
+      "position": [
+        -355.5,
+        -91.5
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -342,
+        -91.5
+      ]
+    },
+    {
+      "id": "shop-southeast-block-3-0-lot",
+      "position": [
+        282.466144,
+        422.444805
+      ],
+      "rotation": -0.10827059086045604,
+      "arrival": [
+        281.007345,
+        435.865755
+      ]
+    },
+    {
+      "id": "shop-southeast-block-0-4-lot",
+      "position": [
+        -573.5,
+        85
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -560,
+        85
+      ]
+    },
+    {
+      "id": "shop-southeast-block-1-4-lot",
+      "position": [
+        -22.75,
+        -336.5
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -22.75,
+        -350
+      ]
+    },
+    {
+      "id": "shop-southeast-block-2-4-lot",
+      "position": [
+        -317.0666,
+        418.758451
+      ],
+      "rotation": 0.5191461142465229,
+      "arrival": [
+        -310.368724,
+        430.479733
+      ]
+    },
+    {
+      "id": "shop-southeast-block-3-4-lot",
+      "position": [
+        346.267259,
+        -165.975979
+      ],
+      "rotation": 1.2277723863741934,
+      "arrival": [
+        358.980775,
+        -161.435438
+      ]
+    },
+    {
+      "id": "shop-northeast-block-0-0-lot",
+      "position": [
+        85.5,
+        206.545455
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        72,
+        206.545455
+      ]
+    },
+    {
+      "id": "shop-northeast-block-1-0-lot",
+      "position": [
+        -158.583333,
+        -336.5
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -158.583333,
+        -350
+      ]
+    },
+    {
+      "id": "shop-northeast-block-2-0-lot",
+      "position": [
+        -9.5,
+        292.727273
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        4,
+        292.727273
+      ]
+    },
+    {
+      "id": "shop-northeast-block-3-0-lot",
+      "position": [
+        -260.5,
+        -119.357143
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -274,
+        -119.357143
+      ]
+    },
+    {
+      "id": "shop-northeast-block-0-4-lot",
+      "position": [
+        272.200522,
+        516.888529
+      ],
+      "rotation": 3.0333220627293374,
+      "arrival": [
+        273.659321,
+        503.467579
+      ]
+    },
+    {
+      "id": "shop-northeast-block-1-4-lot",
+      "position": [
+        -478.5,
+        53.4
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -492,
+        53.4
+      ]
+    },
+    {
+      "id": "shop-northeast-block-2-4-lot",
+      "position": [
+        328.5,
+        -65.25
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        342,
+        -65.25
+      ]
+    },
+    {
+      "id": "shop-northeast-block-3-4-lot",
+      "position": [
+        49.753455,
+        470.184347
+      ],
+      "rotation": 3.0890095919788516,
+      "arrival": [
+        50.462999,
+        456.703006
+      ]
+    },
+    {
+      "id": "headquarters",
+      "position": [
+        -104.25,
+        -336.149667
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -104.25,
+        -350
+      ]
+    },
+    {
+      "id": "clinic",
+      "position": [
+        95.083837,
+        -247.014676
+      ],
+      "rotation": -1.6295521495106193,
+      "arrival": [
+        81.107996,
+        -247.836784
+      ]
+    },
+    {
+      "id": "nursing",
+      "position": [
+        209.311924,
+        398.829709
+      ],
+      "rotation": -0.348771003583907,
+      "arrival": [
+        204.869264,
+        411.047024
+      ]
+    },
+    {
+      "id": "home-care",
+      "position": [
+        -261,
+        -230.785714
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -274,
+        -230.785714
+      ]
+    },
+    {
+      "id": "transport",
+      "position": [
+        -282.090624,
+        280.035708
+      ],
+      "rotation": 2.340322807200555,
+      "arrival": [
+        -272.753501,
+        270.99037
+      ]
+    },
+    {
+      "id": "hospital",
+      "position": [
+        98.743196,
+        -368.183447
+      ],
+      "rotation": -1.5874614505088374,
+      "arrival": [
+        83.745279,
+        -368.433412
+      ]
+    },
+    {
+      "id": "home-0-0",
+      "position": [
+        -77.083333,
+        -337
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -77.083333,
+        -350
+      ]
+    },
+    {
+      "id": "home-0-1",
+      "position": [
+        111.720265,
+        378.814962
+      ],
+      "rotation": -0.05258306161094172,
+      "arrival": [
+        111.037,
+        391.796994
+      ]
+    },
+    {
+      "id": "home-1-0",
+      "position": [
+        -261,
+        -202.928571
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -274,
+        -202.928571
+      ]
+    },
+    {
+      "id": "home-1-1",
+      "position": [
+        85,
+        264
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        72,
+        264
+      ]
+    },
+    {
+      "id": "expansion-home-1",
+      "position": [
+        -355,
+        -119.357143
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -342,
+        -119.357143
+      ]
+    },
+    {
+      "id": "expansion-home-2",
+      "position": [
+        651.757471,
+        92.502802
+      ],
+      "rotation": -1.929566997065469,
+      "arrival": [
+        639.585192,
+        87.938197
+      ]
+    },
+    {
+      "id": "expansion-home-3",
+      "position": [
+        -573,
+        53.4
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -560,
+        53.4
+      ]
+    },
+    {
+      "id": "expansion-home-4",
+      "position": [
+        423,
+        -65.25
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        410,
+        -65.25
+      ]
+    },
+    {
+      "id": "expansion-home-5",
+      "position": [
+        -351.81853,
+        439.192572
+      ],
+      "rotation": 0.5191461142465229,
+      "arrival": [
+        -345.368724,
+        450.479733
+      ]
+    },
+    {
+      "id": "expansion-home-6",
+      "position": [
+        -77.083333,
+        -431
+      ],
+      "rotation": 0,
+      "arrival": [
+        -77.083333,
+        -418
+      ]
+    },
+    {
+      "id": "expansion-home-7",
+      "position": [
+        85,
+        177.818182
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        72,
+        177.818182
+      ]
+    },
+    {
+      "id": "expansion-home-8",
+      "position": [
+        -355,
+        -202.928571
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -342,
+        -202.928571
+      ]
+    },
+    {
+      "id": "expansion-home-9",
+      "position": [
+        619.794104,
+        180.217263
+      ],
+      "rotation": -1.9117752802912462,
+      "arrival": [
+        607.542543,
+        175.869935
+      ]
+    },
+    {
+      "id": "expansion-home-10",
+      "position": [
+        -261,
+        -147.214286
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -274,
+        -147.214286
+      ]
+    },
+    {
+      "id": "expansion-home-11",
+      "position": [
+        232.188076,
+        507.170291
+      ],
+      "rotation": 2.7928216500058864,
+      "arrival": [
+        236.630736,
+        494.952976
+      ]
+    },
+    {
+      "id": "expansion-home-12",
+      "position": [
+        -895,
+        385.666667
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -882,
+        385.666667
+      ]
+    },
+    {
+      "id": "expansion-home-13",
+      "position": [
+        672.757471,
+        36.502802
+      ],
+      "rotation": -1.929566997065469,
+      "arrival": [
+        660.585192,
+        31.938197
+      ]
+    },
+    {
+      "id": "expansion-home-14",
+      "position": [
+        -788.269695,
+        434.070869
+      ],
+      "rotation": -1.2587542052323633,
+      "arrival": [
+        -800.641907,
+        438.061905
+      ]
+    },
+    {
+      "id": "expansion-home-15",
+      "position": [
+        -49.916667,
+        -337
+      ],
+      "rotation": -3.141592653589793,
+      "arrival": [
+        -49.916667,
+        -350
+      ]
+    },
+    {
+      "id": "expansion-home-16",
+      "position": [
+        -275.034974,
+        399.19578
+      ],
+      "rotation": 0.37089128881266237,
+      "arrival": [
+        -270.323173,
+        411.311841
+      ]
+    },
+    {
+      "id": "expansion-home-17",
+      "position": [
+        -131.416667,
+        -431
+      ],
+      "rotation": 0,
+      "arrival": [
+        -131.416667,
+        -418
+      ]
+    },
+    {
+      "id": "expansion-home-18",
+      "position": [
+        85,
+        235.272727
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        72,
+        235.272727
+      ]
+    },
+    {
+      "id": "expansion-home-19",
+      "position": [
+        -355,
+        -147.214286
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -342,
+        -147.214286
+      ]
+    },
+    {
+      "id": "expansion-home-20",
+      "position": [
+        591,
+        -41
+      ],
+      "rotation": 0,
+      "arrival": [
+        591,
+        -28
+      ]
+    },
+    {
+      "id": "expansion-home-21",
+      "position": [
+        -573,
+        21.8
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -560,
+        21.8
+      ]
+    },
+    {
+      "id": "expansion-home-22",
+      "position": [
+        423,
+        -36.75
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        410,
+        -36.75
+      ]
+    },
+    {
+      "id": "expansion-home-23",
+      "position": [
+        -877.730305,
+        462.929131
+      ],
+      "rotation": 1.88283844835743,
+      "arrival": [
+        -865.358093,
+        458.938095
+      ]
+    },
+    {
+      "id": "expansion-home-24",
+      "position": [
+        -49.916667,
+        -431
+      ],
+      "rotation": 0,
+      "arrival": [
+        -49.916667,
+        -418
+      ]
+    },
+    {
+      "id": "expansion-home-25",
+      "position": [
+        483.599692,
+        267.721592
+      ],
+      "rotation": 1.124690777851493,
+      "arrival": [
+        495.327437,
+        273.330513
+      ]
+    },
+    {
+      "id": "expansion-home-26",
+      "position": [
+        -355,
+        -230.785714
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -342,
+        -230.785714
+      ]
+    },
+    {
+      "id": "expansion-home-27",
+      "position": [
+        140.220265,
+        380.314962
+      ],
+      "rotation": -0.05258306161094172,
+      "arrival": [
+        139.537,
+        393.296994
+      ]
+    },
+    {
+      "id": "expansion-home-28",
+      "position": [
+        -261,
+        -175.071429
+      ],
+      "rotation": -1.5707963267948966,
+      "arrival": [
+        -274,
+        -175.071429
+      ]
+    },
+    {
+      "id": "expansion-home-29",
+      "position": [
+        542.205896,
+        117.782737
+      ],
+      "rotation": 1.2298173732985471,
+      "arrival": [
+        554.457457,
+        122.130065
+      ]
+    },
+    {
+      "id": "expansion-home-30",
+      "position": [
+        -895,
+        353
+      ],
+      "rotation": 1.5707963267948966,
+      "arrival": [
+        -882,
+        353
+      ]
+    },
+    {
+      "id": "expansion-home-31",
+      "position": [
+        -270.890082,
+        -613.591156
+      ],
+      "rotation": 0.4844779290370232,
+      "arrival": [
+        -264.835378,
+        -602.087219
+      ]
+    },
+    {
+      "id": "expansion-home-32",
+      "position": [
+        -798.269695,
+        403.070869
+      ],
+      "rotation": -1.2587542052323633,
+      "arrival": [
+        -810.641907,
+        407.061905
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "facilityId": "daihe",
+      "rotation": -1.5880359979894265,
+      "kind": "interior",
+      "centerId": "daihe",
+      "position": [
+        557.388646,
+        404.567157
+      ]
+    },
+    {
+      "facilityId": "annan",
+      "rotation": -0.5880026035475675,
+      "kind": "interior",
+      "centerId": "annan",
+      "position": [
+        695.565478,
+        -86.348217
+      ]
+    },
+    {
+      "facilityId": "longshan",
+      "rotation": 0,
+      "kind": "interior",
+      "centerId": "longshan",
+      "position": [
+        -542,
+        410.6
+      ]
+    },
+    {
+      "facilityId": "yihe",
+      "rotation": 0.5571243901593956,
+      "kind": "interior",
+      "centerId": "yihe",
+      "position": [
+        -596.395275,
+        -107.002942
+      ]
+    },
+    {
+      "facilityId": "xinying",
+      "rotation": 0,
+      "kind": "interior",
+      "centerId": "xinying",
+      "position": [
+        16.55,
+        -470.4
+      ]
+    },
+    {
+      "facilityId": "lohas-island",
+      "rotation": 2.217427315821716,
+      "kind": "journal",
+      "centerId": null,
+      "position": [
+        -802.075274,
+        715.899962
+      ]
+    }
+  ],
+  "browserBeforePortalChange": {
+    "passed": true,
+    "errors": [],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "sites": [
+      {
+        "facilityId": "daihe",
+        "buildingId": "daihe",
+        "position": [
+          568,
+          0,
+          404
+        ],
+        "rotation": -1.5880359979894263
+      },
+      {
+        "facilityId": "annan",
+        "buildingId": "annan",
+        "position": [
+          702,
+          0,
+          -96
+        ],
+        "rotation": -0.5880026035475675
+      },
+      {
+        "facilityId": "longshan",
+        "buildingId": "longshan",
+        "position": [
+          -542,
+          0,
+          400
+        ],
+        "rotation": 0
+      },
+      {
+        "facilityId": "yihe",
+        "buildingId": "yihe",
+        "position": [
+          -602,
+          0,
+          -116
+        ],
+        "rotation": 0.5571243901593956
+      },
+      {
+        "facilityId": "xinying",
+        "buildingId": "xinying",
+        "position": [
+          18,
+          0,
+          -482
+        ],
+        "rotation": 0
+      },
+      {
+        "facilityId": "lohas-island",
+        "buildingId": "yuguang-community-center",
+        "position": [
+          -834,
+          0,
+          740
+        ],
+        "rotation": 2.217427315821716
+      }
+    ],
+    "driving": true,
+    "fullSixSiteDriving": "not-tested-phase-2",
+    "mapGeometryMatches": true,
+    "reset": true
+  },
+  "physicsBeforePortalChange": {
+    "basis": "Node fixed-step input simulation, not Chrome key driving",
+    "fromSpawn": true,
+    "sites": [
+      {
+        "facilityId": "daihe",
+        "seconds": 37.2,
+        "remaining": 2.799126210084208,
+        "frames": 4464
+      },
+      {
+        "facilityId": "annan",
+        "seconds": 98.31666666666666,
+        "remaining": 2.785337269571605,
+        "frames": 11798
+      },
+      {
+        "facilityId": "longshan",
+        "seconds": 162.725,
+        "remaining": 2.792645303312912,
+        "frames": 19527
+      },
+      {
+        "facilityId": "yihe",
+        "seconds": 198.55,
+        "remaining": 2.793480522457143,
+        "frames": 23826
+      },
+      {
+        "facilityId": "xinying",
+        "seconds": 259.44166666666666,
+        "remaining": 2.78754067665135,
+        "frames": 31133
+      },
+      {
+        "facilityId": "lohas-island",
+        "seconds": 180.15833333333333,
+        "remaining": 2.791224575457838,
+        "frames": 21619
+      }
+    ]
+  },
+  "mainlineBeforePortalChange": {
+    "basis": "Node fixed-step input simulation, not Chrome key driving",
+    "sites": [
+      {
+        "facilityId": "daihe",
+        "seconds": 37.2,
+        "remaining": 2.799126210084208,
+        "frames": 4464
+      },
+      {
+        "facilityId": "annan",
+        "seconds": 104.69166666666666,
+        "remaining": 2.785339678987402,
+        "frames": 12563
+      },
+      {
+        "facilityId": "longshan",
+        "seconds": 261.9,
+        "remaining": 2.7926805272031077,
+        "frames": 31428
+      },
+      {
+        "facilityId": "yihe",
+        "seconds": 194.28333333333333,
+        "remaining": 2.7933528909666054,
+        "frames": 23314
+      },
+      {
+        "facilityId": "xinying",
+        "seconds": 175.975,
+        "remaining": 2.790380749830936,
+        "frames": 21117
+      }
+    ]
+  },
+  "latestValidation": {
+    "typeScript": "passed",
+    "existingUnitTests": {
+      "passed": 134,
+      "failed": 0
+    },
+    "portalUnitTests": {
+      "passed": 2,
+      "failed": 0
+    },
+    "productionBuild": "pending",
+    "browserAfterPortalChange": "not-run"
+  },
+  "block": {
+    "source": "automatic approval review",
+    "reason": "review could not complete due usage limit; not a determination that the action is unsafe",
+    "actionsNotExecuted": [
+      "npm.cmd --ignore-scripts run build",
+      "node tests/reference-world-phase2.browser.mjs"
+    ]
+  },
+  "pending": [
+    "latest production build and Chrome portal inspection",
+    "Phase 2 user review",
+    "Phase 3 MAP artwork",
+    "Phase 4 full browser driving and interaction regression",
+    "lighthouse/sailboat models and dedicated map sprites"
+  ]
+}

@@ -20,6 +20,7 @@ export const referenceWorldToPixel = ([x, z]: readonly number[]): WorldXZ => {
   return [u * referenceSource.width, v * referenceSource.height];
 };
 const points = (pixels: number[][]): WorldXZ[] => pixels.map(referencePixelToWorld);
+export const ENTRANCE_PORTAL_FORWARD_OFFSET=3.2;
 
 export const coastline = points([
   [789,21],[740,35],[720,54],[683,42],[642,56],[619,50],[593,65],[573,88],[571,117],
@@ -139,6 +140,7 @@ const facilityAnchors = anchorPixels.map((anchor, index) => {
   const arrival = local(0, CAMPUS_ARRIVAL_OFFSET);
   const triggers = basis.triggerDefinitions.map(trigger => ({...trigger,facilityId:anchor.id,position:arrival}));
   const entryPoint = local(basis.entranceLocal[0],basis.entranceLocal[1]);
+  const portalPosition=branch?arrival:local(basis.entranceLocal[0],basis.entranceLocal[1]+ENTRANCE_PORTAL_FORWARD_OFFSET);
   const arrivalNode = `campus-${anchor.id}-arrival`;
   const route = [
     ['front-left', -halfWidth, site.boulevardOffset], ['lane-left', -halfWidth, CAMPUS_ARRIVAL_OFFSET],
@@ -158,7 +160,7 @@ const facilityAnchors = anchorPixels.map((anchor, index) => {
     missionOrder: branch ? null : index + 1,
     referencePixel: anchor.center, labelPosition: referencePixelToWorld(anchor.label),
     center, originalCenter: basis.originalCenter as WorldXZ,
-    rotation: site.rotation, site, arrival, arrivalNode, entrance: entryPoint,
+    rotation: site.rotation, site, arrival, arrivalNode, entrance: entryPoint,portalPosition,
     entranceBasis: branch ? 'existing-exterior-stairs' : 'existing-local-entrance',
     roadConnection: anchor.tie, connectionStatus: 'user-confirmed-2026-12-08',
     parking: site.parkingXs.map(x => local(x,58)), triggers,
@@ -206,7 +208,7 @@ export const referenceWorldLayout = {
   referenceSource, worldBounds, coastline, terrainRegions, roadNodes, roadEdges, roadWidth, roundabouts,
   facilityAnchors,
   buildings: facilityAnchors.map(f => ({ buildingId: f.buildingId, position: f.center, rotation: f.rotation, reuseExistingModel: true })),
-  buildingEntrances: facilityAnchors.map(f => ({ buildingId: f.buildingId, position: f.entrance, basis: f.entranceBasis })),
+  buildingEntrances: facilityAnchors.map(f => ({ buildingId: f.buildingId, position: f.portalPosition,doorPosition:f.entrance,basis:'halo-portal-at-existing-forecourt' })),
   parkingAreas: facilityAnchors.map(f => ({ facilityId: f.facilityId, positions: f.parking })),
   vegetation, decorations, ruralPlots, mountainPeaks,
   collisionBoundaries: [

@@ -29,7 +29,7 @@ try{
   });
   for(const site of sites){assert.deepEqual(site.position,site.expectedPosition);assert.deepEqual(site.position,site.groundsPosition);assert.deepEqual(site.marker,[site.position[0],site.position[2]]);assert.deepEqual(site.arrival,site.expectedArrival);assert.equal(site.parking,['longshan','yihe'].includes(site.id)?6:4);}
   await page.locator('.route-map').screenshot({path:`${folder}/gps-desktop.png`});
-  await page.getByRole('button',{name:'市區放大',exact:true}).click();
+  await page.getByRole('button',{name:'放大',exact:true}).click();
   await page.locator('.route-map').screenshot({path:`${folder}/gps-campus-layout.png`});
   await page.getByRole('button',{name:'台南全域',exact:true}).click();
   // Independent views of the actual live scene. This never moves the car,

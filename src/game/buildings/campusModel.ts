@@ -32,8 +32,8 @@ export function createCampusModel(site:CenterCampus){
   for(const x of site.parkingXs){
     for(const side of [-1,1])line(x+side*2.5,58,.12,10);
     line(x,63,5,.12);
-    // Geometric P, batched with the bay markings rather than one texture per space.
-    line(x-.5,58,.14,2);line(x,58.9,1,.14);line(x,58,1,.14);line(x+.5,58.45,.14,.9);
+    // Keep the P loop on the upper (negative Z) side of each parking mark.
+    line(x-.5,58,.14,2);line(x,57.1,1,.14);line(x,58,1,.14);line(x+.5,57.55,.14,.9);
   }
   const arrow=(x:number,z:number,rotation:number)=>{
     const head=new THREE.BufferGeometry();

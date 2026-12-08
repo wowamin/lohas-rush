@@ -113,7 +113,7 @@ export function ReferenceWorldMap({ layers = defaultBlueprintLayers, referenceUr
       </g>}
       {layers.access && <g data-layer="access" fill="#fff9dc" stroke="#136579" strokeWidth="1.5">
         {layout.facilityAnchors.map(f => <g key={f.facilityId}>
-          <circle data-entrance={f.facilityId} cx={pixel(f.entrance)[0]} cy={pixel(f.entrance)[1]} r="4"/>
+          <circle data-entrance={f.facilityId} cx={pixel(f.portalPosition)[0]} cy={pixel(f.portalPosition)[1]} r="4"/>
           <circle cx={pixel(f.arrival)[0]} cy={pixel(f.arrival)[1]} r="4" fill="#efc558"/>
           {f.parking.map((p,i) => <rect key={i} data-parking={f.facilityId} x={pixel(p)[0]-2.5} y={pixel(p)[1]-4} width="5" height="8" transform={`rotate(${-f.rotation*180/Math.PI} ${pixel(p).join(' ')})`}/>)}
         </g>)}

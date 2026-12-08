@@ -6,17 +6,41 @@ import { dismissDrivingGuide } from './browser-support.mjs';
 const base=process.env.TEST_BASE_URL||'http://127.0.0.1:5173/?quality=low';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 await mkdir('.test-artifacts/mobile-interface',{recursive:true});
-const report={passed:false,errors:[],orientation:true,portraitOptional:true,landscapeZones:true,rotationReleasesInputs:true,firstHints:true,nearbyLabels:true,vibrationApiMockOnly:true};
+const report={passed:false,errors:[],orientation:true,portraitOptional:true,portraitButtons:true,floatingJoystick:true,combinedBrakeReverse:true,safeAreaAndContrast:true,rotationReleasesInputs:true,firstHints:true,nearbyLabels:true,vibrationApiMockOnly:true};
 const read=page=>page.evaluate(async()=>{
   const {useGame}=await import('/src/stores/game.ts');
   const {touchController}=await import('/src/game/vehicle/touchController.ts');
-  const s=useGame.getState();return{x:s.x,z:s.z,mission:s.missionIndex,reset:s.resetKey,paused:s.controlsPaused,phase:s.transferPhase,
+  const s=useGame.getState();return{x:s.x,z:s.z,speed:s.speed,mission:s.missionIndex,reset:s.resetKey,paused:s.controlsPaused,phase:s.transferPhase,
     throttle:touchController.InputThrottle,steer:touchController.InputSteer,reverse:touchController.InputReverse,brake:touchController.InputBrake};
 });
 const zones=async(page,width,height)=>{
-  const joy=await page.locator('.touch-joystick').boundingBox();assert(joy&&joy.x+joy.width<width/2);
-  for(const action of ['gas','brake','reverse']){const p=await page.locator(`.touch-${action}`).boundingBox();assert(p&&p.x>width/2&&p.y>=0&&p.y+p.height<=height+1);}
-  assert(joy.y>=0&&joy.y+joy.height<=height+1);
+  const landscape=width>height;
+  const joy=await page.locator('.touch-joystick').boundingBox();
+  if(landscape){
+    assert(joy&&joy.x>=24&&joy.x+joy.width<=width/2-8&&joy.y>=height/2-1&&joy.y+joy.height<=height-24+1);
+    const rightEdges=await page.locator('.header-actions,.route-map,.graphics-controls').evaluateAll(nodes=>nodes.filter(node=>node.checkVisibility()).map(node=>node.getBoundingClientRect().right));
+    assert(Math.max(...rightEdges)-Math.min(...rightEdges)<=1,'right-side navigation, map and settings controls share one aligned edge');
+    const header=await page.locator('.header-actions').boundingBox(),toolbar=await page.locator('.graphics-controls').boundingBox(),map=await page.locator('.route-map').boundingBox();
+    assert(header.y+header.height<=toolbar.y&&toolbar.y+toolbar.height<=map.y,'settings row sits below help and above the map');
+    const expectedMapTop=await page.locator('.route-map').evaluate((node,height)=>{const probe=document.createElement('div');probe.style.paddingTop='env(safe-area-inset-top)';document.body.append(probe);const safeTop=parseFloat(getComputedStyle(probe).paddingTop)||0;probe.remove();return 78+Math.max(16,safeTop)+height*.1-10;},height);
+    assert(Math.abs(map.y-expectedMapTop)<1,'landscape map is positioned 10% of viewport height higher');
+    const missionCollapsed=await page.locator('.mission-panel').evaluate(node=>node.classList.contains('is-collapsed'));
+    if(missionCollapsed)assert(parseFloat(await page.locator('.speed-panel').evaluate(node=>getComputedStyle(node).left))<=60,'landscape speed panel is shifted left by 20% of its own width');
+  }
+  else{
+    assert.equal(joy,null);for(const action of ['left','right'])assert(await page.locator(`.touch-${action}`).isVisible());
+    const header=await page.locator('.header-actions').boundingBox(),toolbar=await page.locator('.graphics-controls').boundingBox(),destination=await page.locator('.destination-strip').boundingBox();
+    assert(header.y+header.height<=toolbar.y&&toolbar.y+toolbar.height<=destination.y,'portrait settings row sits below help and above destination information');
+  }
+  const gas=await page.locator('.touch-gas').boundingBox(),brake=await page.locator('.touch-brake').boundingBox();
+  assert(gas&&brake&&gas.x>width/2-8&&gas.y>=0&&gas.y+gas.height<=height+1&&brake.y>=0&&brake.y+brake.height<=height+1);
+  assert(gas.x-(brake.x+brake.width)>=16,'pedals retain at least 16px separation');
+  assert(height-(gas.y+gas.height)>=24,'gas pedal stays above the bottom safe margin');
+  if(landscape)assert(width-(gas.x+gas.width)>=32,'landscape pedals stay inside the right safe margin');
+  assert(gas.height>brake.height,'gas is the larger primary pedal');
+  assert.equal(await page.locator('.touch-reverse').count(),0,'driving mode has no separate reverse button');
+  const margins=await page.locator('.touch-controls').evaluate(node=>({touchAction:getComputedStyle(node).touchAction,userSelect:getComputedStyle(node).userSelect}));
+  assert.equal(margins.touchAction,'none');assert.equal(margins.userSelect,'none');
 };
 try{
   const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
@@ -35,20 +59,43 @@ try{
   await page.screenshot({path:'.test-artifacts/mobile-interface/landscape.png'});
   const cdp=await page.context().newCDPSession(page);
   const joy=await page.locator('.touch-joystick').boundingBox(),gas=await page.locator('.touch-gas').boundingBox();
-  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:1,x:joy.x+joy.width*.75,y:joy.y+joy.height/2},{id:2,x:gas.x+gas.width/2,y:gas.y+gas.height/2}]});
-  await expect.poll(async()=>(await read(page)).throttle).toBe(1);await expect.poll(async()=>(await read(page)).steer).toBeGreaterThan(0);
-  assert.deepEqual(await page.evaluate(()=>window.__hapticCalls),[8,8]);
+  const joystickPoint={id:1,x:joy.x+joy.width*.7,y:joy.y+joy.height*.55};
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[joystickPoint,{id:2,x:gas.x+gas.width/2,y:gas.y+gas.height/2}]});
+  await expect.poll(async()=>(await read(page)).throttle).toBe(1);
+  const joystickBase=await page.locator('.joystick-base').boundingBox();
+  assert(joystickBase&&Math.abs(joystickBase.x+joystickBase.width/2-joystickPoint.x)<2&&Math.abs(joystickBase.y+joystickBase.height/2-joystickPoint.y)<2,'floating joystick centers at initial finger position');
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...joystickPoint,x:joystickPoint.x+32},{id:2,x:gas.x+gas.width/2,y:gas.y+gas.height/2}]});
+  await expect.poll(async()=>(await read(page)).steer).toBeGreaterThan(0);
+  assert.deepEqual(await page.evaluate(()=>window.__hapticCalls),[15,15]);
+  const guidance=await page.locator('.objective .mission-guidance').evaluate(node=>getComputedStyle(node).backgroundColor);
+  const speedBackground=await page.locator('.speed-panel').evaluate(node=>getComputedStyle(node).backgroundColor);
+  assert.notEqual(guidance,'rgba(0, 0, 0, 0)');assert.notEqual(speedBackground,'rgba(0, 0, 0, 0)');
+  await expect(page.locator('[data-world-label]')).toHaveCount(1);await expect(page.locator('.target-label')).toHaveCount(1);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await page.setViewportSize({width:390,height:844});
   await expect(notice).toBeVisible();
   await expect.poll(async()=>{const s=await read(page);return[s.throttle,s.steer,s.reverse,s.brake];}).toEqual([0,0,0,0]);
   await expect(page.locator('.touch-gas')).toHaveAttribute('aria-pressed','false');
-  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   const rotated=await read(page);assert.equal(rotated.mission,before.mission);assert.equal(rotated.reset,before.reset);
   await page.getByRole('button',{name:'繼續直向遊玩',exact:true}).click();await expect(notice).toHaveCount(0);
   await expect.poll(async()=>(await read(page)).paused).toBe(false);
+  await zones(page,390,844);
+  await page.keyboard.press('r');await expect.poll(async()=>(await read(page)).speed).toBe(0);
+  const driveGas=await page.locator('.touch-gas').boundingBox();
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:3,x:driveGas.x+driveGas.width/2,y:driveGas.y+driveGas.height/2}]});
+  await expect(page.locator('.touch-gas')).toHaveAttribute('aria-pressed','true');
+  await expect.poll(async()=>(await read(page)).throttle).toBe(1);
+  await expect.poll(async()=>(await read(page)).speed).toBeGreaterThan(4);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  const forwardZ=(await read(page)).z;
+  const driveBrake=await page.locator('.touch-brake').boundingBox();
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:4,x:driveBrake.x+driveBrake.width/2,y:driveBrake.y+driveBrake.height/2}]});
+  await page.waitForTimeout(1800);
+  assert((await read(page)).z>forwardZ,'holding the combined pedal brakes to rest then reverses');
+  assert((await read(page)).speed>0,'reverse speed is visible while the combined pedal remains held');
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await expect(page.locator('.touch-hint')).toBeVisible();
   assert.notEqual(await page.locator('.touch-hint p').evaluate(node=>getComputedStyle(node).backgroundColor),'rgba(0, 0, 0, 0)');
-  await expect(page.locator('[data-world-label]')).toHaveCount(1);await expect(page.locator('.target-label')).toHaveCount(1);
   await expect(page.locator('.touch-hint')).toHaveCount(0,{timeout:11000});
   await page.reload();await dismissDrivingGuide(page);await expect(page.locator('.touch-hint')).toHaveCount(0);
   await page.setViewportSize({width:568,height:320});await expect(notice).toHaveCount(0);await zones(page,568,320);
@@ -56,11 +103,12 @@ try{
   const smallGas=await page.locator('.touch-gas').boundingBox();
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:3,x:smallGas.x+smallGas.width/2,y:smallGas.y+smallGas.height/2}]});
   await expect.poll(async()=>(await read(page)).throttle).toBe(1);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await page.setViewportSize({width:320,height:568});await expect(notice).toBeVisible();await page.getByRole('button',{name:'繼續直向遊玩',exact:true}).click();await zones(page,320,568);
   await page.close();
   const desktop=await browser.newPage({viewport:{width:1440,height:900}});desktop.on('pageerror',error=>report.errors.push(error.message));
-  await desktop.goto(base);await dismissDrivingGuide(desktop);
+  await desktop.goto(base);await dismissDrivingGuide(desktop);await desktop.locator('main[data-loading-state=ready]').waitFor({timeout:30000});
   await expect(desktop.getByRole('dialog',{name:'請旋轉手機'})).toHaveCount(0);
-  await expect(desktop.locator('.drive-caption')).toBeVisible();await expect(desktop.locator('[data-world-label]')).toHaveCount(2);
+  await expect(desktop.locator('.drive-caption')).toBeVisible();await expect(desktop.locator('[data-world-label]')).toHaveCount(2,{timeout:15000});
   await desktop.screenshot({path:'.test-artifacts/mobile-interface/desktop-labels.png'});
   await expect(desktop.locator('.drive-caption')).toHaveCount(0,{timeout:11000});
   await desktop.reload();await dismissDrivingGuide(desktop);await expect(desktop.locator('.drive-caption')).toHaveCount(0);
