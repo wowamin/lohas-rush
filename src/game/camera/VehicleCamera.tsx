@@ -12,12 +12,14 @@ import { bindMouseOrbit } from './MouseOrbit';
 import { useVisual } from '../../stores/visual';
 import { campusFixtures } from '../../data/centerCampuses';
 import { lohasIslandCampusFixtures } from '../../data/lohasIsland';
+import { isWorldOverview } from '../../world/debug/overviewMode';
+import { orientedBounds } from '../../world/systems/worldGeometry';
 
 const blockers: CameraBlocker[] = [
   ...[...campusFixtures,...lohasIslandCampusFixtures].map(f=>({min:{x:f.x-f.halfX,y:0,z:f.z-f.halfZ},max:{x:f.x+f.halfX,y:f.height,z:f.z+f.halfZ}})),
-  ...buildings.map(b => ({ min: { x: b.x - b.halfX, y: 0, z: b.z - b.halfZ }, max: { x: b.x + b.halfX, y: b.height + 0.65, z: b.z + b.halfZ } })),
+  ...buildings.map(b => {const o=orientedBounds(b.x,b.z,b.halfX,b.halfZ,b.rotation);return {min:{x:o.x-o.halfX,y:0,z:o.z-o.halfZ},max:{x:o.x+o.halfX,y:b.height+.65,z:o.z+o.halfZ}};}),
   ...mountains.map(m => ({ min: { x: m.x - m.radius, y: 0, z: m.z - m.radius }, max: { x: m.x + m.radius, y: m.height, z: m.z + m.radius } })),
-  { min: { x: fountain.x - fountain.radius, y: 0, z: fountain.z - fountain.radius }, max: { x: fountain.x + fountain.radius, y: 0.8, z: fountain.z + fountain.radius } },
+  { min: { x: fountain.x - fountain.radius, y: 0, z: fountain.z - fountain.halfZ }, max: { x: fountain.x + fountain.radius, y: 26, z: fountain.z + fountain.halfZ } },
 ];
 export function VehicleCamera({ target, parkedBus }: { target: MutableRefObject<VehicleState>; parkedBus: MutableRefObject<VehicleState> }) {
   const camera = useThree(s => s.camera);
@@ -30,7 +32,7 @@ export function VehicleCamera({ target, parkedBus }: { target: MutableRefObject<
   const [chairBlockers]=useState(()=>[...blockers,busBlocker.current]);
   useEffect(()=>viewMode==='game'?bindMouseOrbit(canvas,brain.orbit,()=>({position:camera.position,target:target.current,aimHeight:brain.aimHeight})):undefined,[canvas,brain,camera,target,viewMode]);
   useFrame((_, delta) => {
-    if(useVisual.getState().viewMode!=='game')return;
+    if(isWorldOverview||useVisual.getState().viewMode!=='game')return;
     const { cameraMode: mode, resetKey, transferPhase } = useGame.getState();
     const liveMode = transferPhase === 'outside' ? 'wheelchair' : transferPhase === 'stowed' ? mode : 'service';
     if (lastReset.current !== resetKey) { brain.reset(target.current, liveMode); chairCamera.reset(); lastReset.current = resetKey; }

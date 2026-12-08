@@ -1,61 +1,60 @@
-import * as THREE from 'three';
-import { boundaryPolygons, coastGuide, seaPolygon, geographyBounds, insideTainan, terrainHeight, insideOpenedArea } from '../../data/geography/tainanWorld.ts';
+﻿import * as THREE from 'three';
+import { referenceWorldLayout as layout } from '../../world/data/referenceWorld.ts';
+import { terrainHeight } from '../../world/data/referenceEnvironment.ts';
+import { polygonContains } from '../../world/systems/worldGeometry.ts';
 import { createSurface } from '../rendering/materials.ts';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
+const shape=(polygon:readonly (readonly number[])[])=>new THREE.Shape(polygon.map(([x,z])=>new THREE.Vector2(x,-z)));
 export function createTainanEnvironment(){
-  const root=new THREE.Group();root.name='tainan-geography';
-  root.userData.sourceCRS='EPSG:3824';root.userData.terrainStatus='stylized-no-DEM';
-  const land=createSurface('grass',{simple:true,color:'#b6cda4'});land.fog=false;
-  const shapes=boundaryPolygons.map(poly=>{
-    const shape=new THREE.Shape(poly[0].map(([x,z])=>new THREE.Vector2(x,-z)));
-    shape.holes=poly.slice(1).map(ring=>new THREE.Path(ring.map(([x,z])=>new THREE.Vector2(x,-z))));return shape;
-  });
-  const base=new THREE.Mesh(new THREE.ShapeGeometry(shapes),land);base.name='tainan-official-outline';base.rotation.x=-Math.PI/2;base.position.y=-.14;root.add(base);
-  const water=createSurface('water',{simple:true,color:'#94bfca'});water.fog=false;water.roughness=.85;water.envMapIntensity=.1;
-  const waterTime={value:0};
-  water.onBeforeCompile=shader=>{
-    shader.uniforms.coastTime=waterTime;
-    shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 coastUV;').replace('#include <begin_vertex>','#include <begin_vertex>\ncoastUV=position.xy;');
-    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 coastUV;uniform float coastTime;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb *= .97+.03*sin(coastUV.x*.08+coastUV.y*.12+coastTime*.7);');
-  };
-  water.customProgramCacheKey=()=> 'tainan-low-cost-water-v1';
-  root.userData.waterTime=waterTime;
-  const sea=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(seaPolygon.map(([x,z])=>new THREE.Vector2(x,-z)))),water);
-  sea.name='taiwan-strait';sea.rotation.x=-Math.PI/2;sea.position.y=-.32;root.add(sea);
-  const sandPositions:number[]=[];
-  for(let i=1;i<coastGuide.length;i++){
-    const [ax,az]=coastGuide[i-1],[bx,bz]=coastGuide[i];
-    if(ax>-600||bx>-600)continue;
-    sandPositions.push(ax-9,-.13,az,ax+15,-.13,az,bx-9,-.13,bz,ax+15,-.13,az,bx+15,-.13,bz,bx-9,-.13,bz);
+  const root=new THREE.Group();root.name='reference-virtual-geography';root.userData.sourceCRS='authored-reference-canvas';root.userData.terrainStatus='stylized-no-DEM';
+  const grass=createSurface('grass',{simple:true,color:'#b4d878'}),sand=createSurface('tile',{simple:true,color:'#f6e4aa'}),earth=createSurface('grass',{simple:true,color:'#70ad88'});
+  for(const material of [grass,sand,earth])material.fog=false;
+  const landShape=shape(layout.coastline);
+  const body=new THREE.Mesh(new THREE.ExtrudeGeometry(landShape,{depth:13,bevelEnabled:false,steps:1}),[grass,earth]);body.rotation.x=-Math.PI/2;body.position.y=-13.15;body.name='reference-island-land';body.receiveShadow=true;root.add(body);
+  // Explicit triangulated top also covers installed ExtrudeGeometry variants
+  // whose non-bevel path emits side walls without end caps.
+  const top=new THREE.Mesh(new THREE.ShapeGeometry(landShape),grass);top.rotation.x=-Math.PI/2;top.position.y=-.14;top.name='reference-island-top';top.receiveShadow=true;root.add(top);
+  const center=layout.coastline.reduce((s,p)=>[s[0]+p[0]/layout.coastline.length,s[1]+p[1]/layout.coastline.length],[0,0]);
+  const shore:number[]=[];
+  for(let i=0;i<layout.coastline.length;i++){
+    const a=layout.coastline[i],b=layout.coastline[(i+1)%layout.coastline.length];
+    const inward=(p:number[])=>{const length=Math.hypot(center[0]-p[0],center[1]-p[1]),width=p[0]<-850?23:10;return[p[0]+(center[0]-p[0])/length*width,p[1]+(center[1]-p[1])/length*width];};
+    const c=inward(a),d=inward(b);
+    for(const p of [a,b,c,b,d,c])shore.push(p[0],-.12,p[1]);
   }
-  const sandGeometry=new THREE.BufferGeometry();sandGeometry.setAttribute('position',new THREE.Float32BufferAttribute(sandPositions,3));sandGeometry.computeVertexNormals();
-  const sandMaterial=createSurface('tile',{simple:true,color:'#dfd5ad'});sandMaterial.fog=false;sandMaterial.side=THREE.DoubleSide;
-  const sand=new THREE.Mesh(sandGeometry,sandMaterial);sand.name='stylized-coastal-sand';root.add(sand);
-  const positions:number[]=[],colors:number[]=[];
-  const append=(point:number[])=>{
-    const [x,z]=point,y=terrainHeight(x,z),color=new THREE.Color(y>300?'#658469':y>150?'#527957':'#769867');
-    positions.push(x,y,z);color.toArray(colors,colors.length);
-  };
-  const step=100;
-  for(let x=650;x<geographyBounds.maxX;x+=step)for(let z=Math.floor(geographyBounds.minZ/step)*step;z<geographyBounds.maxZ;z+=step){
-    const a=[x,z],b=[x+step,z],c=[x,z+step],d=[x+step,z+step];
-    for(const tri of [[a,c,b],[b,c,d]])if(tri.every(p=>insideTainan(p[0],p[1]))&&insideTainan((tri[0][0]+tri[1][0]+tri[2][0])/3,(tri[0][1]+tri[1][1]+tri[2][1])/3))tri.forEach(append);
+  const shoreGeometry=new THREE.BufferGeometry();shoreGeometry.setAttribute('position',new THREE.Float32BufferAttribute(shore,3));shoreGeometry.computeVertexNormals();sand.side=THREE.DoubleSide;
+  const beach=new THREE.Mesh(shoreGeometry,sand);beach.name='reference-coastal-beach';root.add(beach);
+  const water=createSurface('water',{simple:true,color:'#41bfd0'});water.fog=false;water.roughness=.5;water.envMapIntensity=.28;
+  const waterTime={value:0};root.userData.waterTime=waterTime;
+  water.onBeforeCompile=shader=>{shader.uniforms.coastTime=waterTime;shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 coastUV;').replace('#include <begin_vertex>','#include <begin_vertex>\ncoastUV=position.xy;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 coastUV;uniform float coastTime;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb *= .96+.04*sin(coastUV.x*.025+coastUV.y*.042+coastTime*.6);');};
+  water.customProgramCacheKey=()=> 'reference-water-v1';
+  const sea=new THREE.Mesh(new THREE.PlaneGeometry(18000,18000),water);sea.rotation.x=-Math.PI/2;sea.position.y=-3.8;sea.name='reference-turquoise-ocean';root.add(sea);
+  const hills:number[]=[],colors:number[]=[],mountain=layout.terrainRegions[1].polygon;
+  const minX=Math.min(...mountain.map(p=>p[0])),maxX=Math.max(...mountain.map(p=>p[0])),minZ=Math.min(...mountain.map(p=>p[1])),maxZ=Math.max(...mountain.map(p=>p[1]));
+  const append=(p:number[])=>{const y=terrainHeight(p[0],p[1]);hills.push(p[0],y,p[1]);new THREE.Color(y>200?'#a4cb51':y>90?'#73b657':'#48975d').toArray(colors,colors.length);};
+  for(let x=Math.floor(minX/35)*35;x<maxX;x+=35)for(let z=Math.floor(minZ/35)*35;z<maxZ;z+=35){
+    const a=[x,z],b=[x+35,z],c=[x,z+35],d=[x+35,z+35];
+    for(const tri of [[a,c,b],[b,c,d]])if(tri.every(p=>polygonContains(p[0],p[1],mountain)&&polygonContains(p[0],p[1],layout.coastline)))tri.forEach(append);
   }
-  const hillsGeometry=new THREE.BufferGeometry();hillsGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));hillsGeometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));hillsGeometry.computeVertexNormals();
-  const hillsMaterial=createSurface('grass',{simple:true,vertexColors:true,color:'#ffffff'});hillsMaterial.flatShading=true;hillsMaterial.fog=false;
-  const hills=new THREE.Mesh(hillsGeometry,hillsMaterial);hills.name='stylized-eastern-hills';root.add(hills);
-  // Authored rural scenery, outside all open roads and campuses. One shared box.
-  const box=new THREE.BoxGeometry(1,1,1),fields=new THREE.InstancedMesh(box,createSurface('grass',{simple:true,color:'#ffffff'}),18);
-  const ponds=new THREE.InstancedMesh(box,water,18),dummy=new THREE.Object3D();
-  fields.name='western-farm-plots';ponds.name='western-fishponds';let fieldCount=0,pondCount=0;
-  for(let i=0;i<36;i++){
-    const x=-900-(i%6)*105,z=-500+Math.floor(i/6)*155;
-    if(!insideTainan(x-40,z-55)||!insideTainan(x+40,z+55)||insideOpenedArea(x,z,70))continue;
-    dummy.position.set(x,-.08,z);dummy.scale.set(78,.04,110);dummy.updateMatrix();
-    const mesh=i%2?fields:ponds,index=i%2?fieldCount++:pondCount++;mesh.setMatrixAt(index,dummy.matrix);
-    if(i%2)fields.setColorAt(index,new THREE.Color(i%3?'#9cab76':'#c1bb80'));
+  const hillsGeometry=new THREE.BufferGeometry();hillsGeometry.setAttribute('position',new THREE.Float32BufferAttribute(hills,3));hillsGeometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));hillsGeometry.computeVertexNormals();
+  const hillMaterial=createSurface('grass',{simple:true,vertexColors:true,color:'#ffffff'});hillMaterial.flatShading=true;hillMaterial.fog=false;
+  const hillMesh=new THREE.Mesh(hillsGeometry,hillMaterial);hillMesh.name='reference-eastern-mountains';root.add(hillMesh);
+  const stripeBatches:[THREE.BufferGeometry[],THREE.BufferGeometry[]]=[[],[]];
+  for(const plot of layout.ruralPlots){
+    const bank=new THREE.Mesh(new THREE.ShapeGeometry(shape(plot.polygon)),plot.kind==='fishpond'?sand:createSurface('grass',{simple:true,color:'#c4ce67'}));bank.rotation.x=-Math.PI/2;bank.position.y=-.04;bank.name=plot.id;root.add(bank);
+    if(plot.kind==='fishpond'){
+      const cx=plot.polygon.reduce((sum,p)=>sum+p[0]/4,0),cz=plot.polygon.reduce((sum,p)=>sum+p[1]/4,0);
+      const pond=new THREE.Mesh(new THREE.ShapeGeometry(shape(plot.polygon.map(p=>[cx+(p[0]-cx)*.85,cz+(p[1]-cz)*.85]))),water);pond.rotation.x=-Math.PI/2;pond.position.y=-.02;root.add(pond);
+    }else{
+      const [a,b,c,d]=plot.polygon;
+      for(let i=0;i<9;i++){
+        const u=(i+.15)/9,v=(i+.58)/9,lerp=(p:number[],q:number[],t:number)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+        const geometry=new THREE.ShapeGeometry(shape([lerp(a,b,u),lerp(a,b,v),lerp(d,c,v),lerp(d,c,u)]));geometry.rotateX(-Math.PI/2);geometry.translate(0,-.01,0);stripeBatches[i%2].push(geometry);
+      }
+    }
   }
-  fields.count=fieldCount;ponds.count=pondCount;fields.computeBoundingSphere();ponds.computeBoundingSphere();root.add(fields,ponds);
-  root.userData.triangles=[base,sea,sand,hills,fields,ponds].reduce((sum,mesh)=>sum+(mesh.geometry.index?.count??mesh.geometry.getAttribute('position').count)/3*(mesh instanceof THREE.InstancedMesh?mesh.count:1),0);
+  stripeBatches.forEach((geometries,i)=>{const geometry=mergeGeometries(geometries);geometries.forEach(g=>g.dispose());const mesh=new THREE.Mesh(geometry,createSurface('grass',{simple:true,color:i?'#8bbd4d':'#b5cf58'}));mesh.name=`reference-farm-rows-${i}`;root.add(mesh);});
+  root.userData.triangles=0;root.traverse(child=>{if(child instanceof THREE.Mesh){child.castShadow=false;root.userData.triangles+=(child.geometry.index?.count??child.geometry.getAttribute('position').count)/3;}});
   return root;
 }

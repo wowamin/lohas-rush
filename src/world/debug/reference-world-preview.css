@@ -1,0 +1,29 @@
+.reference-world-preview{min-height:100dvh;background:#f5f3e8;color:#244c3b;padding:27px 32px 38px;font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;overflow:auto}
+.reference-world-preview *{box-sizing:border-box}
+.rw-header{position:static;pointer-events:auto;padding:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:22px}
+.rw-eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:800;color:#5b7d69}
+.rw-header h1{font-size:30px;letter-spacing:1px;margin:8px 0 9px}.rw-header p{font-size:13px;margin:0;line-height:1.7;color:#5d7261}
+.rw-header a{color:#315c49;font-size:13px;white-space:nowrap;text-underline-offset:5px}
+.rw-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.reference-world-preview button{background:#fffdf2;border:1px solid #cdd5bb;border-radius:20px;padding:9px 17px;color:#31553c;font:inherit;font-size:13px;cursor:pointer;box-shadow:none}
+.reference-world-preview button:hover{background:#e5edce}.reference-world-preview button[aria-pressed=true]{background:#315e49;color:#fffbe7;border-color:#315e49}
+.reference-world-preview button:focus-visible,.reference-world-preview select:focus-visible{outline:3px solid #dca636;outline-offset:3px}
+.rw-modes{display:flex;gap:5px;margin-right:auto}.rw-opacity{display:flex;align-items:center;gap:15px;font-size:13px;margin:12px 0}.rw-opacity input{width:250px;accent-color:#315e49}
+.rw-workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.rw-map-panel{min-width:0}.rw-map-frame{overflow:hidden;border:1px solid #d1d8bd;border-radius:23px;background:#91d6d8;box-shadow:0 12px 34px #3c5d3a12}
+.rw-map-frame svg{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none;user-select:none;cursor:grab}
+.rw-map-frame svg:active{cursor:grabbing}.rw-map-caption{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#62806a;flex-wrap:wrap;padding:11px 4px}
+.rw-map-note{font-size:12px;color:#6e6f59;line-height:1.8;margin:0 4px}
+.rw-inspector{border:1px solid #d8dcc8;border-radius:23px;background:#fffcf0;padding:23px 21px}
+.rw-inspector h2,.rw-review h2{font-size:21px;margin:8px 0 18px}.rw-inspector>label{display:block;font-size:12px;line-height:1.8}
+.rw-inspector select{width:100%;display:block;margin-top:6px;padding:9px 8px;border:1px solid #cdd5bb;border-radius:9px;background:#fffdf5;color:#31553c;font:inherit}
+.rw-facility-detail{border-bottom:1px solid #dbe0cb;margin:18px 0;padding-bottom:11px}.rw-facility-detail strong{font-size:17px}
+.rw-facility-detail p{font-size:11px;line-height:1.7;margin:7px 0;color:#61725d}
+.rw-inspector fieldset{border:0;padding:0;margin:0 0 14px}.rw-inspector legend{font-size:13px;font-weight:800;margin-bottom:7px}
+.rw-inspector fieldset label{display:flex;align-items:center;gap:7px;padding:5px 0;font-size:12px}.rw-inspector input{accent-color:#3f7453}
+.rw-route-toggle{border-top:1px solid #dbe0cb;padding-top:13px}.rw-route-note,.rw-next-phase{font-size:11px;line-height:1.8;color:#806a46}.rw-next-phase{padding-top:9px;color:#69735d}
+.rw-review{max-width:1060px;margin-top:25px;border-top:1px solid #d2d9c1;padding-top:17px}.rw-review h2{margin:0 0 12px;font-size:17px}
+.rw-review ol{padding-left:22px;font-size:12px;line-height:2}.rw-review p{font-size:12px;line-height:1.8;color:#6d765e}
+@media(min-width:1700px){.reference-world-preview{padding-inline:50px}.rw-workspace{grid-template-columns:minmax(0,1fr) 310px}.rw-facility-detail p{font-size:12px}}
+@media(max-width:900px){.reference-world-preview{padding:22px 16px}.rw-workspace{grid-template-columns:1fr}.rw-inspector{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.rw-inspector>.rw-eyebrow,.rw-inspector>h2,.rw-inspector>.rw-next-phase{grid-column:1/-1}.rw-facility-detail{grid-row:4/7;grid-column:2;margin-top:8px}.rw-header h1{font-size:25px}.rw-modes{width:100%;margin-bottom:5px}}
+@media(max-width:480px){.rw-header{align-items:flex-start;gap:10px}.rw-header h1{font-size:21px;letter-spacing:0}.rw-header p{font-size:11px}.rw-header a{font-size:11px;margin-top:5px}.rw-toolbar{gap:6px}.reference-world-preview button{font-size:11px;padding:8px 11px}.rw-map-frame{border-radius:15px}.rw-inspector{display:block;padding:19px}.rw-facility-detail p{font-size:12px}.rw-map-caption{font-size:9px}.rw-opacity{font-size:11px}.rw-opacity input{width:150px}}

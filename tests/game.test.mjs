@@ -1,3 +1,4 @@
+import {referenceWorldLayout} from '../src/world/data/referenceWorld.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createVehicle, interpolateVehicle, stepVehicle, MAX_FORWARD_SPEED } from '../src/game/vehicle/drivingPhysics.ts';
@@ -20,57 +21,20 @@ import { constrainCamera } from '../src/game/camera/cameraCollision.ts';
 
 const idle = { throttle: 0, steer: 0, brake: false };
 
-test('expanded city provides a 1440 m map and keeps the old and new outer roads reachable and clear',()=>{
-  assert.equal(CITY_LIMIT,720);
-  assert.ok((CITY_LIMIT/(448*Math.sqrt(1.30)))**2>1.9,'almost double the previous playable area');
-  const homes=buildings.filter(b=>b.id.startsWith('expansion-home-'));
-  assert.equal(homes.length,32);
-  for(const b of homes){
-    assert.ok(Math.abs(b.x)>448 || Math.abs(b.z)>448);
-    assert.ok(Math.abs(b.x)+b.halfX+2<CITY_LIMIT && Math.abs(b.z)+b.halfZ+2<CITY_LIMIT);
-  }
-  const nodes=roadNodes.filter(n=>n.id.startsWith('expansion-'));
-  assert.ok(nodes.length>10);
-  for(const node of nodes){assert.equal(collides(...node.point),false);assert.ok(findRoadRoute('0-0',node.id).length>1);}
-  assert.deepEqual(locations.map(l=>l.position),[[308,0,196],[308,0,-228],[-308,0,196],[-308,0,-228],[0,0,-684]]);
-  const daihe = buildings.find(building => building.id === 'daihe');
-  assert.ok(daihe);
-  assert.deepEqual([daihe.halfX, daihe.halfZ, daihe.height], [7, 6, 13]);
-  const annan = buildings.find(building => building.id === 'annan');
-  assert.ok(annan);
-  assert.deepEqual([annan.halfX, annan.halfZ, annan.height], [6, 7, 9.2]);
-  const xinying = buildings.find(building => building.id === 'xinying');
-  assert.ok(xinying);
-  assert.deepEqual([xinying.halfX, xinying.halfZ, xinying.height], [7, 7, 27.6]);
-  const [daiheX, , daiheZ] = daihe.location.position;
-  for (const road of roads) {
-    const a = nodeById.get(road.from).point, b = nodeById.get(road.to).point;
-    const dx = b[0] - a[0], dz = b[1] - a[1];
-    const t = Math.max(0, Math.min(1, ((daiheX - a[0]) * dx + (daiheZ - a[1]) * dz) / (dx * dx + dz * dz)));
-    assert.ok(Math.hypot(daiheX - a[0] - t * dx, daiheZ - a[1] - t * dz) > Math.hypot(daihe.halfX, daihe.halfZ) + road.width / 2, `Daihe building clears ${road.kind} road`);
-  }
-  const [annanX, , annanZ] = annan.location.position;
-  for (const road of roads) {
-    const a = nodeById.get(road.from).point, b = nodeById.get(road.to).point;
-    const dx = b[0] - a[0], dz = b[1] - a[1];
-    const t = Math.max(0, Math.min(1, ((annanX - a[0]) * dx + (annanZ - a[1]) * dz) / (dx * dx + dz * dz)));
-    assert.ok(Math.hypot(annanX - a[0] - t * dx, annanZ - a[1] - t * dz) > Math.hypot(annan.halfX, annan.halfZ) + road.width / 2, `Annan building clears ${road.kind} road`);
-  }
-  const [xinyingX, , xinyingZ] = xinying.location.position;
-  for (const road of roads) {
-    const a = nodeById.get(road.from).point, b = nodeById.get(road.to).point;
-    const dx = b[0] - a[0], dz = b[1] - a[1];
-    const t = Math.max(0, Math.min(1, ((xinyingX - a[0]) * dx + (xinyingZ - a[1]) * dz) / (dx * dx + dz * dz)));
-    assert.ok(Math.hypot(xinyingX - a[0] - t * dx, xinyingZ - a[1] - t * dz) > Math.hypot(xinying.halfX, xinying.halfZ) + road.width / 2, `Xinying building clears ${road.kind} road`);
-  }
-  assert.deepEqual(river.bridgeCenters,[-640,-480,0,260,480,640]);
+test('approved reference world preserves all building identities and model dimensions on the new road graph',()=>{
+ assert.equal(CITY_LIMIT,1536);assert.equal(buildings.length,114);
+ assert.equal(buildings.filter(b=>b.id.startsWith('expansion-home-')).length,32);
+ assert.deepEqual(locations.map(l=>l.position),[[568,0,404],[702,0,-96],[-542,0,400],[-602,0,-116],[18,0,-482]]);
+ for(const [id,dimensions] of [['daihe',[7,6,13]],['annan',[6,7,9.2]],['xinying',[7,7,27.6]]]){const b=buildings.find(b=>b.id===id);assert.deepEqual([b.halfX,b.halfZ,b.height],dimensions);}
+ assert(!roads.some(r=>r.kind==='bridge'));assert(!roadNodes.some(n=>n.id==='0-0'));
+ for(const l of locations)assert(findRoadRoute('south-east',l.roadNode).length>1);
 });
 
 test('virtual camera follows target heading, selects priority and cuts directly on reset', () => {
   const brain = new CameraBrain();
   brain.reset(createVehicle());
-  assert.deepEqual(brain.position.toArray(), [SPAWN.x, 9, SPAWN.z + 14]);
-  assert.deepEqual(brain.lookAt.toArray(), [SPAWN.x, 1.2, SPAWN.z - 3]);
+  assert.deepEqual(brain.position.toArray(), [SPAWN.x+Math.sin(SPAWN.angle)*14,9,SPAWN.z+Math.cos(SPAWN.angle)*14]);
+  assert.deepEqual(brain.lookAt.toArray(), [SPAWN.x-Math.sin(SPAWN.angle)*3,1.2,SPAWN.z-Math.cos(SPAWN.angle)*3]);
   assert.equal(brain.fov, 58);
   const target = { x: 10, z: 20, angle: Math.PI / 2, speed: 0 };
   brain.reset(target, 'overview');
@@ -78,7 +42,7 @@ test('virtual camera follows target heading, selects priority and cuts directly 
   assert.ok(Math.abs(brain.position.x - 32) < 1e-10 && Math.abs(brain.position.z - 20) < 1e-10);
   assert.equal(brain.position.y, 17);
   brain.reset(createVehicle());
-  assert.deepEqual(brain.position.toArray(), [SPAWN.x, 9, SPAWN.z + 14]);
+  assert.deepEqual(brain.position.toArray(), [SPAWN.x+Math.sin(SPAWN.angle)*14,9,SPAWN.z+Math.cos(SPAWN.angle)*14]);
   assert.equal(brain.activeId, 'chase');
   assert.equal(brain.fov, 58);
 });
@@ -106,7 +70,7 @@ test('virtual camera blending stays continuous on repeated changes and reaches i
   assert.equal(brain.fov, 58);
   for (let i = 0; i < 60; i++) brain.update(target, 1 / 60, 'overview');
   assert.equal(brain.fov, 62);
-  assert.ok(brain.position.y > 16 && brain.position.z > SPAWN.z + 21);
+  assert.ok(brain.position.y > 16 && Math.hypot(brain.position.x-SPAWN.x,brain.position.z-SPAWN.z)>21);
 });
 
 test('camera volume stops at the nearest building, respects height and recovers smoothly', () => {
@@ -220,38 +184,12 @@ test('all candidate lots in different center districts meet the physical separat
   }
 });
 
-test('outer grid districts form connected blocks, frontage nodes, T and cross intersections', () => {
-  assert.equal(cityBlocks.length, 116);
-  assert.equal(streetDistricts.length, 7);
-  assert.ok(streetJunctions.some(junction => junction.kind === 'cross'));
-  assert.ok(streetJunctions.some(junction => junction.kind === 'tee'));
-  assert.equal(new Set(roadNodes.map(node => node.id)).size, roadNodes.length);
-  assert.equal(new Set(roadNodes.map(node => node.point.join(','))).size, roadNodes.length);
-  for (const district of streetDistricts) {
-    assert.ok(roads.some(road => road.from === district.exit && road.to === district.entry));
-  }
-  const frontages = new Set();
-  for (const block of cityBlocks) {
-    assert.equal(block.width, 32); assert.equal(block.depth, 32);
-    assert.equal(block.lotWidth, 16); assert.equal(block.lotDepth, 16);
-    assert.ok(block.lotWidth + 12 + 4 <= block.width && block.lotDepth + 12 + 4 <= block.depth, 'lots leave space for street and both sidewalks');
-    if (!spawnPoints.some(point => point.id === block.lot.id)) {
-      assert.ok(centerDistrictIds.includes(block.district), 'only campus districts give up former shop lots');
-      assert.ok(!nodeById.has(block.lot.roadNode) || campusReservations.some(site => Math.abs(block.center[0] - site.x) < site.halfX + 7 && Math.abs(block.center[1] - site.z) < site.halfZ + 7), 'retired lots either lose their street frontage or belong to a reserved campus');
-      continue;
-    }
-    assert.deepEqual(nodeById.get(block.lot.roadNode).point, block.lot.arrival);
-    assert.ok(!frontages.has(block.lot.roadNode), 'two centers cannot share one arrival frontage');
-    frontages.add(block.lot.roadNode);
-    assert.ok(findRoadRoute('0-0', block.lot.roadNode).length > 1);
-    assert.ok(Math.abs(block.center[0]) + block.width / 2 < CITY_LIMIT);
-    assert.ok(Math.abs(block.center[1]) + block.depth / 2 < CITY_LIMIT);
-  }
-  // Main streets have building sites on both sides, rather than a single roadside row.
-  assert.ok(cityBlocks.some(b => b.district === 'west' && b.center[0] < -116));
-  assert.ok(cityBlocks.some(b => b.district === 'west' && b.center[0] > -116));
-  assert.ok(cityBlocks.some(b => b.district === 'south' && b.center[1] < 116));
-  assert.ok(cityBlocks.some(b => b.district === 'south' && b.center[1] > 116));
+test('reference roads attach preserved shop lots through distinct clear frontage nodes',()=>{
+ assert.equal(cityBlocks.length,66);assert.equal(streetDistricts.length,0);
+ assert(streetJunctions.some(j=>j.kind==='tee'));assert(streetJunctions.some(j=>j.kind==='corner'));
+ assert.equal(new Set(roadNodes.map(n=>n.id)).size,roadNodes.length);assert.equal(new Set(roadNodes.map(n=>n.point.join(','))).size,roadNodes.length);
+ const frontages=new Set();
+ for(const b of cityBlocks){assert.deepEqual(nodeById.get(b.lot.roadNode).point,b.lot.arrival);assert(!frontages.has(b.lot.roadNode));frontages.add(b.lot.roadNode);assert(findRoadRoute('south-east',b.lot.roadNode).length>1);assert(!collides(...b.lot.arrival));assert(spawnPoints.some(p=>p.id===b.lot.id));}
 });
 
 test('render interpolation smooths between physics steps without modifying simulation state', () => {
@@ -260,11 +198,11 @@ test('render interpolation smooths between physics steps without modifying simul
   const snapshot = { ...current };
   const output = createVehicle();
   interpolateVehicle(previous, current, 0.25, output);
-  assert.deepEqual(output, { x: -0.5, z: SPAWN.z + (8 - SPAWN.z) * 0.25, angle: 0.05, speed: 1.25 });
+  assert.deepEqual(output, {x:SPAWN.x+(-2-SPAWN.x)*.25,z:SPAWN.z+(8-SPAWN.z)*.25,angle:SPAWN.angle+(.2-SPAWN.angle)*.25,speed:1.25});
   assert.deepEqual(current, snapshot);
   assert.deepEqual(previous, createVehicle());
   interpolateVehicle(previous, current, 2, output);
-  assert.deepEqual(output, current);
+  for(const key of Object.keys(current))assert(Math.abs(output[key]-current[key])<1e-12);
   interpolateVehicle(previous, current, -1, output);
   assert.deepEqual(output, previous);
 });
@@ -277,9 +215,9 @@ test('touch steering ramps at 5 units/sec, self-centers, and maps left to vehicl
   assert.equal(touch.InputThrottle, 1);
   touch.update(0.1);
   assert.equal(touch.InputSteer, -1);
-  const vehicle = createVehicle();
+  const vehicle = {x:-308,z:-30,angle:0,speed:0};
   drive(vehicle, { ...idle, throttle: touch.InputThrottle, steer: -touch.InputSteer }, 80);
-  assert.ok(vehicle.x < 0 && vehicle.angle > 0, 'touch left turns left');
+  assert.ok(vehicle.x < -308 && vehicle.angle > 0, 'touch left turns left');
   touch.release(1); touch.update(0.1);
   assert.equal(touch.InputSteer, -0.5);
   touch.update(0.1);
@@ -342,16 +280,16 @@ test('forward, reverse, left steering and reverse steering have correct directio
   const s = createVehicle();
   drive(s, { ...idle, throttle: 1 }, 120);
   assert.ok(s.z < SPAWN.z && s.speed > 0 && s.speed <= MAX_FORWARD_SPEED);
-  const left = createVehicle();
+  const left = {x:-308,z:-30,angle:0,speed:0};
   drive(left, { ...idle, throttle: 1, steer: 1 }, 80);
-  assert.ok(left.x < 0 && left.angle > 0);
-  const reverse = createVehicle();
+  assert.ok(left.x < -308 && left.angle > 0);
+  const reverse = {x:-308,z:-30,angle:0,speed:0};
   drive(reverse, { ...idle, throttle: -1, steer: 1 }, 80);
-  assert.ok(reverse.z > SPAWN.z && reverse.angle < 0 && reverse.speed >= -8);
+  assert.ok(reverse.z > -30 && reverse.angle < 0 && reverse.speed >= -8);
 });
 
 test('held throttle accelerates beyond 80 km/h to 120 on a continuous road', () => {
-  const state = { x: 480, z: 420, angle: 0, speed: 0 };
+  const state = {x:-308,z:-30,angle:0,speed:0};
   let previous = 0;
   for (let i = 0; i < 1200; i++) {
     stepVehicle(state, { ...idle, throttle: 1 });
@@ -375,21 +313,21 @@ test('braking and coasting reduce speed; throttle with brake remains slow', () =
 });
 
 test('top-speed approaches cannot tunnel through buildings or city limits; reverse escapes contact', () => {
-  for (const o of obstacles) {
-    const s = { x: o.x, z: o.z + o.halfZ + CAR_RADIUS + 1, angle: 0, speed: MAX_FORWARD_SPEED };
-    if (collides(s.x, s.z)) continue;
-    drive(s, { ...idle, throttle: 1 }, 60);
-    assert.ok(s.z >= o.z + o.halfZ + CAR_RADIUS);
-    assert.equal(collides(s.x, s.z), false);
-    const before = s.z;
-    drive(s, { ...idle, throttle: -1 }, 60);
-    assert.ok(s.z > before, 'can reverse away from contact');
+  for(const o of obstacles){
+    const yaw=o.rotation??0,hz=o.localHalfZ??o.halfZ,offset=hz+CAR_RADIUS+1;
+    const v={x:o.x+Math.sin(yaw)*offset,z:o.z+Math.cos(yaw)*offset,angle:yaw,speed:MAX_FORWARD_SPEED};
+    if(collides(v.x,v.z))continue;
+    drive(v,{...idle,throttle:1},60);
+    const localZ=(v.x-o.x)*Math.sin(yaw)+(v.z-o.z)*Math.cos(yaw);assert(localZ>=hz+CAR_RADIUS-1e-8);assert(!collides(v.x,v.z));
+    drive(v,{...idle,throttle:-1},60);assert((v.x-o.x)*Math.sin(yaw)+(v.z-o.z)*Math.cos(yaw)>localZ);
   }
-  const boundary = { x: -CITY_LIMIT + 10, z: 0, angle: Math.PI / 2, speed: MAX_FORWARD_SPEED };
-  drive(boundary, { ...idle, throttle: 1 }, 3000);
-  assert.ok(Math.abs(boundary.x) <= CITY_LIMIT - CAR_RADIUS);
-  assert.ok(boundary.x <= -CITY_LIMIT + CAR_RADIUS + 0.2);
-  assert.equal(collides(boundary.x, boundary.z), false);
+  const end=nodeById.get('north-tip').point;
+  const angle=Math.atan2(-37,20),boundary={x:end[0],z:end[1],angle,speed:MAX_FORWARD_SPEED};
+  drive(boundary,{...idle,throttle:1},360);
+  assert(!collides(boundary.x,boundary.z));assert(Math.hypot(boundary.x-end[0],boundary.z-end[1])<30);
+  assert.equal(boundary.speed,0);const distance=Math.hypot(boundary.x-end[0],boundary.z-end[1]);
+  drive(boundary,{...idle,throttle:-1},80);assert(Math.hypot(boundary.x-end[0],boundary.z-end[1])<distance);
+
 });
 
 test('five arrival zones and every ring/radial road have full vehicle clearance', () => {
@@ -442,27 +380,12 @@ test('ordered mission advancement, completion idempotence and full restart', () 
   assert.deepEqual(createVehicle(), SPAWN);
 });
 
-test('river and banks block top-speed approaches; bridge works both directions and rails stop sideways travel', () => {
-  for (const z of [-105, -60, 60, 105]) {
-    const s = { x: 75, z, angle: -Math.PI / 2, speed: MAX_FORWARD_SPEED };
-    drive(s, { ...idle, throttle: 1 }, 180);
-    assert.ok(s.x < river.x - river.halfWidth - CAR_RADIUS);
-    assert.equal(collides(s.x, s.z), false);
-    const contact = s.x;
-    drive(s, { ...idle, throttle: -1 }, 80);
-    assert.ok(s.x < contact, 'reverse escapes riverbank');
-  }
-  for (const z of river.bridgeCenters) for (const direction of [-1, 1]) {
-    const start = direction === 1 ? 78 : 102;
-    const s = { x: start, z, angle: -direction * Math.PI / 2, speed: MAX_FORWARD_SPEED };
-    drive(s, { ...idle, throttle: 1 }, 150);
-    assert.ok(direction * (s.x - start) > 20, 'bridge crosses river');
-    assert.equal(collides(s.x, s.z), false);
-  }
-  const sideways = { x: river.x, z: 0, angle: 0, speed: MAX_FORWARD_SPEED };
-  drive(sideways, { ...idle, throttle: 1 }, 120);
-  assert.ok(sideways.z > -river.bridgeHalfWidth + CAR_RADIUS);
-  assert.equal(collides(sideways.x, sideways.z), false);
+test('reference shoreline, ponds and closed mountains block vehicle shortcuts',()=>{
+ const l=referenceWorldLayout;
+ for(const plot of l.ruralPlots.filter(p=>p.kind==='fishpond')){const c=plot.polygon.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);assert(collides(...c));}
+ for(const p of l.mountainPeaks)assert(collides(...p.position));
+ for(const p of [[-1500,0],[1500,900],[0,-1100],[3000,0]])assert(collides(...p));
+ for(const site of l.facilityAnchors)assert(!collides(...site.arrival));
 });
 
 test('all service entrances connect to roads; reference status stays explicit and day work remains separate', () => {

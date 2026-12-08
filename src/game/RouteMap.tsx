@@ -1,31 +1,22 @@
 import { useMemo, useState } from 'react';
 import { locations } from '../data/locations';
 import { buildings, fountain, streetFurniture } from '../data/city';
-import { findRoadRoute, nearestRoadNode, nodeById, roads, CITY_LIMIT, cityBlocks, streetDistricts } from '../data/roadNetwork';
-import { centerDistrictIds } from '../data/streetGrid';
+import { findRoadRoute, nearestRoadNode, nodeById, roads, CITY_LIMIT, cityBlocks } from '../data/roadNetwork';
 import { useGame } from '../stores/game';
-import { river } from '../data/landscape';
 import {useStore} from 'zustand';
 import {explorationStore} from '../stores/exploration';
 import {explorationLocations} from '../data/explorationLocations';
 import {explorationStatus} from '../exploration/types';
 import { centerCampuses, campusPoint } from '../data/centerCampuses';
 import { lohasIslandCampus, lohasIslandFacility, lohasIslandPlacement } from '../data/lohasIsland';
-import { boundaryPath, boundarySource, coastGuide, worldMap, mapPercent, seaPolygon } from '../data/geography/tainanWorld';
+import { boundaryPath, coastGuide, worldMap, mapPercent, seaPolygon } from '../world/data/referenceEnvironment';
+import { referenceWorldLayout } from '../world/data/referenceWorld';
 import './route-map.css';
 
 const islandPoint = explorationLocations.find(location => location.facilityId === lohasIslandFacility.facilityId)!;
 const coastlinePath = coastGuide.map(([x, z], index) => `${index ? 'L' : 'M'}${x} ${z}`).join(' ');
 const seaPoints = seaPolygon.map(point => point.join(',')).join(' ');
-const mountainFaces = [
-  { points: [[.65,.32],[.72,.13],[.78,.27],[.84,.06],[.91,.24],[.97,.1],[1,.35],[.91,.43],[.84,.37],[.77,.5],[.69,.45]], fill: 'var(--map-mountain)' },
-  { points: [[.72,.13],[.78,.27],[.84,.06],[.83,.24],[.77,.35]], fill: 'var(--map-mountain-light)' },
-  { points: [[.84,.06],[.91,.24],[.97,.1],[.94,.3],[.88,.36],[.83,.24]], fill: 'var(--map-mountain-mid)' },
-  { points: [[.77,.5],[.84,.37],[.91,.43],[1,.35],[1,.72],[.9,.76],[.84,.65],[.78,.77],[.7,.64]], fill: 'var(--map-mountain-mid)' },
-].map(face => ({
-  ...face,
-  points: face.points.map(([x, z]) => `${worldMap.minX + worldMap.size * x},${worldMap.minZ + worldMap.size * z}`).join(' '),
-}));
+const mountainFaces=[{points:referenceWorldLayout.terrainRegions[1].polygon.map(p=>p.join(',')).join(' '),fill:'var(--map-mountain-mid)'}];
 const localBuildings = buildings.filter(building => !building.location && (building.shop || building.residential || building.service));
 const mapTrees = streetFurniture.filter((fixture, index) => fixture.kind === 'tree' && index % 4 === 0);
 
@@ -99,8 +90,6 @@ export function RouteMap() {
       <rect data-open-playable-area x={-CITY_LIMIT} y={-CITY_LIMIT} width={CITY_LIMIT*2} height={CITY_LIMIT*2}
         fill="#fff9e8" fillOpacity=".08" stroke="#fff9e8" strokeWidth="1.5pt" strokeDasharray="5 5" vectorEffect="non-scaling-stroke"/>
     </>}
-    {!collapsed && streetDistricts.filter(d => centerDistrictIds.includes(d.id)).map(d => <rect key={d.id} x={d.xs[0]} y={d.zs[0]} width={d.xs[d.xs.length - 1] - d.xs[0]} height={d.zs[d.zs.length - 1] - d.zs[0]} fill="#e6edce" stroke="#a8bf8b" strokeWidth="2pt" vectorEffect="non-scaling-stroke" />)}
-    {!collapsed && <rect data-map-river x={river.x - river.halfWidth} y={-CITY_LIMIT} width={river.halfWidth * 2} height={CITY_LIMIT * 2} fill="#8bc9d5" />}
     {!collapsed && cityBlocks.map(block => <rect key={block.id} data-map-city-block={block.id}
       x={block.center[0] - block.lotWidth / 2} y={block.center[1] - block.lotDepth / 2}
       width={block.lotWidth} height={block.lotDepth} rx="2" fill="#d5e2bc" stroke="#b1c48f" strokeWidth=".65" />)}
@@ -215,6 +204,6 @@ export function RouteMap() {
         <span><i className="map-key-mountain"/>山區</span><span><i className="map-key-road"/>遊戲道路</span>
       </div>}
       <small>道路與據點依遊戲世界資料；海岸與山區為視覺示意，非實測地形。其他區域尚未開放。</small>
-      <div className="map-geography-source"><a href={boundarySource.datasetUrl} target="_blank" rel="noreferrer">行政輪廓：國土測繪中心</a> · <a href={boundarySource.licenseUrl} target="_blank" rel="noreferrer">開放授權</a></div>
+      <div className="map-geography-source">依使用者確認的虛擬城市參考圖配置</div>
     </div>}</section>;
 }

@@ -1,18 +1,13 @@
-import { CITY_LIMIT } from './roadNetwork.ts';
-import { expansionBridgeCenters } from './cityExpansion.ts';
-export const river = { x: 90, halfWidth: 5, bridgeHalfWidth: 9, bridgeCenters: [...expansionBridgeCenters, 0, 260].sort((a, b) => a - b) };
-export const mountains = [
-  { x: -106, z: -94, radius: 14, height: 23, color: '#a6b8ac' },
-  { x: -82, z: -108, radius: 12, height: 17, color: '#b7c6b2' },
-];
+// Historical exports retained for tools; no fixed river crosses the reference city.
+export const river = { x: 90, halfWidth: 0, bridgeHalfWidth: 0, bridgeCenters: [] as number[] };
+export const mountains: {x:number;z:number;radius:number;height:number;color:string}[] = [];
 const waterSegments: { z: number; halfZ: number }[] = [];
-let start = -CITY_LIMIT;
+let start = 0;
 for (const bridge of river.bridgeCenters) {
   const end = bridge - river.bridgeHalfWidth;
   waterSegments.push({ z: (start + end) / 2, halfZ: (end - start) / 2 });
   start = bridge + river.bridgeHalfWidth;
 }
-waterSegments.push({ z: (start + CITY_LIMIT) / 2, halfZ: (CITY_LIMIT - start) / 2 });
 export const landscapeObstacles = [
   ...waterSegments.flatMap(({ z, halfZ }) => {
     return [

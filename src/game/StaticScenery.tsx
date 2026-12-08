@@ -2,9 +2,8 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { buildings, streetFurniture } from '../data/city';
-import { SIDEWALK_WIDTH } from '../data/streetFurniture';
-import { roads, nodeById, CITY_LIMIT, INNER_RADIUS, OUTER_RADIUS, cityBlocks, streetJunctions } from '../data/roadNetwork';
-import { river, landscapeObstacles } from '../data/landscape';
+import { isWorldOverview } from '../world/debug/overviewMode';
+import { ReferenceRoads } from './geography/ReferenceRoads';
 import { createSurface, type Surface } from './rendering/materials';
 import { Vegetation } from './rendering/Vegetation';
 import { spatialBatches, STATIC_CELL_SIZE } from './rendering/spatialBatches';
@@ -15,40 +14,6 @@ type Instance = { position: [number, number, number]; size: [number, number, num
 const boxes: Instance[] = [];
 function box(position: Instance['position'], size: Instance['size'], color: string, rotation = 0, owner?: string, detail = false) {
   boxes.push({ position, size, color, rotation, owner, detail });
-}
-box([0, -0.2, 0], [CITY_LIMIT * 2, 0.3, CITY_LIMIT * 2], '#b6cda4');
-box([river.x, -0.02, 0], [river.halfWidth * 2, 0.08, CITY_LIMIT * 2], '#8ebcc8');
-for (const obstacle of landscapeObstacles) {
-  if (obstacle.kind !== 'riverbank' && obstacle.kind !== 'bridge-rail') continue;
-  const height = obstacle.kind === 'bridge-rail' ? 1.1 : 0.7;
-  box([obstacle.x, height / 2 + 0.1, obstacle.z], [obstacle.halfX * 2, height, obstacle.halfZ * 2], '#d8d5bf');
-}
-for (const road of roads) {
-  const a = nodeById.get(road.from)!.point, b = nodeById.get(road.to)!.point;
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const rotation = Math.atan2(b[0] - a[0], b[1] - a[1]);
-  const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
-  if (road.kind !== 'ring') {
-    const meshLength = length + (road.kind === 'street' ? 0 : 1);
-    box([x, 0, z], [road.width + SIDEWALK_WIDTH*2, 0.1, meshLength], '#e4dfcf', rotation);
-    box([x, 0.065, z], [road.width, 0.08, meshLength], '#7f9292', rotation);
-    const dx=Math.cos(rotation)*(road.width/2+.12),dz=-Math.sin(rotation)*(road.width/2+.12);
-    for(const side of [-1,1])box([x+side*dx,.105,z+side*dz],[.22,.12,meshLength],'#e4dfcf',rotation);
-  }
-  for (let distance = road.kind === 'street' ? 7 : 2; distance < length - (road.kind === 'street' ? 6 : 1); distance += 5) {
-    const t = distance / length;
-    box([a[0] + (b[0] - a[0]) * t, 0.12, a[1] + (b[1] - a[1]) * t], [0.16, 0.015, 2], '#eee9ce', rotation, undefined, Math.round(distance/5)%2===0);
-  }
-}
-for (const junction of streetJunctions) {
-  if (junction.kind === 'straight') continue;
-  const [x, z] = junction.point;
-  // Raised intersection tiles cover coplanar street overlaps at T/cross/corner joins.
-  box([x, 0.04, z], [12.2+SIDEWALK_WIDTH*2, 0.04, 12.2+SIDEWALK_WIDTH*2], '#e4dfcf');
-  box([x, 0.12, z], [12.1, 0.04, 12.1], '#7f9292');
-}
-for (const block of cityBlocks) {
-  box([block.center[0], -0.01, block.center[1]], [block.lotWidth, 0.06, block.lotDepth], block.district === 'west' ? '#c8d4b7' : '#d5d9bd');
 }
 buildings.forEach(b => {
   if (b.location) return;
@@ -135,7 +100,7 @@ export const StaticScenery = memo(function StaticScenery({ hiddenShops }: { hidd
     let rendered=0;
     for(const child of host.current.children){
       const mesh=child as THREE.InstancedMesh,sphere=mesh.boundingSphere;
-      mesh.visible=!!mesh.count&&(!sphere||camera.position.distanceTo(sphere.center)<=QUALITY[quality].sceneryRange+sphere.radius);
+      mesh.visible=!!mesh.count&&(isWorldOverview||!sphere||camera.position.distanceTo(sphere.center)<=QUALITY[quality].sceneryRange+sphere.radius);
       if(mesh.visible)rendered+=mesh.count;
     }
     host.current.userData.renderedInstances=rendered;
@@ -144,13 +109,7 @@ export const StaticScenery = memo(function StaticScenery({ hiddenShops }: { hidd
   const materials=useMemo(()=>new Map(Array.from(surfaceBatches.keys(),surface=>[surface,createSurface(surface,{simple})])),[simple]);
   useEffect(()=>()=>geometry.dispose(),[geometry]);
   useEffect(()=>()=>{for(const material of materials.values()){material.map?.dispose();material.normalMap?.dispose();material.roughnessMap?.dispose();material.dispose();}},[materials]);
-  const roadMaterial=useMemo(()=>createSurface('asphalt',{simple}),[simple]),pavingMaterial=useMemo(()=>createSurface('tile',{color:'#e3dfd3',simple}),[simple]);
-  useEffect(()=>()=>{for(const material of [roadMaterial,pavingMaterial]){material.map?.dispose();material.normalMap?.dispose();material.roughnessMap?.dispose();material.dispose();}},[roadMaterial,pavingMaterial]);
   return <><group ref={host} name="static-city-batches" userData={{cellSize:STATIC_CELL_SIZE,sourceInstances:boxes.length}}>{regions.map(region=><Instances key={`${region.surface}-${region.cell}`} {...region} geometry={geometry} material={materials.get(region.surface)!} hiddenShops={hiddenShops} simple={simple} />)}</group><Vegetation />
-    {[INNER_RADIUS, OUTER_RADIUS].map(radius => <group key={radius}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]} receiveShadow><ringGeometry args={[radius - 8-SIDEWALK_WIDTH, radius + 8+SIDEWALK_WIDTH, 128]} /><primitive object={pavingMaterial} attach="material" /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.11, 0]} receiveShadow><ringGeometry args={[radius - 8, radius + 8, 128]} /><primitive object={roadMaterial} attach="material" /></mesh>
-      {[-8,8].map(offset=><mesh key={offset} rotation={[-Math.PI/2,0,0]} position={[0,.09,0]} receiveShadow><torusGeometry args={[radius+offset,.065,4,128]} /><meshStandardMaterial color="#d8d4c8" roughness={.85} /></mesh>)}
-    </group>)}
+    <ReferenceRoads />
   </>;
 });

@@ -1,0 +1,298 @@
+[
+  {
+    "facilityId": "daihe",
+    "buildingId": "daihe",
+    "name": "永春大和",
+    "originalCenter": [
+      308,
+      196
+    ],
+    "sourceSite": {
+      "id": "daihe",
+      "name": "大和",
+      "district": "southeast",
+      "x": 308,
+      "z": 196,
+      "rotation": 0,
+      "courtHalfWidth": 46,
+      "parkingXs": [
+        -21,
+        -14,
+        14,
+        21
+      ],
+      "boulevardOffset": 96
+    },
+    "halfX": 7,
+    "halfZ": 6,
+    "height": 13,
+    "entranceLocal": [
+      0.75,
+      7.4
+    ],
+    "triggerDefinitions": [
+      {
+        "id": "mission-daihe",
+        "radius": 4,
+        "kind": "mission-arrival"
+      },
+      {
+        "id": "discover-daihe",
+        "radius": 28,
+        "kind": "discovery"
+      },
+      {
+        "id": "interact-daihe",
+        "radius": 8,
+        "kind": "interaction"
+      }
+    ]
+  },
+  {
+    "facilityId": "annan",
+    "buildingId": "annan",
+    "name": "樂活安南",
+    "originalCenter": [
+      308,
+      -228
+    ],
+    "sourceSite": {
+      "id": "annan",
+      "name": "安南",
+      "district": "northeast",
+      "x": 308,
+      "z": -228,
+      "rotation": 0,
+      "courtHalfWidth": 46,
+      "parkingXs": [
+        -21,
+        -14,
+        14,
+        21
+      ],
+      "boulevardOffset": 96
+    },
+    "halfX": 6,
+    "halfZ": 7,
+    "height": 9.2,
+    "entranceLocal": [
+      0,
+      8.4
+    ],
+    "triggerDefinitions": [
+      {
+        "id": "mission-annan",
+        "radius": 4,
+        "kind": "mission-arrival"
+      },
+      {
+        "id": "discover-annan",
+        "radius": 28,
+        "kind": "discovery"
+      },
+      {
+        "id": "interact-annan",
+        "radius": 8,
+        "kind": "interaction"
+      }
+    ]
+  },
+  {
+    "facilityId": "longshan",
+    "buildingId": "longshan",
+    "name": "樂活七股龍山",
+    "originalCenter": [
+      -308,
+      196
+    ],
+    "sourceSite": {
+      "id": "longshan",
+      "name": "七股龍山",
+      "district": "southwest",
+      "x": -308,
+      "z": 196,
+      "rotation": 0,
+      "courtHalfWidth": 46,
+      "parkingXs": [
+        -22,
+        -14,
+        -6,
+        6,
+        14,
+        22
+      ],
+      "boulevardOffset": 96
+    },
+    "halfX": 6,
+    "halfZ": 6,
+    "height": 7,
+    "entranceLocal": [
+      0,
+      7.4
+    ],
+    "triggerDefinitions": [
+      {
+        "id": "mission-longshan",
+        "radius": 4,
+        "kind": "mission-arrival"
+      },
+      {
+        "id": "discover-longshan",
+        "radius": 28,
+        "kind": "discovery"
+      },
+      {
+        "id": "interact-longshan",
+        "radius": 8,
+        "kind": "interaction"
+      }
+    ]
+  },
+  {
+    "facilityId": "yihe",
+    "buildingId": "yihe",
+    "name": "樂活七股義合",
+    "originalCenter": [
+      -308,
+      -228
+    ],
+    "sourceSite": {
+      "id": "yihe",
+      "name": "七股義合",
+      "district": "northwest",
+      "x": -308,
+      "z": -228,
+      "rotation": 0,
+      "courtHalfWidth": 46,
+      "parkingXs": [
+        -22,
+        -14,
+        -6,
+        6,
+        14,
+        22
+      ],
+      "boulevardOffset": 96
+    },
+    "halfX": 6,
+    "halfZ": 6,
+    "height": 7,
+    "entranceLocal": [
+      0,
+      7.4
+    ],
+    "triggerDefinitions": [
+      {
+        "id": "mission-yihe",
+        "radius": 4,
+        "kind": "mission-arrival"
+      },
+      {
+        "id": "discover-yihe",
+        "radius": 28,
+        "kind": "discovery"
+      },
+      {
+        "id": "interact-yihe",
+        "radius": 8,
+        "kind": "interaction"
+      }
+    ]
+  },
+  {
+    "facilityId": "xinying",
+    "buildingId": "xinying",
+    "name": "樂活新營",
+    "originalCenter": [
+      0,
+      -684
+    ],
+    "sourceSite": {
+      "id": "xinying",
+      "name": "新營",
+      "district": "north",
+      "x": 0,
+      "z": -684,
+      "rotation": -1.5707963267948966,
+      "courtHalfWidth": 30,
+      "accessHalfWidth": 24,
+      "parkingXs": [
+        -21,
+        -14,
+        14,
+        21
+      ],
+      "boulevardOffset": 96
+    },
+    "halfX": 7,
+    "halfZ": 7,
+    "height": 27.6,
+    "entranceLocal": [
+      -1.45,
+      8.4
+    ],
+    "triggerDefinitions": [
+      {
+        "id": "mission-xinying",
+        "radius": 4,
+        "kind": "mission-arrival"
+      },
+      {
+        "id": "discover-xinying",
+        "radius": 28,
+        "kind": "discovery"
+      },
+      {
+        "id": "interact-xinying",
+        "radius": 8,
+        "kind": "interaction"
+      }
+    ]
+  },
+  {
+    "facilityId": "lohas-island",
+    "buildingId": "yuguang-community-center",
+    "name": "樂活島",
+    "originalCenter": [
+      -1080,
+      900
+    ],
+    "sourceSite": {
+      "id": "lohas-island",
+      "name": "樂活島",
+      "signTitle": "樂活島日間作業",
+      "district": "southwest-coast",
+      "x": -1080,
+      "z": 900,
+      "rotation": 0,
+      "boulevardOffset": 80,
+      "courtHalfWidth": 40,
+      "parkingXs": [
+        -21,
+        -14,
+        14,
+        21
+      ],
+      "entryPaving": "asset"
+    },
+    "halfX": 11.35,
+    "halfZ": 7.35,
+    "height": 12,
+    "entranceLocal": [
+      7,
+      8.6
+    ],
+    "triggerDefinitions": [
+      {
+        "id": "discover-day-work",
+        "radius": 32,
+        "kind": "discovery"
+      },
+      {
+        "id": "interact-day-work",
+        "radius": 8,
+        "kind": "interaction"
+      }
+    ]
+  }
+]

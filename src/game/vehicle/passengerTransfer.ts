@@ -1,5 +1,5 @@
 import { CITY_LIMIT, obstacles, type Obstacle } from '../../data/city.ts';
-import { insideOpenedArea } from '../../data/geography/tainanWorld.ts';
+import { insideOpenedArea } from '../../world/systems/worldAccess.ts';
 import type { VehicleState } from './drivingPhysics.ts';
 import { BOARDING_RADIUS } from './wheelchairController.ts';
 import { cabinWheelchairPosition, groundWheelchairPosition } from './transferPath.ts';
@@ -61,18 +61,18 @@ export function transferPose(phase: TransferPhase, progress = 0): TransferPose {
 export function transferAreaClear(vehicle: Pick<VehicleState,'x'|'z'|'angle'>, blockers: Obstacle[] = obstacles, limit = CITY_LIMIT) {
   const right = { x: Math.cos(vehicle.angle), z: -Math.sin(vehicle.angle) };
   const rear = { x: Math.sin(vehicle.angle), z: Math.cos(vehicle.angle) };
-  const axes = [{x:1,z:0}, {x:0,z:1}, right, rear];
+  
   return [{x:0,z:3.9,width:2.35,depth:2.1},{x:-1.65,z:.75,width:.55,depth:2.25},{x:1.7,z:.75,width:.65,depth:2.25}].every(rect=>{
     const center={x:vehicle.x+right.x*rect.x+rear.x*rect.z,z:vehicle.z+right.z*rect.x+rear.z*rect.z};
     for(const a of [-1,1])for(const b of [-1,1]) {
       const x=center.x+a*right.x*rect.width+b*rear.x*rect.depth,z=center.z+a*right.z*rect.width+b*rear.z*rect.depth;
       if(limit===CITY_LIMIT?!insideOpenedArea(x,z):Math.abs(x)>limit||Math.abs(z)>limit)return false;
     }
-    return !blockers.some(box=>axes.every(axis=>{
+    return !blockers.some(box=>{const yaw=box.rotation??0,br={x:Math.cos(yaw),z:-Math.sin(yaw)},bf={x:Math.sin(yaw),z:Math.cos(yaw)};return [br,bf,right,rear].every(axis=>{
       const distance=Math.abs((box.x-center.x)*axis.x+(box.z-center.z)*axis.z);
       const serviceRadius=rect.width*Math.abs(right.x*axis.x+right.z*axis.z)+rect.depth*Math.abs(rear.x*axis.x+rear.z*axis.z);
-      return distance<serviceRadius+(box.halfX+.15)*Math.abs(axis.x)+(box.halfZ+.15)*Math.abs(axis.z);
-    }));
+      return distance<serviceRadius+((box.localHalfX??box.halfX)+.15)*Math.abs(br.x*axis.x+br.z*axis.z)+((box.localHalfZ??box.halfZ)+.15)*Math.abs(bf.x*axis.x+bf.z*axis.z);
+    });});
   });
 }
 

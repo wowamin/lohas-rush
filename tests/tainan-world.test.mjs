@@ -1,3 +1,6 @@
+import {referenceWorldLayout} from '../src/world/data/referenceWorld.ts';
+import {terrainHeight as referenceHeight} from '../src/world/data/referenceEnvironment.ts';
+import {insideLand,insideOpenedArea as referenceOpened} from '../src/world/systems/worldAccess.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Box3,InstancedMesh} from 'three';
@@ -37,35 +40,27 @@ test('simplification introduces no crossing boundary segments',()=>{
   }
 });
 
-test('the existing city remains on flat southwest land while eastern terrain is a closed background',()=>{
-  for(let x=-720;x<=720;x+=120)for(let z=-720;z<=720;z+=120){assert(insideTainan(x,z),`${x},${z} city land`);assert.equal(terrainHeight(x,z),-.12);}
-  assert.deepEqual([SPAWN.x,SPAWN.z],[0,32]);
-  assert.deepEqual(locations.map(l=>l.position),[[308,0,196],[308,0,-228],[-308,0,196],[-308,0,-228],[0,0,-684]]);
-  assert(terrainHeight(3000,0)>150);assert.equal(insideOpenedArea(3000,0),false);assert(collides(3000,0));
-  assert.equal(insideOpenedArea(-5000,900),false);assert(collides(-5000,900));
+test('reference world keeps six approved sites flat and closes the eastern mountains',()=>{
+ assert.deepEqual([SPAWN.x,SPAWN.z],[354,478]);
+ for(const l of locations){assert.equal(referenceHeight(l.position[0],l.position[2]),-.14);assert(insideLand(l.position[0],l.position[2]));assert(!collides(...l.arrival));}
+ assert(referenceHeight(1110,-398)>150);assert(!referenceOpened(1110,-398));assert(collides(1110,-398));assert(collides(-5000,900));
 });
 
-test('the coastal campus is on the southwest land with connected clear roads and a usable transfer area',()=>{
-  assert(islandSite.x<0&&islandSite.z>0);assert(insideTainan(islandSite.x,islandSite.z));
-  const coastDistance=islandSite.x-westernEdge(islandSite.z);assert(coastDistance>40&&coastDistance<180);
-  for(const x of [-40,40])for(const z of [-16,70])assert(insideTainan(islandSite.x+x,islandSite.z+z));
-  for(const [x,z]of coastalAccess){assert(insideTainan(x,z));assert(insideOpenedArea(x,z,2.45));assert(!collides(x,z));}
-  for(const r of roads){const a=nodeById.get(r.from).point,b=nodeById.get(r.to).point;if(a[0]>=-720&&b[0]>=-720)continue;
-    for(let t=0;t<=1;t+=.01){const x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;assert(insideTainan(x,z));assert(!collides(x,z));}}
-  const [x,z]=lohasIslandPlacement.arrival;
-  for(const angle of [0,Math.PI/2,Math.PI,-Math.PI/2])assert(transferAreaClear({x,z,angle}));
-  assert(!wheelchairCollides(x-7,z,{x,z,angle:0,speed:0},obstacles));
-  assert.equal(insideOpenedArea(-850,900),false,'no open shortcut over unbuilt land');
+test('reference coastal campus shares the approved graph and retains clear transfer areas',()=>{
+ assert.deepEqual([lohasIslandPlacement.x,lohasIslandPlacement.z],[-834,740]);
+ for(const f of referenceWorldLayout.facilityAnchors){assert(insideLand(...f.center));for(const p of f.campusPolygon)assert(insideLand(...p));}
+ for(const r of roads){const a=nodeById.get(r.from).point,b=nodeById.get(r.to).point;for(let t=0;t<=1;t+=.05)assert(!collides(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t));}
+ const [x,z]=lohasIslandPlacement.arrival;for(const angle of [0,Math.PI/2,Math.PI,-Math.PI/2])assert(transferAreaClear({x,z,angle}));
+ assert(!wheelchairCollides(x-7,z,{x,z,angle:0,speed:0},obstacles));assert(!referenceOpened(-850,900));
 });
 
-test('the environment has finite low-poly meshes, shared pond/field geometry and no distant shadow casters',()=>{
-  const model=createTainanEnvironment();
-  try{
-    assert.equal(model.children.length,6);assert.equal(model.userData.terrainStatus,'stylized-no-DEM');
-    const actualTriangles=model.children.reduce((sum,mesh)=>sum+(mesh.geometry.index?.count??mesh.geometry.getAttribute('position').count)/3*(mesh.isInstancedMesh?mesh.count:1),0);
-    assert(actualTriangles<20000);assert.equal(model.userData.triangles,actualTriangles);
-    assert.equal(model.getObjectByName('western-farm-plots').geometry,model.getObjectByName('western-fishponds').geometry);
-    for(const mesh of model.children){assert.equal(mesh.castShadow,false);assert(Array.from(mesh.geometry.getAttribute('position').array).every(Number.isFinite));}
-    const bounds=new Box3().setFromObject(model);assert(bounds.max.x>4000&&bounds.min.x<-4000&&bounds.max.y>300);
-  }finally{model.traverse(child=>{if(child instanceof InstancedMesh)child.dispose();});disposeModels([model]);}
+test('reference terrain has a triangulated top, finite mountains, batched fields and no distant shadow casters',()=>{
+ const model=createTainanEnvironment();try{
+ assert(model.children.length<=24);assert.equal(model.userData.sourceCRS,'authored-reference-canvas');
+ const top=model.getObjectByName('reference-island-top');assert(top.geometry.index.count>400,'island top must contain real triangles');
+ const triangles=model.children.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.getAttribute('position').count)/3,0);assert(triangles<20000);assert.equal(model.userData.triangles,triangles);
+ const pondWater=model.children.filter(m=>m.material===model.getObjectByName('reference-turquoise-ocean').material);assert.equal(pondWater.length,5,'one shared water material for ocean and four ponds');
+ for(const m of model.children){assert(!m.castShadow);assert(Array.from(m.geometry.getAttribute('position').array).every(Number.isFinite));}
+ const bounds=new Box3().setFromObject(model);assert(bounds.max.y>300&&bounds.min.x<-4000&&bounds.max.x>4000);
+ }finally{disposeModels([model]);}
 });

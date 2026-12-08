@@ -13,19 +13,19 @@ class MemoryStorage {
 
 test('journey resumes ordered missions, bus pose and camera while parking all actors safely', () => {
   const storage = new MemoryStorage(), store = createGameStore(storage, () => 5000);
-  store.getState().setBoardingTelemetry(0, 0, 40, .5);
+  store.getState().setBoardingTelemetry(0,SPAWN.x,SPAWN.z,.5);
   store.getState().visitPosition(...locations[0].arrival);
   store.getState().cycleCamera();
   store.getState().setTransferStatus('outside');
   store.getState().setTelemetry(4, 30, 8, 44, 1.2); // Wheelchair telemetry must never become the bus pose.
   store.getState().flushProgress();
   const saved = JSON.parse(storage.getItem(key));
-  assert.deepEqual(saved.vehicle, { x: 0, z: 40, angle: .5 });
+  assert.deepEqual(saved.vehicle, {x:SPAWN.x,z:SPAWN.z,angle:.5});
   assert.equal(saved.missionIndex, 1);
   for (const forbidden of ['speed', 'transferPhase', 'controlsPaused', 'resetKey', 'transferRequest']) assert.equal(forbidden in saved, false);
   const resumed = createGameStore(storage).getState();
   assert.equal(resumed.missionIndex, 1); assert.equal(resumed.cameraMode, 'overview');
-  assert.equal(resumed.x, 0); assert.equal(resumed.z, 40); assert.equal(resumed.speed, 0);
+  assert.equal(resumed.x,SPAWN.x);assert.equal(resumed.z,SPAWN.z); assert.equal(resumed.speed, 0);
   assert.equal(resumed.transferPhase, 'stowed'); assert.equal(resumed.transferRequest, 0);
   assert.match(resumed.saveNotice, /已接續/);
 });

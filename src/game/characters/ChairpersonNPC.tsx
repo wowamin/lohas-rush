@@ -21,7 +21,7 @@ export function ChairpersonNPC() {
     character.current.greeting.rotation.z = Math.sin(clock.elapsedTime * 1.8) * .045;
     character.current.root.scale.y = 1 + Math.sin(clock.elapsedTime * 2) * .003;
   });
-  return <group name="headquarters-chairperson" position={[chairperson.x, chairperson.y, chairperson.z]}>
+  return <group name="headquarters-chairperson" position={[chairperson.x, chairperson.y, chairperson.z]} rotation={[0,chairperson.rotation,0]}>
     <group ref={container} />
     {nearby && <Html position={[0, 2.12, 0]} center distanceFactor={9} occlude zIndexRange={[9, 0]} style={{ pointerEvents: 'none' }}>
       <div className="world-label">集團董事長（老闆）<small>歡迎來到樂活總部！</small></div>

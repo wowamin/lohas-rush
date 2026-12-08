@@ -33,14 +33,14 @@ test('one existing day-work facility maps to one building and mission, with sour
 });
 
 test('the existing street reaches a clear interaction/parking area, while walls, stairs and reused tree trunks block vehicles', () => {
-  assert.deepEqual([lohasIslandPlacement.x,lohasIslandPlacement.z],[-1080,900], 'southwest coastal game site');
-  assert.deepEqual(point.position, [-1080, 940]); assert.deepEqual(lohasIslandPlacement.arrival, point.position);
+  assert.deepEqual([lohasIslandPlacement.x,lohasIslandPlacement.z],[-834,740], 'southwest coastal game site');
+  assert.deepEqual(point.position,lohasIslandPlacement.arrival); assert.deepEqual(lohasIslandPlacement.arrival, point.position);
   for(const side of [-1,1]){
     const entrance=campusPoint(lohasIslandCampus,side*32,campusBoulevardOffset(lohasIslandCampus));
     assert(nodeById.has(nearestRoadNode(...entrance)));
     assert.deepEqual(nodeById.get(nearestRoadNode(...entrance)).point,entrance,'both campus entrances join the original outer boulevard');
   }
-  const route = findRoadRoute('0-0', nearestRoadNode(...point.position)); assert(route.length > 1);
+  const route = findRoadRoute('south-east', nearestRoadNode(...point.position)); assert(route.length > 1);
   assert.deepEqual(nodeById.get(nearestRoadNode(...point.position)).point, point.position);
   for (let i = 1; i < route.length; i++) {
     const a = route[i - 1], b = route[i], length = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]));

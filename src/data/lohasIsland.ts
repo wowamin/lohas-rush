@@ -1,6 +1,7 @@
 import type { Point } from './roadNetwork.ts';
 import { campusFixturesFor, campusPoint, campusReservationFor, CAMPUS_ARRIVAL_OFFSET, type CenterCampus } from './centerCampuses.ts';
-import { islandSite } from './geography/tainanWorld.ts';
+import { referenceWorldLayout } from '../world/data/referenceWorldLayout.ts';
+import { orientedBounds } from '../world/systems/worldGeometry.ts';
 
 // Public institutional information; game placement is deliberately independent
 // of the postal address. No geocoding or surveyed dimensions are available.
@@ -34,11 +35,7 @@ export const lohasIslandDimensions: LohasIslandDimensions = { width: 22, depth: 
 export const lohasIslandAsset = { assetId: lohasIslandFacility.assetId, glbUrl: null as string | null };
 
 // Southwest coastal game placement; not a geocoded institutional location.
-export const lohasIslandCampus: CenterCampus = {
-  id: 'lohas-island', name: '樂活島', signTitle: '樂活島日間作業', district: 'southwest-coast',
-  ...islandSite,
-  courtHalfWidth: 40, parkingXs: [-21, -14, 14, 21], entryPaving: 'asset',
-};
+export const lohasIslandCampus: CenterCampus = referenceWorldLayout.facilityAnchors.find(f=>f.facilityId===lohasIslandFacility.facilityId)!.site;
 export const lohasIslandPlacement = { x: lohasIslandCampus.x, z: lohasIslandCampus.z, rotation: lohasIslandCampus.rotation, arrival: campusPoint(lohasIslandCampus, 0, CAMPUS_ARRIVAL_OFFSET) };
 export function lohasIslandPoint(x: number, z: number): Point {
   const { x: px, z: pz, rotation } = lohasIslandPlacement;
@@ -48,7 +45,7 @@ export function lohasIslandPoint(x: number, z: number): Point {
 const widthScale = lohasIslandDimensions.width / 22, depthScale = lohasIslandDimensions.depth / 14;
 const stairs = lohasIslandPoint(7 * widthScale, 8.6 * depthScale);
 export const lohasIslandCampusFixtures = campusFixturesFor(lohasIslandCampus);
-export const lohasIslandFixtures = [{ x: stairs[0], z: stairs[1], halfX: 2.8 * widthScale, halfZ: 1.6 * depthScale, kind: 'building-steps' }, ...lohasIslandCampusFixtures];
+export const lohasIslandFixtures = [{ ...orientedBounds(stairs[0],stairs[1],2.8*widthScale,1.6*depthScale,lohasIslandCampus.rotation),rotation:lohasIslandCampus.rotation,localHalfX:2.8*widthScale,localHalfZ:1.6*depthScale,kind: 'building-steps' }, ...lohasIslandCampusFixtures];
 export const lohasIslandReservation = campusReservationFor(lohasIslandCampus);
 export const lohasIslandTrees = [[-15, -4], [15, -4], [-15, 6], [15, 6]].map(([x, z]) => {
   x *= widthScale; z *= depthScale;

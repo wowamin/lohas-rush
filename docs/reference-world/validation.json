@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "phase": 1,
+  "status": "awaiting-user-confirmation",
+  "unitTests": {
+    "reference": 4,
+    "existing": 133,
+    "failed": 0
+  },
+  "typeScript": "passed",
+  "productionBuild": {
+    "status": "passed",
+    "prebuildSkipped": true
+  },
+  "browser": {
+    "passed": true,
+    "errors": [],
+    "sizes": [
+      {
+        "name": "desktop",
+        "width": 1600,
+        "height": 1100,
+        "modeSwitch": true,
+        "opacity0to100": true,
+        "zoomAndPan": true,
+        "sixAnchors": true,
+        "entrances": 6,
+        "triggers": 17,
+        "parkingSpaces": 28,
+        "storageUnchanged": true,
+        "exportMatches": true
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "modeSwitch": true,
+        "opacity0to100": true,
+        "zoomAndPan": true,
+        "sixAnchors": true,
+        "entrances": 6,
+        "triggers": 17,
+        "parkingSpaces": 28,
+        "storageUnchanged": true,
+        "exportMatches": true
+      }
+    ],
+    "writesToGameStorage": false,
+    "actualDriving": "not-tested-phase-1"
+  },
+  "preservation": {
+    "baselineFiles": 179,
+    "changedExistingFiles": [
+      "src/main.tsx",
+      "package.json"
+    ],
+    "unexpectedChanges": [],
+    "assetsUnchanged": true,
+    "lockfileUnchanged": true,
+    "developmentPreviewExcludedFromBuild": true,
+    "referenceImageExcludedFromBuild": true
+  },
+  "newWorldDriving": "not-tested-phase-1",
+  "newWorld3D": "not-implemented-phase-1"
+}

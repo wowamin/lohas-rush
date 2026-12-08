@@ -1,37 +1,19 @@
-import { streetNodes, streetRoads } from './streetGrid.ts';
-import { EXPANDED_CITY_LIMIT, expansionNodes, expansionRoads } from './cityExpansion.ts';
-export { cityBlocks, streetDistricts } from './streetGrid.ts';
+import { roadNodes as activeNodes, roads as activeRoads, secondaryBuildings, referenceWorldLayout as layout } from '../world/data/referenceWorld.ts';
+import type { CityBlock } from './streetGrid.ts';
 export type Point = [number, number];
-export type RoadNode = { id: string; point: Point };
-export type Road = { from: string; to: string; width: number; kind: 'ring' | 'radial' | 'bridge' | 'access' | 'street' };
-export const CITY_LIMIT = EXPANDED_CITY_LIMIT;
-export const RING_SEGMENTS = 40;
-export const INNER_RADIUS = 32;
-export const OUTER_RADIUS = 64;
-export const CENTER_INDICES = [20, 28, 36, 4, 12];
-export const SPAWN = { x: 0, z: INNER_RADIUS, angle: 0, speed: 0 };
-export const polar = (radius: number, index: number): Point => [Math.sin(index / RING_SEGMENTS * Math.PI * 2) * radius, Math.cos(index / RING_SEGMENTS * Math.PI * 2) * radius];
-export const roadNodes: RoadNode[] = [INNER_RADIUS, OUTER_RADIUS].flatMap((radius, ring) => Array.from({ length: RING_SEGMENTS }, (_, index) => ({ id: `${ring}-${index}`, point: polar(radius, index) })));
-export const roads: Road[] = [0, 1].flatMap(ring => Array.from({ length: RING_SEGMENTS }, (_, i) => ({ from: `${ring}-${i}`, to: `${ring}-${(i + 1) % RING_SEGMENTS}`, width: 16, kind: 'ring' as const })));
-for (const i of CENTER_INDICES) roads.push({ from: `0-${i}`, to: `1-${i}`, width: 16, kind: 'radial' });
-roadNodes.push(
-  { id: 'bridge-west', point: [80, 0] }, { id: 'bridge-east', point: [100, 0] },
-  { id: 'community', point: [110, 0] }, { id: 'hospital', point: [110, -12] },
-  { id: 'neighborhood', point: [110, 12] }, { id: 'neighborhood-east', point: [122, 12] },
-);
-roads.push(
-  { from: '1-10', to: 'bridge-west', width: 16, kind: 'access' },
-  { from: 'bridge-west', to: 'bridge-east', width: 16, kind: 'bridge' },
-  { from: 'bridge-east', to: 'community', width: 16, kind: 'access' },
-  { from: 'community', to: 'hospital', width: 16, kind: 'access' },
-  { from: 'community', to: 'neighborhood', width: 12, kind: 'access' },
-  { from: 'neighborhood', to: 'neighborhood-east', width: 12, kind: 'access' },
-);
-roadNodes.push(...streetNodes);
-roads.push(...streetRoads);
-roadNodes.push(...expansionNodes);
-roads.push(...expansionRoads);
-export const nodeById = new Map(roadNodes.map(node => [node.id, node]));
+export type RoadNode = {id:string;point:Point};
+export type Road = {id?:string;from:string;to:string;width:number;kind:'ring'|'radial'|'bridge'|'access'|'street';sourceEdgeId?:string};
+export const CITY_LIMIT=1536;
+// Compatibility helpers for historical analysis; the active scene has one traced ellipse.
+export const RING_SEGMENTS=40,INNER_RADIUS=32,OUTER_RADIUS=64;
+export const CENTER_INDICES=[20,28,36,4,12];
+export const polar=(radius:number,index:number):Point=>[Math.sin(index/RING_SEGMENTS*Math.PI*2)*radius,Math.cos(index/RING_SEGMENTS*Math.PI*2)*radius];
+export const SPAWN={x:layout.playerSpawn.x,z:layout.playerSpawn.z,angle:layout.playerSpawn.angle,speed:0};
+export const roadNodes:RoadNode[]=activeNodes;
+export const roads:Road[]=activeRoads;
+export const cityBlocks:CityBlock[]=secondaryBuildings.filter(b=>b.shop).map(b=>({id:b.lotId!,district:'reference-roadside',center:[b.x,b.z],width:b.halfX*2+14,depth:b.halfZ*2+20,lotWidth:b.halfX*2+10,lotDepth:b.halfZ*2+14,lot:{id:b.lotId!,position:[b.x,0,b.z],rotation:b.rotation,arrival:b.arrival,roadNode:b.roadNode}}));
+export const streetDistricts:{id:string;name:string;xs:number[];zs:number[];exit:string;entry:string}[]=[];
+export const nodeById=new Map(roadNodes.map(node=>[node.id,node]));
 const nodeOrder = new Map(roadNodes.map((node, index) => [node.id, index]));
 const adjacent = new Map(roadNodes.map(node => [node.id, [] as { id: string; distance: number }[]]));
 for (const road of roads) {
@@ -39,7 +21,7 @@ for (const road of roads) {
   const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
   adjacent.get(road.from)!.push({ id: road.to, distance }); adjacent.get(road.to)!.push({ id: road.from, distance });
 }
-export const streetJunctions = streetNodes.flatMap(node => {
+export const streetJunctions = roadNodes.flatMap(node => {
   const connected = roads.filter(road => road.from === node.id || road.to === node.id);
   if (connected.length < 2) return [];
   let kind: 'cross' | 'tee' | 'corner' | 'straight' = connected.length >= 4 ? 'cross' : connected.length === 3 ? 'tee' : 'straight';

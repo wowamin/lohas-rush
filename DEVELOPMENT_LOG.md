@@ -1,5 +1,21 @@
 # 樂活長照城市與《樂活狂飆》開發紀錄
 
+## 2026-12-08｜Reference Driven World Phase 1，待確認
+
+依使用者分階段要求，先完成Phase 1後停止。開始以pwd、git status與Git根目錄確認D:/lohas-rush、main且工作樹乾淨；讀取README、package.json、開發紀錄、src及專案SKILL.md。工作區與上層未找到AGENTS.md。未操作lohas_islands，未執行破壞性Git指令、提交、推送或部署。
+
+實際檢視1536×1024原圖，原檔完整保存為docs/references/world-map-reference.png，SHA-256為def0ce87c5b70ef5c9dafa7c35901c48b711f90026da6234457ce22b418d13e2。分析海洋／自然海岸、平原、東側山區、道路／路口、中央噴水池、六站、農田／魚塭、植栽與MAP介面。public/assets逐檔盤點31個檔案，現有程序模型與材質可重用，但沒有獨立地景透明sprite圖集；燈塔／帆船3D、地景sprite及建築縮圖需求列入缺少素材表，預覽明示placeholder，未重生任何既有素材。
+
+新增src/world/data/referenceWorldLayout.ts作為唯一候選配置，沿用現有reviewBuildings／reviewTriggers、campusPoint／園區車格與建築局部入口。採完整畫布3:2、兩軸2世界單位／像素、X東Z南，與現有駕駛及地理投影方向一致，但不使用或改寫真實經緯度。地面中心候選：大和(568,404)、安南(702,-96)、龍山(-542,400)、義合(-602,-116)、新營(18,-482)、樂活島(-834,740)。主線原ID與順序不變；樂活島沿用lohas-island／yuguang-community-center／explore-lohas-island／day-work，修正插畫重複3為支線。
+
+描出50個道路節點、24段可見主路與圓環弧，另36段接送迴車／接駁標為proposal。六站入口朝向因原圖遮蔽均待確認，尤其樂活島／龍山／安南，不將推測視為已開通道路。圖論納入提案後6/6可達、排除提案則園區抵達節點0/6；端點錯誤0，中心線離開草案海岸0，六棟設定占地與道路半寬＋車輛半徑的取樣衝突0。上述不含實際模型網格、家具、其他108棟建築或實駕碰撞驗證；其他建築保留ID，Phase 2另行安排基地。
+
+新增僅DEV載入的?scene=reference-world：同一SVG元件產出靜態預覽與互動疊圖，可切原圖／新配置、0–100%透明度、縮放拖曳、定位、碰撞、17個觸發圈、6個入口、28車格及圖論路徑／JSON匯出。紅色空心圈明示出生點提案，不冒充即時玩家；不建立Three Canvas、不載入車輛／遊戲store、不寫存檔。正式App分支未改，建置移除預覽／CSS／參考圖。
+
+驗證：新增4/4、既有133/133單元測試，TypeScript及npm.cmd --ignore-scripts run build通過；略過會重生資產的prebuild，依賴已安裝未重跑npm install。初次Vite／Chrome受沙箱spawn EPERM限制，核准本機子程序後完成；Chrome匯出首次逐值比較發現1e-13等級跨引擎三角函數差異，改用1e-8容差後桌機1600×1100與手機390×844全數通過。實際檢視新版／45%疊圖／手機截圖，無頁面錯誤、橫向溢出、存檔變更或第二個3D世界。179個既有檔案雜湊比對，僅src/main.tsx與package.json改動；原有世界資料、原始座標與31個素材及lockfile均未變更。
+
+成果：[Phase 1報告](docs/reference-world/phase-1.md)、[新版2D預覽](docs/reference-world/preview.png)、[疊圖](docs/reference-world/overlay.png)、[配置JSON](docs/reference-world/layout.json)、[驗證紀錄](docs/reference-world/validation.md)。未進入Phase 2，未產出新3D世界俯視或實際駕駛截圖，未跑新世界六站實駕、完整鏡頭／上下車／碰撞／存檔遷移／PWA離線驗收。待使用者確認六站位置、朝向、接駁、尺度及圓環後再繼續。
+
 ## 2026-12-07｜董事長 IP 長髮造型
 
 將董事長角色原有短髮外殼延長至腰上，沿用既有髮色、髮絲線條與材質；以側向波浪及髮尾擺動塑造長髮飄逸感。未改動角色比例、姿勢、互動或場景碰撞。

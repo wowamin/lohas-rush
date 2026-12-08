@@ -1,0 +1,192 @@
+{
+  "directory": "public/assets",
+  "count": 31,
+  "files": [
+    {
+      "path": "public/assets/branding/clinic-logo.webp",
+      "bytes": 64430,
+      "sha256": "89e71516c7cacb1f4942f54cdfbb317b765a8910b3c62576c6bdf7bf9162f045",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/branding/clinic-sign.webp",
+      "bytes": 85618,
+      "sha256": "dd0fd0fe7dcea94b1958a5a30e4eb2de1fe8f4ebd71123e0e4c16ba715c8f3d2",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/branding/README.md",
+      "bytes": 647,
+      "sha256": "e38707a8b1a80c557bae8e081d8f5800b8f24dcdf47e6c1160300f9d2bc87825",
+      "extension": ".md"
+    },
+    {
+      "path": "public/assets/draco/draco_decoder.js",
+      "bytes": 512465,
+      "sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f",
+      "extension": ".js"
+    },
+    {
+      "path": "public/assets/draco/draco_decoder.wasm",
+      "bytes": 192420,
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+      "extension": ".wasm"
+    },
+    {
+      "path": "public/assets/draco/draco_wasm_wrapper.js",
+      "bytes": 58456,
+      "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
+      "extension": ".js"
+    },
+    {
+      "path": "public/assets/draco/DRACO-README.md",
+      "bytes": 2487,
+      "sha256": "bc19b48ff84ec1d612f802a7b74b197a1797233d270dbea5880a73b40682ff31",
+      "extension": ".md"
+    },
+    {
+      "path": "public/assets/draco/LICENSE.txt",
+      "bytes": 13898,
+      "sha256": "d3709b0fb4b8a94bbb1d02b8a2e484f258b0d9c5c5a01f940391f3fe662cd1a4",
+      "extension": ".txt"
+    },
+    {
+      "path": "public/assets/draco/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "extension": ".txt"
+    },
+    {
+      "path": "public/assets/environments/lohas-afternoon.hdr",
+      "bytes": 529508,
+      "sha256": "8b35aedf6825f7bcedb8c399e2122f5da1138e888d858d367f8ba7e299407f4e",
+      "extension": ".hdr"
+    },
+    {
+      "path": "public/assets/environments/README.md",
+      "bytes": 769,
+      "sha256": "dff33a14bf42dd515d48555d2a62936221b903a3743a44f325a426d470b18118",
+      "extension": ".md"
+    },
+    {
+      "path": "public/assets/models/lohas_service_van.glb",
+      "bytes": 235088,
+      "sha256": "fa44b72789c949f6844acfa3df26ac418d227aa90be06ab4a46be33af6be3c99",
+      "extension": ".glb"
+    },
+    {
+      "path": "public/assets/models/README.md",
+      "bytes": 900,
+      "sha256": "a9de60763cbb4ebf0568432daf2d93e38d03125ea55e3853bd909b5550bbb645",
+      "extension": ".md"
+    },
+    {
+      "path": "public/assets/optimized/lohas_building_reference.glb",
+      "bytes": 14168,
+      "sha256": "4428a7bb7a3d582ec775b7533b77593d6e5a0fca86ef0c0d6ecf072696853784",
+      "extension": ".glb"
+    },
+    {
+      "path": "public/assets/optimized/lohas_service_van.glb",
+      "bytes": 36820,
+      "sha256": "67423178ffe2c3e89494083b83072ff92d2e84e9e6674255af7e20e45be1ad24",
+      "extension": ".glb"
+    },
+    {
+      "path": "public/assets/optimized/report.json",
+      "bytes": 2544,
+      "sha256": "d17e2ceba59e1601ac7ca9ee8e85b25077a1d50056250a274311e71ff3444081",
+      "extension": ".json"
+    },
+    {
+      "path": "public/assets/textures/asphalt-color.webp",
+      "bytes": 35000,
+      "sha256": "092b3f95aab498b325ec3b8e5d586e4d8dcbd4501c60953e8f390d04206cc318",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/asphalt-normal.webp",
+      "bytes": 60594,
+      "sha256": "df9f55569da1b4e4d484d196bc378acd6d5a08288626e23e90d97927610f11d5",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/asphalt-roughness.webp",
+      "bytes": 26096,
+      "sha256": "ab14c3669b284b788c629bb09ccc0d6ff2df41ea029aea7dcf29859d57e0d700",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/concrete-color.webp",
+      "bytes": 25404,
+      "sha256": "70fcf2518652a7c9ced6b073b0ab40db0c54f919083b86035e9c12427408ea5e",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/concrete-normal.webp",
+      "bytes": 47572,
+      "sha256": "924a287686e61f79a9528e19490af8e26397df62b2c472ce541f03bd67b2f433",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/concrete-roughness.webp",
+      "bytes": 26116,
+      "sha256": "a875e73453795ca0200b32915f9a15781155d5bdc23de547ecbec4052e0ff3d9",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/grass-color.webp",
+      "bytes": 44318,
+      "sha256": "b12f87283d4907a495c561e0deba3ea5d8823d55be229444392ef7278dff8ccc",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/grass-normal.webp",
+      "bytes": 47572,
+      "sha256": "924a287686e61f79a9528e19490af8e26397df62b2c472ce541f03bd67b2f433",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/grass-roughness.webp",
+      "bytes": 26112,
+      "sha256": "11189947ddf788e491d48adf63cb92d6e978d043027ce5ea92aeef3d1f0c9511",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/plaster-color.webp",
+      "bytes": 25404,
+      "sha256": "70fcf2518652a7c9ced6b073b0ab40db0c54f919083b86035e9c12427408ea5e",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/plaster-normal.webp",
+      "bytes": 39844,
+      "sha256": "b174d4951f6995c8af7450f3af1e7a47ad4316dd10c5ef8e714135ccfa63844b",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/plaster-roughness.webp",
+      "bytes": 26148,
+      "sha256": "0878299da7c402637ec94e95cd45314bb1f3ccc92dad270b1fb8cc3f92993811",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/tile-color.webp",
+      "bytes": 26714,
+      "sha256": "da71f471da0d4ffe0abf32644ef2148dc05d0628a3f18559fa8f04f3396acccb",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/tile-normal.webp",
+      "bytes": 50296,
+      "sha256": "ec8e7f0e407106dd8d61c52c41ca67b06db14fcd8806364df37cfede13e57ee7",
+      "extension": ".webp"
+    },
+    {
+      "path": "public/assets/textures/tile-roughness.webp",
+      "bytes": 26098,
+      "sha256": "14c008dcb5b17ff6014987f36381c22e7bc253b1d5be26a438cc26fb2eacc3c1",
+      "extension": ".webp"
+    }
+  ]
+}

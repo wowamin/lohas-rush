@@ -1,0 +1,51 @@
+import {chromium,expect} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {referenceWorldLayout as layout} from '../src/world/data/referenceWorld.ts';
+import {SPAWN} from '../src/data/roadNetwork.ts';
+import {dismissDrivingGuide} from './browser-support.mjs';
+const base=process.env.TEST_BASE_URL||'http://127.0.0.1:5263/';
+const folder='.test-artifacts/reference-world-phase2',docs='docs/reference-world/phase-2';
+await mkdir(folder,{recursive:true});await mkdir(docs,{recursive:true});
+const result={passed:false,errors:[],renderer:null,sites:[],driving:false,fullSixSiteDriving:'not-tested-phase-2'};
+const browser=await chromium.launch({channel:'chrome',headless:true,args:process.env.TEST_WEBGL_BACKEND==='software'?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:[]});
+try{
+ const page=await browser.newPage({viewport:{width:1536,height:1024}});
+ page.on('pageerror',e=>result.errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error'&&/Shader Error|THREE.WebGLProgram|GL_INVALID/.test(m.text()))result.errors.push(m.text());});
+ await page.goto(`${base}?scene=world-overview&quality=low`);
+ await page.waitForFunction(()=>window.__LOHAS_WORLD_REVIEW__?.buildings?.every(b=>b.position),{},{timeout:60000});
+ await expect(page.locator('canvas')).toHaveCount(1);
+ await expect(page.locator('main')).toHaveAttribute('data-loading-state','ready',{timeout:60000});
+ await page.waitForFunction(()=>window.__LOHAS_RENDERING__?.environment==='ready',{},{timeout:60000});
+ const data=await page.evaluate(()=>window.__LOHAS_WORLD_REVIEW__);
+ for(const f of layout.facilityAnchors){const b=data.buildings.find(b=>b.facilityId===f.facilityId);assert.deepEqual(b.position,[f.center[0],0,f.center[1]]);assert(Math.abs(b.rotation-f.rotation)<1e-8);}
+ assert.equal(data.roadSegments.length,330);
+ result.sites=data.buildings;
+ result.renderer=await page.evaluate(()=>{const gl=document.querySelector('canvas').getContext('webgl2'),ext=gl.getExtension('WEBGL_debug_renderer_info');return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);});
+ await page.screenshot({path:`${docs}/top-down.png`});
+ await page.getByRole('button',{name:'斜俯視',exact:true}).click();
+ await expect(page.locator('canvas')).toHaveAttribute('data-inspection-mode','oblique');
+ await page.screenshot({path:`${docs}/oblique.png`});
+ for(const f of layout.facilityAnchors){
+   await page.getByLabel('檢查3D據點').selectOption(f.facilityId);
+   await expect(page.locator('canvas')).toHaveAttribute('data-inspection-mode','site');
+   await page.screenshot({path:`${docs}/${f.facilityId}.png`});
+ }
+ await page.goto(`${base}?quality=low`);await dismissDrivingGuide(page);
+ const before=await page.evaluate(async()=>{const{useGame}=await import('/src/stores/game.ts');const s=useGame.getState();return{x:s.x,z:s.z,mission:s.missionIndex};});
+ await page.keyboard.down('w');
+ await expect.poll(async()=>page.evaluate(async()=>{const{useGame}=await import('/src/stores/game.ts');const s=useGame.getState();return Math.hypot(s.x-354,s.z-478);}),{timeout:15000}).toBeGreaterThan(8);
+ await page.keyboard.up('w');await page.keyboard.down('Space');
+ await expect.poll(()=>page.locator('.speed-panel strong').innerText().then(Number),{timeout:15000}).toBe(0);await page.keyboard.up('Space');
+ await page.screenshot({path:`${docs}/driving.png`});
+ await page.getByRole('button',{name:'展開完整 GPS 地圖'}).click();
+ const map=await page.evaluate(async()=>{const{useGame}=await import('/src/stores/game.ts');const s=useGame.getState(),marker=document.querySelector('[data-map-current-location]');return{x:s.x,z:s.z,marker:marker?.getAttribute('style')};});
+ assert(Math.hypot(map.x-before.x,map.z-before.z)>8);
+ for(const f of layout.facilityAnchors.filter(f=>f.missionOrder)){const circle=page.locator(`[data-map-center="${f.facilityId}"] .map-center-dot`);assert.equal(Number(await circle.getAttribute('cx')),f.center[0]);assert.equal(Number(await circle.getAttribute('cy')),f.center[1]);}
+ await page.screenshot({path:`${docs}/map-driving-sync.png`});
+ await page.keyboard.press('r');
+ await expect.poll(async()=>page.evaluate(async()=>{const{useGame}=await import('/src/stores/game.ts');const s=useGame.getState();return[s.x,s.z,s.missionIndex];})).toEqual([SPAWN.x,SPAWN.z,0]);
+ result.driving=true;result.mapGeometryMatches=true;result.reset=true;
+ assert.deepEqual(result.errors,[]);result.passed=true;
+}finally{await browser.close();await writeFile(`${folder}/browser-validation.json`,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));}

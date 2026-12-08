@@ -6,6 +6,7 @@ import { useVisual } from '../../stores/visual';
 import { useGame } from '../../stores/game';
 import { buildings } from '../../data/city';
 import { QUALITY } from './quality';
+import { isWorldOverview } from '../../world/debug/overviewMode';
 
 export type RenderTelemetry = { environment: 'loading' | 'ready' | 'fallback'; fps: number; calls: number; beautyCalls: number; shadowCalls: number; triangles: number; geometries: number; textures: number; quality: string };
 declare global { interface Window { __LOHAS_RENDERING__?: RenderTelemetry } }
@@ -55,7 +56,7 @@ export function Lighting() {
   },-.4);
   return <>
     <color attach="background" args={['#c9dce9']} />
-    <fog attach="fog" args={['#c9dce9',profile.fogNear,profile.fogFar]} />
+    {!isWorldOverview&&<fog attach="fog" args={['#c9dce9',profile.fogNear,profile.fogFar]} />}
     <hemisphereLight args={['#e2efff','#857d65',.65]} />
     <directionalLight ref={sun} color="#fff2dc" intensity={2.8} castShadow={profile.shadows}
       shadow-mapSize={[profile.shadowSize,profile.shadowSize]} shadow-camera-left={-profile.shadowExtent}

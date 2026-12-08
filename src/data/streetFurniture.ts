@@ -1,5 +1,6 @@
-import { roads, nodeById, INNER_RADIUS, OUTER_RADIUS, RING_SEGMENTS, CITY_LIMIT, SPAWN, type Point } from './roadNetwork.ts';
+import { roads, nodeById, CITY_LIMIT, SPAWN, type Point } from './roadNetwork.ts';
 import type { Obstacle } from './city.ts';
+import { insideLand } from '../world/systems/worldAccess.ts';
 
 export type StreetFixture = { kind:'tree'|'streetlight'; x:number; z:number; rotation:number; roadIndex:number; scale?:number };
 export const FURNITURE_CLEARANCE = 5.5;
@@ -20,7 +21,7 @@ export function createStreetFurniture(blockers:readonly Obstacle[],entrances:rea
   const fixtures:StreetFixture[]=[],reserved=[...entrances,[SPAWN.x,SPAWN.z] as Point];
   const place=(fixture:StreetFixture)=>{
     const {x,z,kind}=fixture,canopy=radius(kind),footprint=kind==='tree'?.35:.18;
-    if(Math.max(Math.abs(x),Math.abs(z))+canopy>CITY_LIMIT)return;
+    if(Math.max(Math.abs(x),Math.abs(z))+canopy>CITY_LIMIT||!insideLand(x,z,canopy))return;
     if(reserved.some(p=>Math.hypot(x-p[0],z-p[1])<10))return;
     if(blockers.some(b=>Math.hypot(Math.max(0,Math.abs(x-b.x)-b.halfX),Math.max(0,Math.abs(z-b.z)-b.halfZ))<canopy+.6))return;
     if(roads.some((road,index)=>distanceToRoad(x,z,index)<road.width/2+footprint+.3))return;
@@ -30,16 +31,8 @@ export function createStreetFurniture(blockers:readonly Obstacle[],entrances:rea
   // Ring road segments are short chords. Space fixtures by arc length across
   // the entire ring rather than restarting a row at every segment.
   for(const kind of ['streetlight','tree'] as const){
-    for(const [ringIndex,ring] of [INNER_RADIUS,OUTER_RADIUS].entries())for(const side of [-1,1]){
-      const count=Math.floor(2*Math.PI*ring/(kind==='tree'?TREE_SPACING:LIGHT_SPACING));
-      for(let i=0;i<count;i++){
-        const angle=(i+(kind==='tree'?.5:0)+(side===1?.25:0))*Math.PI*2/count;
-        const offset=ring+side*(8+1.0),x=Math.sin(angle)*offset,z=Math.cos(angle)*offset;
-        place({kind,x,z,rotation:Math.atan2(side*Math.cos(angle),-side*Math.sin(angle)),roadIndex:ringIndex*RING_SEGMENTS+Math.floor(angle/(2*Math.PI)*RING_SEGMENTS)%RING_SEGMENTS});
-      }
-    }
     roads.forEach((road,roadIndex)=>{
-      if(road.kind==='ring'||road.kind==='bridge')return;
+      if(road.kind==='ring'||road.kind==='bridge'||road.kind==='access')return;
       const a=nodeById.get(road.from)!.point,b=nodeById.get(road.to)!.point,dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
       if(length<28)return;
       const spacing=kind==='tree'?TREE_SPACING:LIGHT_SPACING;

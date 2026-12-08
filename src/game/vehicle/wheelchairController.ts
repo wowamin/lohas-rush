@@ -2,7 +2,8 @@ import { CITY_LIMIT, obstacles, type Obstacle } from '../../data/city.ts';
 import type { DrivingInput, VehicleState } from './drivingPhysics.ts';
 import { DRIVER_OPERATOR } from './driverAssistance.ts';
 import { CAREGIVER_OFFSET,CAREGIVER_RADIUS } from './caregiverPose.ts';
-import { insideOpenedArea } from '../../data/geography/tainanWorld.ts';
+import { insideOpenedArea } from '../../world/systems/worldAccess.ts';
+import { circleIntersectsBox } from '../../world/systems/worldGeometry.ts';
 
 export const WHEELCHAIR_RADIUS = .48;
 export const WHEELCHAIR_MAX_SPEED = 1.8;
@@ -18,7 +19,7 @@ export function wheelchairCollides(x: number, z: number, bus: Pick<VehicleState,
   const circleBlocked=(x:number,z:number,radius:number)=>{
   if (limit===CITY_LIMIT?!insideOpenedArea(x,z,radius):Math.abs(x)+radius>limit||Math.abs(z)+radius>limit) return true;
   const hits = (dx:number,dz:number,hx:number,hz:number) => Math.hypot(Math.max(Math.abs(dx)-hx,0),Math.max(Math.abs(dz)-hz,0)) < radius;
-  if (blockers.some(o=>hits(x-o.x,z-o.z,o.halfX,o.halfZ))) return true;
+  if (blockers.some(o=>circleIntersectsBox(x,z,radius,o))) return true;
   const local=wheelchairLocal({x,z,angle:0,speed:0},bus);
   if(Math.hypot(local.x-DRIVER_OPERATOR.x,local.z-DRIVER_OPERATOR.z)<radius+DRIVER_OPERATOR.radius)return true;
   return hits(local.x,local.z,1.30,2.17);

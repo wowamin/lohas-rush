@@ -4,13 +4,11 @@ import { Group } from 'three';
 import { buildings } from '../../data/city';
 import { useGame } from '../../stores/game';
 import { GameAssets } from './GameAssets';
+import { parkedProps } from '../../world/data/referenceWorld.ts';
 import { TrackManager, type StreetPlacement } from './TrackManager';
 
 const placements: StreetPlacement[] = [
-  { id: 'meal-van', asset: 'blueTruck', x: 43, z: 28 },
-  // Parked props are deterministic; their collision bounds remain loaded globally.
-  { id: 'parked-scooter', asset: 'scooter', x: 48, z: 28 },
-  { id: 'roadside-cone', asset: 'trafficCone', x: 39, z: 28 },
+  ...parkedProps,
   ...buildings.filter(b => b.shop).map(b => ({ id: b.id, shopId: b.id, asset: 'shophouse' as const,
     x: b.x, z: b.z, y: .3, rotation: b.rotation,
     size: { width: b.halfX * 2, height: b.height, depth: b.halfZ * 2 } })),

@@ -192,5 +192,5 @@ export function HeadquartersBuilding() {
       }
     };
   }, []);
-  return <group ref={host} name="headquarters-reference-building" position={[headquarters.x, 0, headquarters.z]} />;
+  return <group ref={host} name="headquarters-reference-building" position={[headquarters.x, 0, headquarters.z]} rotation={[0,headquarters.rotation??0,0]} />;
 }

@@ -1,5 +1,9 @@
 # 樂活狂飆 LOHAS RUSH
 
+2026-12-08：依「台南地景・遊戲道路」參考圖完成 **Phase 1 盤點與世界藍圖，等待確認**。[原圖](docs/references/world-map-reference.png)、[新版2D預覽](docs/reference-world/preview.png)、[疊圖比對](docs/reference-world/overlay.png)、[完整報告與預計修改檔案](docs/reference-world/phase-1.md)、[驗證紀錄](docs/reference-world/validation.md)。六站、自然海岸、東側山區、中央圓環及彎曲道路已建立共用候選資料，尚未套用正式遊戲；入口接駁以粉色虛線標為提案，樂活島維持獨立支線。以下12月7日內容描述目前正式場景。
+
+開發預覽：`npm.cmd run dev -- --host 127.0.0.1 --port 5261 --strictPort`，開啟 `http://127.0.0.1:5261/?scene=reference-world`；可切原圖／新版／0–100%疊圖、縮放拖曳、查看入口／車格／碰撞／觸發圈及匯出JSON。`npm.cmd run world:reference:report` 重現盤點與SVG，`npm.cmd run test:world-reference` 驗證投影及拓撲，`npm.cmd run test:world-reference:browser` 執行Chrome桌機／手機檢查與截圖。新增4項及原有133項測試、正式建置皆通過；正式產物排除本預覽與參考圖。3D搬移、六站新路實駕與正式MAP美術留待確認後的Phase 2–4。
+
 2026-12-07最新範圍：僅調整現有虛擬園區，暫停真實台南地圖擴建。大和移到右下、義合移到左上、新營移至北側中央 `(0,-684)`；安南、龍山、樂活島及其他建築維持原位，原新營地塊保留空地。主線順序與識別不變，真實經緯度原始資料保留。位置及道路說明見[園區配置](docs/campus-map-layout.md)。下列P0地理預覽交付保留為歷史紀錄，並非本次啟用範圍。
 
 P0地理同步目前交付A–D開發預覽，等待人工確認後才更新正式場景。[錯誤原因、六站座標、占地與道路缺口](docs/geography/p0-stage1.md)；互動頁 `http://127.0.0.1:5231/?scene=debug-map` 選Geographic Preview，可在同一地圖切換全域／區域／街區、拖曳、滾輪縮放及回到玩家。正式建築、路網及任務尚未搬移；下列Phase C內容保留為歷史查核紀錄。

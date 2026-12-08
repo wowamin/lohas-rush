@@ -4,9 +4,10 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { streetFurniture } from '../../data/city';
 import { lohasIslandTrees } from '../../data/lohasIsland';
-import { environmentTrees } from '../../data/geography/tainanWorld.ts';
+import { environmentTrees } from '../../world/data/referenceEnvironment.ts';
 import { useVisual } from '../../stores/visual';
 import { QUALITY } from './quality';
+import { isWorldOverview } from '../../world/debug/overviewMode';
 import { disposeModels } from '../assets/GameAssets';
 
 const trees:{x:number;z:number;scale?:number;height?:number;background?:boolean}[]=[...streetFurniture.filter(f=>f.kind==='tree'),...lohasIslandTrees,...environmentTrees];
@@ -73,11 +74,11 @@ export function Vegetation() {
       const distance=Math.hypot(tree.x-camera.position.x,tree.z-camera.position.z);
       const ground=tree.height??0;
       if(tree.background){const scale=tree.scale??1;add(5,tree.x,ground+scale*2,tree.z,scale,scale*1.3,scale,i*.71,'#66845a',i);return;}
-      if(distance>profile.vegetationRange)return;
+      if(!isWorldOverview&&distance>profile.vegetationRange)return;
       const treeScale=tree.scale??1,isPalm=treeScale===1&&i%5===0,scale=(.9+(i%5)*.04)*treeScale;
       add(0,tree.x,ground+2.25*treeScale,tree.z,treeScale,treeScale,treeScale,i*.6,'#ffffff',i);
       if(isPalm)add(3,tree.x,ground+4.75*treeScale,tree.z,scale,scale,scale,i*.71,'#5b7950',i);
-      else add(distance<profile.detailedTrees?1:2,tree.x,ground+4.7*treeScale,tree.z,scale,1.05*treeScale,scale,i*.71,i%3?'#66845a':'#778a58',i);
+      else add(distance<profile.detailedTrees?1:2,tree.x,ground+4.7*treeScale,tree.z,scale,1.05*treeScale,scale,i*.71,i%3?'#589b49':'#8abc51',i);
       const amount=quality==='low'?1:3;
       if(distance<profile.detailedTrees*1.3)for(let j=0;j<amount;j++){
         const angle=j*Math.PI*2/3+i;

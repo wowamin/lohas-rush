@@ -1,3 +1,4 @@
+import {orientedBounds} from '../src/world/systems/worldGeometry.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -12,15 +13,15 @@ import { createClinicModel } from '../src/game/buildings/clinicModel.ts';
 
 test('the photo-based clinic fits its original collision/camera footprint and releases its sign atlas', () => {
   const building = buildings.find(item => item.id === 'clinic');
-  assert.deepEqual([building.x, building.z, building.halfX, building.halfZ, building.height], [14, 45, 2.5, 5, 13]);
+  assert.deepEqual([building.halfX,building.halfZ,building.height],[2.5,5,13]);
   const atlas = new Texture(), model = createClinicModel(atlas);
   let disposed = 0; atlas.addEventListener('dispose', () => disposed++);
   try {
     for (const angle of [0, building.rotation]) {
       model.position.set(building.x, 0, building.z); model.rotation.y = angle; model.updateMatrixWorld(true);
-      const bounds = new Box3().setFromObject(model);
-      assert(bounds.min.x >= building.x - building.halfX && bounds.max.x <= building.x + building.halfX);
-      assert(bounds.min.z >= building.z - building.halfZ && bounds.max.z <= building.z + building.halfZ);
+      const bounds = new Box3().setFromObject(model);const envelope=orientedBounds(building.x,building.z,building.halfX,building.halfZ,angle);
+      assert(bounds.min.x >= building.x - envelope.halfX && bounds.max.x <= building.x + envelope.halfX);
+      assert(bounds.min.z >= building.z - envelope.halfZ && bounds.max.z <= building.z + envelope.halfZ);
       assert(bounds.min.y >= 0 && bounds.max.y <= building.height + .65);
     }
     let triangles = 0;
@@ -46,9 +47,9 @@ test('Qigu photo-based models fit the unchanged collision and camera envelope in
       for (const angle of [0, Math.PI / 2, Math.PI, -Math.PI / 2, building.rotation]) {
         model.position.set(building.x, 0, building.z); model.rotation.y = angle;
         model.updateMatrixWorld(true);
-        const bounds = new Box3().setFromObject(model);
-        assert(bounds.min.x >= building.x - building.halfX - 1e-5 && bounds.max.x <= building.x + building.halfX + 1e-5, id);
-        assert(bounds.min.z >= building.z - building.halfZ - 1e-5 && bounds.max.z <= building.z + building.halfZ + 1e-5, id);
+        const bounds = new Box3().setFromObject(model);const envelope=orientedBounds(building.x,building.z,building.halfX,building.halfZ,angle);
+        assert(bounds.min.x >= building.x - envelope.halfX - 1e-5 && bounds.max.x <= building.x + envelope.halfX + 1e-5, id);
+        assert(bounds.min.z >= building.z - envelope.halfZ - 1e-5 && bounds.max.z <= building.z + envelope.halfZ + 1e-5, id);
       }
       let triangles = 0;
       model.traverse(mesh => {

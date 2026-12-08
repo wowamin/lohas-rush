@@ -2,6 +2,7 @@ import { locations } from './locations.ts';
 import { servicePoints } from './services.ts';
 import { buildings } from './city.ts';
 import type { ExplorationLocation } from '../exploration/types.ts';
+import { secondaryBuildings } from '../world/data/referenceWorld.ts';
 import { lohasIslandFacility } from './lohasIsland.ts';
 
 // Immutable world definitions. Existing IDs remain stable across mission resets.
@@ -18,7 +19,7 @@ export const explorationLocations: readonly ExplorationLocation[] = [
   {
     id:headquarters.id, name:'樂活集團總部・樂活現煮食', category:'service',
     description:headquarters.description,
-    position:[headquarters.x,headquarters.z+headquarters.halfZ+5],
+    position:secondaryBuildings.find(b=>b.id===headquarters.id)!.arrival,
     discoveryRadius:32, interactionRadius:8,
     journalTitle:'同一棟樓，不同的照顧連結（暫定）',
     journalContent:'【暫定遊戲文案】這棟遊戲建築的 1F 是樂活現煮食團膳工廠與出貨裝卸空間，樓上是集團總部辦公室。觀察樓層與入口，想一想供餐與城市各據點之間的連結。本頁不提供真實班表、供餐承諾或營運資訊。',

@@ -1,0 +1,1301 @@
+{
+  "phase": 1,
+  "activated": false,
+  "errors": [],
+  "roadNodes": 50,
+  "tracedEdges": 24,
+  "proposedEdges": 36,
+  "roadCenterlineOffLand": [],
+  "configuredFootprintCorridorConflicts": [],
+  "clearanceBasis": "3-world-unit samples, road half-width + 2.45 vehicle radius vs six configured footprints only; excludes meshes, fixtures, side slopes and non-reference buildings",
+  "facilities": [
+    {
+      "facilityId": "daihe",
+      "buildingId": "daihe",
+      "missionId": "daihe",
+      "explorationId": "daihe",
+      "name": "永春大和",
+      "missionOrder": 1,
+      "referencePixel": [
+        1052,
+        714
+      ],
+      "normalized": [
+        0.6848958333333334,
+        0.697265625
+      ],
+      "worldXZ": [
+        568,
+        404
+      ],
+      "originalXZ": [
+        308,
+        196
+      ],
+      "rotationDegrees": -90.98776039963982,
+      "entranceXZ": [
+        560.588171,
+        404.622321
+      ],
+      "arrivalXZ": [
+        528.005944,
+        403.310447
+      ],
+      "parkingSpaces": 4,
+      "roadConnectionPixel": [
+        994,
+        713
+      ],
+      "graphReachableWithProposals": true,
+      "graphReachableWithoutProposals": false,
+      "proposedRouteWorldUnits": 250.9335103849983,
+      "proposedRouteEdgeIds": [
+        "daihe-west-bend",
+        "access-daihe-1",
+        "access-daihe-2",
+        "access-daihe-3"
+      ],
+      "drivingTest": "not-tested-phase-1",
+      "note": "西側入口朝向彎道；原圖入口接駁被定位紅點與建物遮擋"
+    },
+    {
+      "facilityId": "annan",
+      "buildingId": "annan",
+      "missionId": "annan",
+      "explorationId": "annan",
+      "name": "樂活安南",
+      "missionOrder": 2,
+      "referencePixel": [
+        1119,
+        464
+      ],
+      "normalized": [
+        0.728515625,
+        0.453125
+      ],
+      "worldXZ": [
+        702,
+        -96
+      ],
+      "originalXZ": [
+        308,
+        -228
+      ],
+      "rotationDegrees": -33.690067525979785,
+      "entranceXZ": [
+        697.340518,
+        -89.010778
+      ],
+      "arrivalXZ": [
+        679.811992,
+        -62.717988
+      ],
+      "parkingSpaces": 4,
+      "roadConnectionPixel": [
+        1085,
+        515
+      ],
+      "graphReachableWithProposals": true,
+      "graphReachableWithoutProposals": false,
+      "proposedRouteWorldUnits": 693.5685238064873,
+      "proposedRouteEdgeIds": [
+        "daihe-west-bend",
+        "east-bend",
+        "access-annan-1",
+        "access-annan-2",
+        "access-annan-3"
+      ],
+      "drivingTest": "not-tested-phase-1",
+      "note": "南偏西入口接東側彎道；北側短彎道維持原圖可見終點"
+    },
+    {
+      "facilityId": "longshan",
+      "buildingId": "longshan",
+      "missionId": "longshan",
+      "explorationId": "longshan",
+      "name": "樂活七股龍山",
+      "missionOrder": 3,
+      "referencePixel": [
+        497,
+        712
+      ],
+      "normalized": [
+        0.3235677083333333,
+        0.6953125
+      ],
+      "worldXZ": [
+        -542,
+        400
+      ],
+      "originalXZ": [
+        -308,
+        196
+      ],
+      "rotationDegrees": 0,
+      "entranceXZ": [
+        -542,
+        407.4
+      ],
+      "arrivalXZ": [
+        -542,
+        440
+      ],
+      "parkingSpaces": 6,
+      "roadConnectionPixel": [
+        497,
+        804
+      ],
+      "graphReachableWithProposals": true,
+      "graphReachableWithoutProposals": false,
+      "proposedRouteWorldUnits": 1127.8740799301181,
+      "proposedRouteEdgeIds": [
+        "south-bar-east",
+        "south-bar-west",
+        "south-coast-east",
+        "access-longshan-1",
+        "access-longshan-2",
+        "access-longshan-3"
+      ],
+      "drivingTest": "not-tested-phase-1",
+      "note": "接南側彎曲道路；園區至外路之間未見清楚車道，需補接駁"
+    },
+    {
+      "facilityId": "yihe",
+      "buildingId": "yihe",
+      "missionId": "yihe",
+      "explorationId": "yihe",
+      "name": "樂活七股義合",
+      "missionOrder": 4,
+      "referencePixel": [
+        467,
+        454
+      ],
+      "normalized": [
+        0.3040364583333333,
+        0.443359375
+      ],
+      "worldXZ": [
+        -602,
+        -116
+      ],
+      "originalXZ": [
+        -308,
+        -228
+      ],
+      "rotationDegrees": 31.920876219933184,
+      "entranceXZ": [
+        -598.087268,
+        -109.719035
+      ],
+      "arrivalXZ": [
+        -580.850095,
+        -82.048836
+      ],
+      "parkingSpaces": 6,
+      "roadConnectionPixel": [
+        505,
+        515
+      ],
+      "graphReachableWithProposals": true,
+      "graphReachableWithoutProposals": false,
+      "proposedRouteWorldUnits": 1361.746613781495,
+      "proposedRouteEdgeIds": [
+        "south-bar-east",
+        "south-bar-west",
+        "longshan-east-loop",
+        "west-leg",
+        "access-yihe-1",
+        "access-yihe-2",
+        "access-yihe-3"
+      ],
+      "drivingTest": "not-tested-phase-1",
+      "note": "南偏東接西側路口；不延伸舊版方格街道"
+    },
+    {
+      "facilityId": "xinying",
+      "buildingId": "xinying",
+      "missionId": "xinying",
+      "explorationId": "xinying",
+      "name": "樂活新營",
+      "missionOrder": 5,
+      "referencePixel": [
+        777,
+        271
+      ],
+      "normalized": [
+        0.505859375,
+        0.2646484375
+      ],
+      "worldXZ": [
+        18,
+        -482
+      ],
+      "originalXZ": [
+        0,
+        -684
+      ],
+      "rotationDegrees": 0,
+      "entranceXZ": [
+        16.55,
+        -473.6
+      ],
+      "arrivalXZ": [
+        18,
+        -442
+      ],
+      "parkingSpaces": 4,
+      "roadConnectionPixel": [
+        777,
+        320
+      ],
+      "graphReachableWithProposals": true,
+      "graphReachableWithoutProposals": false,
+      "proposedRouteWorldUnits": 1455.7850562606093,
+      "proposedRouteEdgeIds": [
+        "south-bar-east",
+        "south-spine",
+        "roundabout-1",
+        "roundabout-0",
+        "north-spine",
+        "north-bar-east",
+        "access-xinying-1",
+        "access-xinying-2",
+        "access-xinying-3"
+      ],
+      "drivingTest": "not-tested-phase-1",
+      "note": "入口改朝南側橫路；重用模型局部入口，旋轉角待確認"
+    },
+    {
+      "facilityId": "lohas-island",
+      "buildingId": "yuguang-community-center",
+      "missionId": "explore-lohas-island",
+      "explorationId": "day-work",
+      "name": "樂活島",
+      "missionOrder": null,
+      "referencePixel": [
+        351,
+        882
+      ],
+      "normalized": [
+        0.228515625,
+        0.861328125
+      ],
+      "worldXZ": [
+        -834,
+        740
+      ],
+      "originalXZ": [
+        -1080,
+        900
+      ],
+      "rotationDegrees": 127.049226573607,
+      "entranceXZ": [
+        -831.353691,
+        729.231665
+      ],
+      "arrivalXZ": [
+        -802.075274,
+        715.899962
+      ],
+      "parkingSpaces": 4,
+      "roadConnectionPixel": [
+        453,
+        805
+      ],
+      "graphReachableWithProposals": true,
+      "graphReachableWithoutProposals": false,
+      "proposedRouteWorldUnits": 1285.0368440633158,
+      "proposedRouteEdgeIds": [
+        "south-bar-east",
+        "south-bar-west",
+        "south-coast-east",
+        "south-coast-west",
+        "access-lohas-island-1",
+        "access-lohas-island-2",
+        "access-lohas-island-3"
+      ],
+      "drivingTest": "not-tested-phase-1",
+      "note": "東北向接南側聯外路；原圖被樂活島標籤遮住，支線最需確認"
+    }
+  ],
+  "unresolved": [
+    "六站接駁與入口朝向均為待確認提案；尤其樂活島、龍山及安南標籤遮蔽處。",
+    "其他既有服務點、總部與店家在圖上無明確身分，保留ID；Phase 2必須重新安排，禁止直接套用舊城市座標。",
+    "圖片建築為放大縮圖；既有模型/碰撞仍維持遊戲尺寸，不以縮圖外框當作占地。",
+    "海岸、山區與未開放範圍尚未形成實際駕駛邊界；Phase 2需完成道路淨空與掃掠碰撞驗收。"
+  ],
+  "nonReferenceBuildings": [
+    {
+      "buildingId": "shop-outer-lot-4",
+      "oldPosition": [
+        48.198390687982794,
+        66.3393935387457
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-6",
+      "oldPosition": [
+        66.3393935387457,
+        48.198390687982794
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-14",
+      "oldPosition": [
+        66.3393935387457,
+        -48.19839068798279
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-16",
+      "oldPosition": [
+        48.19839068798281,
+        -66.33939353874568
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-18",
+      "oldPosition": [
+        25.339393538745696,
+        -77.98663433620258
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-22",
+      "oldPosition": [
+        -25.339393538745714,
+        -77.98663433620258
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-24",
+      "oldPosition": [
+        -48.19839068798279,
+        -66.3393935387457
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-26",
+      "oldPosition": [
+        -66.33939353874568,
+        -48.19839068798281
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-34",
+      "oldPosition": [
+        -66.3393935387457,
+        48.19839068798278
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-outer-lot-36",
+      "oldPosition": [
+        -48.198390687982815,
+        66.33939353874568
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-west-block-0-0-lot",
+      "oldPosition": [
+        -132,
+        -48
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-west-block-1-0-lot",
+      "oldPosition": [
+        -100,
+        -48
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-west-block-0-1-lot",
+      "oldPosition": [
+        -132,
+        -16
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-west-block-1-1-lot",
+      "oldPosition": [
+        -100,
+        -16
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-west-block-0-2-lot",
+      "oldPosition": [
+        -132,
+        16
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-west-block-1-2-lot",
+      "oldPosition": [
+        -100,
+        16
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-west-block-0-3-lot",
+      "oldPosition": [
+        -132,
+        48
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-west-block-1-3-lot",
+      "oldPosition": [
+        -100,
+        48
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-south-block-0-0-lot",
+      "oldPosition": [
+        -48,
+        100
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-south-block-1-0-lot",
+      "oldPosition": [
+        -16,
+        100
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-south-block-2-0-lot",
+      "oldPosition": [
+        16,
+        100
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-south-block-3-0-lot",
+      "oldPosition": [
+        48,
+        100
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-south-block-0-1-lot",
+      "oldPosition": [
+        -48,
+        132
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-south-block-1-1-lot",
+      "oldPosition": [
+        -16,
+        132
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-south-block-2-1-lot",
+      "oldPosition": [
+        16,
+        132
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-south-block-3-1-lot",
+      "oldPosition": [
+        48,
+        132
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northwest-block-0-0-lot",
+      "oldPosition": [
+        -356,
+        -276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northwest-block-1-0-lot",
+      "oldPosition": [
+        -324,
+        -276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northwest-block-2-0-lot",
+      "oldPosition": [
+        -292,
+        -276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northwest-block-3-0-lot",
+      "oldPosition": [
+        -260,
+        -276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northwest-block-0-4-lot",
+      "oldPosition": [
+        -356,
+        -148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northwest-block-1-4-lot",
+      "oldPosition": [
+        -324,
+        -148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northwest-block-2-4-lot",
+      "oldPosition": [
+        -292,
+        -148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northwest-block-3-4-lot",
+      "oldPosition": [
+        -260,
+        -148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southwest-block-0-0-lot",
+      "oldPosition": [
+        -356,
+        148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southwest-block-1-0-lot",
+      "oldPosition": [
+        -324,
+        148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southwest-block-2-0-lot",
+      "oldPosition": [
+        -292,
+        148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southwest-block-3-0-lot",
+      "oldPosition": [
+        -260,
+        148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southwest-block-0-4-lot",
+      "oldPosition": [
+        -356,
+        276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southwest-block-1-4-lot",
+      "oldPosition": [
+        -324,
+        276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southwest-block-2-4-lot",
+      "oldPosition": [
+        -292,
+        276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southwest-block-3-4-lot",
+      "oldPosition": [
+        -260,
+        276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-far-south-block-0-0-lot",
+      "oldPosition": [
+        -48,
+        308
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-far-south-block-1-0-lot",
+      "oldPosition": [
+        -16,
+        308
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-far-south-block-2-0-lot",
+      "oldPosition": [
+        16,
+        308
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-far-south-block-3-0-lot",
+      "oldPosition": [
+        48,
+        308
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-far-south-block-0-4-lot",
+      "oldPosition": [
+        -48,
+        436
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-far-south-block-1-4-lot",
+      "oldPosition": [
+        -16,
+        436
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-far-south-block-2-4-lot",
+      "oldPosition": [
+        16,
+        436
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-far-south-block-3-4-lot",
+      "oldPosition": [
+        48,
+        436
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southeast-block-0-0-lot",
+      "oldPosition": [
+        260,
+        148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southeast-block-1-0-lot",
+      "oldPosition": [
+        292,
+        148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southeast-block-2-0-lot",
+      "oldPosition": [
+        324,
+        148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southeast-block-3-0-lot",
+      "oldPosition": [
+        356,
+        148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southeast-block-0-4-lot",
+      "oldPosition": [
+        260,
+        276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southeast-block-1-4-lot",
+      "oldPosition": [
+        292,
+        276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southeast-block-2-4-lot",
+      "oldPosition": [
+        324,
+        276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-southeast-block-3-4-lot",
+      "oldPosition": [
+        356,
+        276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northeast-block-0-0-lot",
+      "oldPosition": [
+        260,
+        -276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northeast-block-1-0-lot",
+      "oldPosition": [
+        292,
+        -276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northeast-block-2-0-lot",
+      "oldPosition": [
+        324,
+        -276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northeast-block-3-0-lot",
+      "oldPosition": [
+        356,
+        -276
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northeast-block-0-4-lot",
+      "oldPosition": [
+        260,
+        -148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northeast-block-1-4-lot",
+      "oldPosition": [
+        292,
+        -148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northeast-block-2-4-lot",
+      "oldPosition": [
+        324,
+        -148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "shop-northeast-block-3-4-lot",
+      "oldPosition": [
+        356,
+        -148
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "shop"
+    },
+    {
+      "buildingId": "headquarters",
+      "oldPosition": [
+        -10,
+        -2
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "service-or-headquarters"
+    },
+    {
+      "buildingId": "clinic",
+      "oldPosition": [
+        14,
+        45
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "service-or-headquarters"
+    },
+    {
+      "buildingId": "nursing",
+      "oldPosition": [
+        30,
+        -37
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "service-or-headquarters"
+    },
+    {
+      "buildingId": "home-care",
+      "oldPosition": [
+        -16,
+        -44
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "service-or-headquarters"
+    },
+    {
+      "buildingId": "transport",
+      "oldPosition": [
+        -35,
+        -31
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "service-or-headquarters"
+    },
+    {
+      "buildingId": "hospital",
+      "oldPosition": [
+        110,
+        -30
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "service-or-headquarters"
+    },
+    {
+      "buildingId": "home-0-0",
+      "oldPosition": [
+        108,
+        26
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "home-0-1",
+      "oldPosition": [
+        108,
+        43
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "home-1-0",
+      "oldPosition": [
+        122,
+        26
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "home-1-1",
+      "oldPosition": [
+        122,
+        43
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-1",
+      "oldPosition": [
+        -500,
+        -400
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-2",
+      "oldPosition": [
+        -400,
+        -500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-3",
+      "oldPosition": [
+        -500,
+        -304
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-4",
+      "oldPosition": [
+        -304,
+        -500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-5",
+      "oldPosition": [
+        -500,
+        -208
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-6",
+      "oldPosition": [
+        -208,
+        -500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-7",
+      "oldPosition": [
+        -500,
+        -112
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-8",
+      "oldPosition": [
+        -112,
+        -500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-9",
+      "oldPosition": [
+        -500,
+        112
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-10",
+      "oldPosition": [
+        112,
+        -500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-11",
+      "oldPosition": [
+        -500,
+        208
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-12",
+      "oldPosition": [
+        208,
+        -500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-13",
+      "oldPosition": [
+        -500,
+        304
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-14",
+      "oldPosition": [
+        304,
+        -500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-15",
+      "oldPosition": [
+        -500,
+        400
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-16",
+      "oldPosition": [
+        400,
+        -500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-17",
+      "oldPosition": [
+        500,
+        -400
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-18",
+      "oldPosition": [
+        -400,
+        500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-19",
+      "oldPosition": [
+        500,
+        -304
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-20",
+      "oldPosition": [
+        -304,
+        500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-21",
+      "oldPosition": [
+        500,
+        -208
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-22",
+      "oldPosition": [
+        -208,
+        500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-23",
+      "oldPosition": [
+        500,
+        -112
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-24",
+      "oldPosition": [
+        -112,
+        500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-25",
+      "oldPosition": [
+        500,
+        112
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-26",
+      "oldPosition": [
+        112,
+        500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-27",
+      "oldPosition": [
+        500,
+        208
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-28",
+      "oldPosition": [
+        208,
+        500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-29",
+      "oldPosition": [
+        500,
+        304
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-30",
+      "oldPosition": [
+        304,
+        500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-31",
+      "oldPosition": [
+        500,
+        400
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    },
+    {
+      "buildingId": "expansion-home-32",
+      "oldPosition": [
+        400,
+        500
+      ],
+      "status": "preserve-identity-placement-pending-phase-2",
+      "kind": "residential"
+    }
+  ]
+}
