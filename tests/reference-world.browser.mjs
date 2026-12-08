@@ -4,8 +4,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { referenceWorldLayout as layout } from '../src/world/data/referenceWorldLayout.ts';
 
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:5261/';
+const production = process.env.TEST_PRODUCTION === 'true';
 const folder = '.test-artifacts/reference-world'; await mkdir(folder,{recursive:true});
-const result = { passed:false, errors:[], sizes:[], writesToGameStorage:false, actualDriving:'not-tested-phase-1' };
+const result = { passed:false, errors:[], sizes:[], writesToGameStorage:false, actualDriving:'not-tested' };
 function sameLayout(actual, expected, at = 'layout') {
   if (typeof expected === 'number') {
     assert.equal(typeof actual,'number',at);
@@ -34,6 +35,7 @@ try {
     const root = page.locator('[data-reference-world-preview]'), svg = page.locator('.rw-map-frame svg');
     await expect(root).toHaveAttribute('data-activated','true');
     await expect(page.getByRole('heading',{name:'把參考圖，變成同一個世界。'})).toBeVisible();
+    await expect(root).toContainText('Phase 1 配置已確認，Phase 2 成果待審核');
     await expect(page.locator('[data-blueprint-facility]')).toHaveCount(6);
     await expect(page.locator('[data-traced-road]')).toHaveCount(24);
     await expect(page.locator('[data-proposed-road]')).toHaveCount(36);
@@ -56,7 +58,7 @@ try {
     await expect(page.locator('[data-parking]')).toHaveCount(28);
     await expect(page.locator('[data-entrance]')).toHaveCount(6);
     await page.getByLabel('顯示路網推算路徑').check();
-    await expect(page.locator('.rw-route-note')).toContainText('尚未實際駕駛驗證');
+    await expect(page.locator('.rw-route-note')).toContainText('實際可達性仍待 Phase 2 驗證');
     await page.screenshot({path:`${folder}/${name}-layers.png`,fullPage:true});
     await page.getByLabel('顯示路網推算路徑').uncheck();
     for (const label of ['設定碰撞範圍','入口、抵達點與車格','任務與探索觸發圈']) await page.getByLabel(label,{exact:true}).uncheck();
@@ -99,11 +101,13 @@ try {
     result.sizes.push({name,width,height,modeSwitch:true,opacity0to100:true,zoomAndPan:true,sixAnchors:true,entrances:6,triggers:17,parkingSpaces:28,storageUnchanged:true,exportMatches:true});
     await context.close();
   }
-  const staticPage = await browser.newPage({viewport:{width:1536,height:1024}});
-  await staticPage.goto(new URL('docs/reference-world/preview.svg',base).href);
-  await expect(staticPage.locator('svg')).toBeVisible();
-  await staticPage.screenshot({path:'docs/reference-world/preview.png'});
-  await staticPage.close();
+  if (!production) {
+    const staticPage = await browser.newPage({viewport:{width:1536,height:1024}});
+    await staticPage.goto(new URL('docs/reference-world/preview.svg',base).href);
+    await expect(staticPage.locator('svg')).toBeVisible();
+    await staticPage.screenshot({path:'docs/reference-world/preview.png'});
+    await staticPage.close();
+  }
   result.passed = true;
 } finally {
   await browser.close(); await writeFile(`${folder}/browser-validation.json`,JSON.stringify(result,null,2)+'\n');

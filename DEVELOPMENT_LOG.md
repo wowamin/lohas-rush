@@ -10,11 +10,17 @@
 
 描出50個道路節點、24段可見主路與圓環弧，另36段接送迴車／接駁標為proposal。六站入口朝向因原圖遮蔽均待確認，尤其樂活島／龍山／安南，不將推測視為已開通道路。圖論納入提案後6/6可達、排除提案則園區抵達節點0/6；端點錯誤0，中心線離開草案海岸0，六棟設定占地與道路半寬＋車輛半徑的取樣衝突0。上述不含實際模型網格、家具、其他108棟建築或實駕碰撞驗證；其他建築保留ID，Phase 2另行安排基地。
 
-新增僅DEV載入的?scene=reference-world：同一SVG元件產出靜態預覽與互動疊圖，可切原圖／新配置、0–100%透明度、縮放拖曳、定位、碰撞、17個觸發圈、6個入口、28車格及圖論路徑／JSON匯出。紅色空心圈明示出生點提案，不冒充即時玩家；不建立Three Canvas、不載入車輛／遊戲store、不寫存檔。正式App分支未改，建置移除預覽／CSS／參考圖。
+新增?scene=reference-world世界配置預覽：同一SVG元件產出靜態預覽與互動疊圖，可切原圖／新配置、0–100%透明度、縮放拖曳、定位、碰撞、17個觸發圈、6個入口、28車格及圖論路徑／JSON匯出。紅色空心圈明示出生點提案，不冒充即時玩家；不建立Three Canvas、不載入車輛／遊戲store、不寫存檔。依使用者要求將此純2D草案路由納入正式建置，其他除錯頁仍僅DEV載入；正式App分支及正式3D世界未改。
 
 驗證：新增4/4、既有133/133單元測試，TypeScript及npm.cmd --ignore-scripts run build通過；略過會重生資產的prebuild，依賴已安裝未重跑npm install。初次Vite／Chrome受沙箱spawn EPERM限制，核准本機子程序後完成；Chrome匯出首次逐值比較發現1e-13等級跨引擎三角函數差異，改用1e-8容差後桌機1600×1100與手機390×844全數通過。實際檢視新版／45%疊圖／手機截圖，無頁面錯誤、橫向溢出、存檔變更或第二個3D世界。179個既有檔案雜湊比對，僅src/main.tsx與package.json改動；原有世界資料、原始座標與31個素材及lockfile均未變更。
 
 成果：[Phase 1報告](docs/reference-world/phase-1.md)、[新版2D預覽](docs/reference-world/preview.png)、[疊圖](docs/reference-world/overlay.png)、[配置JSON](docs/reference-world/layout.json)、[驗證紀錄](docs/reference-world/validation.md)。未進入Phase 2，未產出新3D世界俯視或實際駕駛截圖，未跑新世界六站實駕、完整鏡頭／上下車／碰撞／存檔遷移／PWA離線驗收。待使用者確認六站位置、朝向、接駁、尺度及圓環後再繼續。
+
+## 2026-12-08｜Reference Driven World Phase 2，待審核
+
+後續使用者確認Phase 1的位置、方向、接駁、尺度與橢圓圓環，進入Phase 2；`referenceWorldLayout` 記錄 `phase-2-awaiting-review`。依使用者要求，將 `?scene=reference-world` 從DEV限定改為正式站也可直接開啟的獨立lazy路由：`https://wowamin.github.io/lohas-rush/?scene=reference-world`。不改主遊戲首頁、正式場景分支或存檔；預覽保留原圖／配置切換、疊圖、圖層、路徑與JSON匯出，並標明Phase 2待審核及尚未完成的模型、碰撞與實際可達性驗收。
+
+驗證：`npm.cmd run test:world-reference` 4/4通過；`npm.cmd --ignore-scripts run build` 的TypeScript及正式建置通過，產物包含預覽JS、CSS及參考圖；同一瀏覽器套件對本機DEV及production preview的桌機1600×1100、手機390×844均通過，覆蓋六站、24段主路、36段接駁、入口、車格、17個觸發圈、縮放／拖曳、匯出與存檔隔離。未以此預覽宣稱完整六站實駕或正式3D驗收。
 
 ## 2026-12-07｜董事長 IP 長髮造型
 

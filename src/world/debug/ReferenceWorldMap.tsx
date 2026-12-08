@@ -14,9 +14,9 @@ export function ReferenceWorldMap({ layers = defaultBlueprintLayers, referenceUr
   selectedId?: string; onSelect?: (id: string) => void; routeEdgeIds?: string[]; svgRef?: Ref<SVGSVGElement>;
 } & Omit<SVGProps<SVGSVGElement>, 'onSelect'>) {
   return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet"
-    aria-label="依原圖描繪的 Phase 1 世界配置，含待確認接駁" role="img" ref={svgRef} {...svgProps}>
+    aria-label="依原圖描繪的 Phase 1 世界配置，Phase 2 待審核" role="img" ref={svgRef} {...svgProps}>
     <title>台南地景・遊戲道路｜Phase 1 世界配置藍圖</title>
-    <desc>道路與建築來自同一待確認資料。粉色虛線為接駁提案；紅色空心圈為出生點提案。建築縮圖與地景皆為配置示意，並非正式美術或實際遊玩。</desc>
+    <desc>道路與建築來自同一份已確認的 Phase 1 配置。粉色虛線為已確認的接駁規劃，實際路面、碰撞與駕駛可達性仍待 Phase 2 驗證；紅色空心圈為出生點基準。建築縮圖與地景皆為配置示意，並非正式美術或實際遊玩。</desc>
     <defs>
       <linearGradient id="rw-ocean" x2="1" y2=".5"><stop stopColor="#2bafd6"/><stop offset="1" stopColor="#a0dfd0"/></linearGradient>
       <radialGradient id="rw-land"><stop stopColor="#dded9a"/><stop offset="1" stopColor="#a9d956"/></radialGradient>
@@ -135,14 +135,14 @@ export function ReferenceWorldMap({ layers = defaultBlueprintLayers, referenceUr
         <text x="30" y="47" fontSize="29" fontWeight="800">配置圖例</text>
         <path d="M29 86H70" stroke="#9ba49b" strokeWidth="17" strokeLinecap="round"/><path d="M29 86H70" stroke="#fffbe8" strokeWidth="2" strokeDasharray="8 7"/>
         <text x="89" y="92" className="rw-small">描繪道路</text>
-        <path d="M29 132H70" stroke="#b64674" strokeWidth="4" strokeDasharray="6 5"/><text x="89" y="139" className="rw-small">接駁提案</text>
+        <path d="M29 132H70" stroke="#b64674" strokeWidth="4" strokeDasharray="6 5"/><text x="89" y="139" className="rw-small">接駁規劃・待驗證</text>
         <circle cx="49" cy="179" r="14" stroke="#ec4d4c" strokeWidth="4" fill="none"/><text x="89" y="186" className="rw-small">出生提案</text>
         <circle cx="49" cy="225" r="14" stroke="#3b8653" strokeWidth="4" fill="none"/><text x="89" y="232" className="rw-small">據點定位</text>
         <text x="29" y="282" className="rw-small">縮圖非實際占地</text><text x="29" y="309" fontSize="16">配置 placeholder・待確認</text>
       </g>
       <g><path d="M0 0H552V99H0Z" fill="#fffbea" opacity=".95"/><path d="M78 23c-24 0-25 30 0 50 25-20 24-50 0-50z" fill="#efb33d" stroke="#9e7927" strokeWidth="3"/><circle cx="78" cy="39" r="8" fill="#fffbea"/>
         <text x="123" y="66" fontSize="44" fontWeight="900">台南地景・遊戲道路</text></g>
-      <g transform="translate(1190 21)"><rect width="324" height="57" rx="28" fill="#fffbea" opacity=".96"/><text x="162" y="37" textAnchor="middle" fontSize="24" fontWeight="800">參考藍圖・配置已確認</text></g>
+      <g transform="translate(1190 21)"><rect width="324" height="57" rx="28" fill="#fffbea" opacity=".96"/><text x="162" y="37" textAnchor="middle" fontSize="24" fontWeight="800">Phase 2・待審核</text></g>
     </g>
     {referenceUrl && <image data-reference-overlay href={referenceUrl} x="0" y="0" width="1536" height="1024" preserveAspectRatio="xMidYMid meet" opacity={referenceOpacity} pointerEvents="none"/>}
   </svg>;

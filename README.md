@@ -1,8 +1,8 @@
 # 樂活狂飆 LOHAS RUSH
 
-2026-12-08：依「台南地景・遊戲道路」參考圖完成 **Phase 1 盤點與世界藍圖，等待確認**。[原圖](docs/references/world-map-reference.png)、[新版2D預覽](docs/reference-world/preview.png)、[疊圖比對](docs/reference-world/overlay.png)、[完整報告與預計修改檔案](docs/reference-world/phase-1.md)、[驗證紀錄](docs/reference-world/validation.md)。六站、自然海岸、東側山區、中央圓環及彎曲道路已建立共用候選資料，尚未套用正式遊戲；入口接駁以粉色虛線標為提案，樂活島維持獨立支線。以下12月7日內容描述目前正式場景。
+2026-12-08：依「台南地景・遊戲道路」參考圖完成 Phase 1 並確認位置、方向、接駁、尺度與圓環；Phase 2 世界配置已建立，狀態為待審核。[原圖](docs/references/world-map-reference.png)、[新版2D預覽](docs/reference-world/preview.png)、[疊圖比對](docs/reference-world/overlay.png)、[Phase 1報告](docs/reference-world/phase-1.md)、[驗證紀錄](docs/reference-world/validation.md)。六站、自然海岸、東側山區、中央圓環及彎曲道路使用共用配置資料；粉色虛線標示已確認的接駁規劃，模型、碰撞與實際可達性仍待 Phase 2 驗收。以下12月7日內容描述此前的正式場景。
 
-開發預覽：`npm.cmd run dev -- --host 127.0.0.1 --port 5261 --strictPort`，開啟 `http://127.0.0.1:5261/?scene=reference-world`；可切原圖／新版／0–100%疊圖、縮放拖曳、查看入口／車格／碰撞／觸發圈及匯出JSON。`npm.cmd run world:reference:report` 重現盤點與SVG，`npm.cmd run test:world-reference` 驗證投影及拓撲，`npm.cmd run test:world-reference:browser` 執行Chrome桌機／手機檢查與截圖。新增4項及原有133項測試、正式建置皆通過；正式產物排除本預覽與參考圖。3D搬移、六站新路實駕與正式MAP美術留待確認後的Phase 2–4。
+預覽頁可於本機 `http://127.0.0.1:5261/?scene=reference-world` 或正式站 `https://wowamin.github.io/lohas-rush/?scene=reference-world` 開啟；可切原圖／新版／0–100%疊圖、縮放拖曳、查看入口／車格／碰撞／觸發圈及匯出JSON。此頁與主遊戲分開，不讀寫存檔；Phase 2 世界配置仍待審核，模型、碰撞與完整實駕尚未全部驗收。啟動本機開發伺服器：`npm.cmd run dev -- --host 127.0.0.1 --port 5261 --strictPort`。`npm.cmd run world:reference:report` 重現盤點與SVG，`npm.cmd run test:world-reference` 驗證投影及拓撲，`npm.cmd run test:world-reference:browser` 執行Chrome桌機／手機檢查與截圖。
 
 2026-12-07最新範圍：僅調整現有虛擬園區，暫停真實台南地圖擴建。大和移到右下、義合移到左上、新營移至北側中央 `(0,-684)`；安南、龍山、樂活島及其他建築維持原位，原新營地塊保留空地。主線順序與識別不變，真實經緯度原始資料保留。位置及道路說明見[園區配置](docs/campus-map-layout.md)。下列P0地理預覽交付保留為歷史紀錄，並非本次啟用範圍。
 
@@ -872,8 +872,8 @@ Chrome 的 GLTF 與物件池檢查通過：以實際載入器取得二進位測�
 
 ## GitHub Pages 部署
 
-Repository：wowamin/lohas-rush。現有 .github/workflows/deploy.yml 會在推送 main 後安裝鎖定依賴、執行邏輯測試、建置並發布 dist。本次未變更遠端設定或觸發部署。
+Repository：wowamin/lohas-rush。現有 `.github/workflows/deploy.yml` 會在推送 `main` 後安裝鎖定依賴、執行邏輯測試、建置並發布 `dist`。參考世界2D草案可由正式站網址的 `?scene=reference-world` 路徑開啟；主遊戲首頁及正式3D世界維持原樣。
 
 在 [Settings → Pages](https://github.com/wowamin/lohas-rush/settings/pages) 將 Source 設為 GitHub Actions；提交推送後於 [Actions](https://github.com/wowamin/lohas-rush/actions) 確認 build／deploy 成功。預期網址為 https://wowamin.github.io/lohas-rush/ ，不代表本次版本已上線。
 
-Vite 保留相對 base，可由 /lohas-rush/ 子路徑載入。必須發布建置後的 dist，不可直接以 main 根目錄的 TypeScript 原始碼部署。
+Vite 保留相對 base，可由 `/lohas-rush/` 子路徑載入。必須發布建置後的 `dist`，不可直接以 `main` 根目錄的 TypeScript 原始碼部署。若已開啟安裝版或離線版，關閉所有遊戲視窗再重新開啟以載入新版。

@@ -47,7 +47,7 @@ export default function ReferenceWorldPreview() {
   return <main className="reference-world-preview" data-reference-world-preview data-activated={String(layout.enabled)} data-mode={mode}>
     <header className="rw-header">
       <div><span className="rw-eyebrow">LOHAS RUSH / REFERENCE WORLD</span><h1>把參考圖，變成同一個世界。</h1>
-        <p>Phase 1 藍圖已確認，Phase 2 已套用 3D 世界。此處縮圖與地景仍為配置示意。</p></div>
+        <p>Phase 1 配置已確認，Phase 2 成果待審核。此頁僅呈現藍圖；模型、碰撞與實際可達性尚待驗收。</p></div>
       <a href="?scene=world-overview">檢視實際 3D 世界</a>
     </header>
     <div className="rw-toolbar" aria-label="藍圖檢視工具">
@@ -76,7 +76,7 @@ export default function ReferenceWorldPreview() {
         </div>
         <div className="rw-map-caption"><span>北 ↑ · 1536 × 1024 · 2 遊戲公尺／像素 · 可拖曳</span>
           <output aria-live="off">{cursor ? `X ${cursor[0].toFixed(1)} / Z ${cursor[1].toFixed(1)}` : '游標移至地圖查看世界座標'}</output></div>
-        <p className="rw-map-note">灰線依原圖描繪，粉色虛線標示已確認的入口接駁。紅色空心圈為出生定位基準；此頁不讀寫遊戲進度。</p>
+        <p className="rw-map-note">灰線依原圖描繪；粉色虛線為已確認的 Phase 1 接駁規劃，實際路面、碰撞與駕駛可達性待 Phase 2 驗證。紅色空心圈為出生點基準；此頁不讀寫遊戲進度。</p>
       </section>
       <aside className="rw-inspector">
         <span className="rw-eyebrow">INSPECT THE BLUEPRINT</span><h2>定位與連接</h2>
@@ -86,19 +86,19 @@ export default function ReferenceWorldPreview() {
         <div className="rw-facility-detail" data-selected-facility={selected}><strong>{facility.name}</strong>
           <p>地面中心 XZ：{facility.center.join(', ')}</p><p>原圖像素：{facility.referencePixel.join(', ')}</p>
           <p>入口 XZ：{facility.entrance.map(n => n.toFixed(1)).join(', ')}</p><p>抵達點 XZ：{facility.arrival.map(n => n.toFixed(1)).join(', ')}</p>
-          <p>停車 {facility.parking.length} 格 · 入口朝向已確認</p><p>{facility.note}</p></div>
+          <p>停車 {facility.parking.length} 格 · 入口朝向待確認</p><p>{facility.note}</p></div>
         <fieldset><legend>檢查圖層</legend>{(Object.keys(layers) as (keyof BlueprintLayers)[]).map(key =>
           <label key={key}><input type="checkbox" checked={layers[key]} onChange={e => setLayers(current => ({...current,[key]:e.target.checked}))}/>{layerLabels[key]}</label>)}</fieldset>
         <label className="rw-route-toggle"><input type="checkbox" checked={routeVisible} onChange={e => setRouteVisible(e.target.checked)}/>顯示路網推算路徑</label>
-        {routeVisible && <p className="rw-route-note">含已確認接駁，圖論長度約 {Math.round(route?.distance ?? 0)} 遊戲公尺。此藍圖頁不執行實際駕駛驗證。</p>}
-        <p className="rw-next-phase">Phase 2 可檢查實際 3D 俯視與六站模型。完整實駕與正式 MAP 美術於後續階段驗收。</p>
+        {routeVisible && <p className="rw-route-note">路徑包含已確認的 Phase 1 接駁規劃，圖論長度約 {Math.round(route?.distance ?? 0)} 遊戲公尺；實際可達性仍待 Phase 2 驗證。</p>}
+        <p className="rw-next-phase">Phase 2 世界配置已建立，正等待審核；模型碰撞、完整實駕與正式 MAP 美術尚未完成驗收。</p>
       </aside>
     </div>
-    <section className="rw-review"><h2>已確認的空間決定</h2>
+    <section className="rw-review"><h2>已確認的 Phase 1 空間配置</h2>
       <ol><li>六棟建築採地面中心定位；舊模型維持原尺寸，放大縮圖不代表真實碰撞占地。</li>
-        <li>沿用圖上圓環與彎道；六站粉色接駁、入口朝向與既有接送迴車結構已確認。</li>
-        <li>樂活島為獨立支線；海岸與山區為虛構微縮城市，不改寫真實機構經緯度。</li></ol>
-      <p>原圖未標明的總部、其他服務點與店家保留既有識別，已沿新路網安排基地；詳見 Phase 2 報告。</p>
+        <li>圓環與彎道依原圖描繪；六站接駁、入口朝向與接送迴車結構已確認，實際模型及路網仍待 Phase 2 驗證。</li>
+        <li>樂活島為獨立支線；海岸與山區是虛構微縮城市示意，不改寫真實機構經緯度。</li></ol>
+      <p>其他既有服務點、總部與店家保留原識別，基地配置仍待 Phase 2 審核；本頁不代表完成實際駕駛驗收。</p>
     </section>
   </main>;
 }

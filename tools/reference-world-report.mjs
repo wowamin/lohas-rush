@@ -32,7 +32,7 @@ await writeFile(`${directory}/layout.json`,JSON.stringify(layout,null,2)+'\n');
 await writeFile(`${directory}/analysis.json`,JSON.stringify({...review,nonReferenceBuildings},null,2)+'\n');
 await writeFile(`${directory}/asset-inventory.json`,JSON.stringify({directory:'public/assets',count:assets.length,files:assets},null,2)+'\n');
 
-// Render the SAME component used by the DEV page. Node strips TS, not TSX;
+// Render the SAME component used by the interactive preview. Node strips TS, not TSX;
 // transpile only this pure SVG component into a disposable local artifact.
 const rendererUrl = new URL('../src/world/debug/ReferenceWorldMap.tsx',import.meta.url);
 const source = await readFile(rendererUrl,'utf8');
@@ -50,8 +50,8 @@ const text = `# Reference Driven World — Phase 1（2026-12-08）
 
 - [完整原圖](../references/world-map-reference.png)（1536×1024，逐位元保留）
 - [新版2D配置預覽](preview.svg)／[全部配置JSON](layout.json)／[計算結果](analysis.json)／[素材逐檔盤點](asset-inventory.json)
-- 開發頁：\`http://127.0.0.1:5261/?scene=reference-world\`。執行 \`npm.cmd run dev -- --host 127.0.0.1 --port 5261 --strictPort\`。
-- 重現報告：\`npm.cmd run world:reference:report\`；開發頁可切原圖／新配置／同畫布透明疊圖，縮放、拖曳、選站、查世界座標、切碰撞／入口／車格／觸發圈，匯出相同藍圖。
+- 本機預覽：\`http://127.0.0.1:5261/?scene=reference-world\`；正式站：\`https://wowamin.github.io/lohas-rush/?scene=reference-world\`。執行 \`npm.cmd run dev -- --host 127.0.0.1 --port 5261 --strictPort\` 可啟動本機版本。
+- 預覽可切原圖／新配置／同畫布透明疊圖，縮放、拖曳、選站、查世界座標、切碰撞／入口／車格／觸發圈，匯出相同藍圖；這是待確認草案，未套用到正式遊戲世界。重現報告：\`npm.cmd run world:reference:report\`。
 - 原圖SHA-256：\`${layout.referenceSource.sha256}\`。
 
 ## 原圖拆解與世界物件對照
@@ -105,22 +105,22 @@ ${edgeRows}
 
 ## 現有架構與預計修改檔案
 
-現況為React18／TypeScript／Vite6／Three0.175／React Three Fiber8／Zustand5，node_modules已存在，無需重裝。正式資料流為centerCampuses→generatedCity／locations→city建物／碰撞、模型、RouteMap、導航、任務與探索。roadNetwork包含舊雙環、方格街與擴建道路；tainanWorld則是真實行政輪廓，和本次虛擬插畫不同，不能混用。既有MapArtPreview只是舊位置美術示意；本次新增獨立DEV藍圖，沿用src/world資料／系統分層，未另建正式世界。
+現況為React18／TypeScript／Vite6／Three0.175／React Three Fiber8／Zustand5，node_modules已存在，無需重裝。正式資料流為centerCampuses→generatedCity／locations→city建物／碰撞、模型、RouteMap、導航、任務與探索。roadNetwork包含舊雙環、方格街與擴建道路；tainanWorld則是真實行政輪廓，和本次虛擬插畫不同，不能混用。本次新增獨立2D藍圖預覽並發布為獨立路由，沿用src/world資料／系統分層，不會改變正式遊戲世界。
 
 | 階段 | 檔案 | 用途 |
 | --- | --- | --- |
 | 本次新增 | src/world/data/referenceWorldLayout.ts | 唯一候選配置；所有派生入口、停車、觸發、碰撞與路圖由此讀取 |
 | 本次新增 | src/world/geo/referenceMapProjection.ts | 完整畫布正反投影，與地理投影分開 |
 | 本次新增 | src/world/systems/referenceWorldReview.ts | 草案路網查核、明確區分提案可達性 |
-| 本次新增 | src/world/debug/ReferenceWorldMap.tsx、ReferenceWorldPreview.tsx、reference-world-preview.css | 同元件產出靜態SVG與DEV互動疊圖 |
-| 本次修改 | src/main.tsx、package.json | DEV lazy入口及報告／測試指令，不改正式App分支 |
+| 本次新增 | src/world/debug/ReferenceWorldMap.tsx、ReferenceWorldPreview.tsx、reference-world-preview.css | 同元件產出靜態SVG與互動疊圖 |
+| 本次修改 | src/main.tsx、package.json | 獨立lazy路由及報告／測試指令，不改正式App分支 |
 | 本次新增 | tools/reference-world-report.mjs、tests/reference-world.test.mjs、tests/reference-world.browser.mjs | 可重現報告、投影／拓撲／隔離驗證 |
 | 本次新增／更新 | docs/references、docs/reference-world、README.md、DEVELOPMENT_LOG.md | 原圖、盤點、預覽與驗證紀錄 |
 | Phase 2待確認 | src/data/centerCampuses.ts、cityExpansion.ts、roadNetwork.ts、city.ts、buildingLots.ts、streetGrid.ts | 用已確認配置取代舊路網及重新安排其他建物；只一份正式資料 |
 | Phase 2待確認 | src/data/geography/tainanWorld.ts、src/game/geography/terrainModel.ts、TainanEnvironment.tsx | 虛擬海岸／山區、開放區域與道路邊界 |
 | Phase 2待確認 | src/data/lohasIsland.ts、explorationLocations.ts、src/world/data/buildings.ts、src/game/collision/collisionSystem.ts | 移動後入口、園區、碰撞、探索同步；保持原識別與紀錄 |
 | Phase 2待確認 | src/game/City.tsx、StaticScenery.tsx、NavigationRoute.tsx、rendering/Vegetation.tsx | 依新路圖建立實際路面與景物；共用模型、材質與InstancedMesh |
-| Phase 3待確認 | src/game/RouteMap.tsx、route-map.css；本次DEV疊圖 | 正式分層MAP、小地圖、玩家telemetry、縮放拖曳；不載入第二個即時3D世界 |
+| Phase 3待確認 | src/game/RouteMap.tsx、route-map.css；本次2D疊圖 | 正式分層MAP、小地圖、玩家telemetry、縮放拖曳；不載入第二個即時3D世界 |
 | Phase 4 | 相關回歸測試、README.md、DEVELOPMENT_LOG.md | 六站實駕、碰撞、任務、鏡頭、上下車／室內與存檔回歸 |
 
 ${nonReferenceBuildings.length}棟非六站既有建物不在插畫具名配置中，包含總部／其他服務點、虛構店家與住宅；逐一列於analysis.json。Phase 2必須保留其ID並安排新基地與可達入口，不能直接帶入舊座標，否則會與中央圓環／新道路衝突。本次沒有移動或刪除它們。
