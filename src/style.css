@@ -101,7 +101,7 @@ canvas.is-orbiting{cursor:grabbing}@media(any-pointer:coarse){.mouse-look-hint{d
 .objective .arrival-note{color:#466b50;margin:8px 0}
 #mission-details:not([hidden]){max-height:max(100px,calc(100dvh - 570px))}
 .objective{margin-bottom:18px}
-@media(any-pointer:coarse),(max-width:850px){.brand small.brand-subtitle{font-size:18pt;letter-spacing:0}.journey-intro{font-size:11px;line-height:1.7;margin:10px 0}.scenario-note{font-size:10px;line-height:1.7;margin:8px 0;padding:7px}#mission-details:not([hidden]){max-height:max(70px,calc(100dvh - 400px))}.objective .mission-guidance{display:block;font-size:11px;line-height:1.7}}
+@media(any-pointer:coarse),(max-width:850px){.brand{flex-shrink:0}.brand h1{transform:translateY(45%)}.brand small.brand-subtitle{font-size:15.39pt;letter-spacing:0;white-space:nowrap}.journey-intro{font-size:11px;line-height:1.7;margin:10px 0}.scenario-note{font-size:10px;line-height:1.7;margin:8px 0;padding:7px}#mission-details:not([hidden]){max-height:max(70px,calc(100dvh - 400px))}.objective .mission-guidance{display:block;font-size:11px;line-height:1.7}}
 @media(max-height:500px) and (orientation:landscape){#mission-details:not([hidden]){max-height:80px}.objective .mission-guidance{display:block}}
 .map-center-mobile-dot{display:none}
 .route-map-canvas{position:relative;isolation:isolate}

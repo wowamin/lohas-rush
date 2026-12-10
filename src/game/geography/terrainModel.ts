@@ -1,43 +1,52 @@
 ﻿import * as THREE from 'three';
 import { referenceWorldLayout as layout } from '../../world/data/referenceWorld.ts';
-import { terrainHeight } from '../../world/data/referenceEnvironment.ts';
-import { polygonContains } from '../../world/systems/worldGeometry.ts';
+import { terrainHeight, mountainFootprint } from '../../world/data/referenceEnvironment.ts';
 import { createSurface } from '../rendering/materials.ts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mountainSurface, offsetShore, shoreRibbon } from './environmentGeometry.ts';
 
 const shape=(polygon:readonly (readonly number[])[])=>new THREE.Shape(polygon.map(([x,z])=>new THREE.Vector2(x,-z)));
 export function createTainanEnvironment(){
   const root=new THREE.Group();root.name='reference-virtual-geography';root.userData.sourceCRS='authored-reference-canvas';root.userData.terrainStatus='stylized-no-DEM';
-  const grass=createSurface('grass',{simple:true,color:'#b4d878'}),sand=createSurface('tile',{simple:true,color:'#f6e4aa'}),earth=createSurface('grass',{simple:true,color:'#70ad88'});
+  const grass=createSurface('grass',{simple:true,color:'#a8d369'}),sand=createSurface('tile',{simple:true,color:'#f6e4aa'}),earth=createSurface('grass',{simple:true,color:'#70ad88'});
   for(const material of [grass,sand,earth])material.fog=false;
   const landShape=shape(layout.coastline);
   const body=new THREE.Mesh(new THREE.ExtrudeGeometry(landShape,{depth:13,bevelEnabled:false,steps:1}),[grass,earth]);body.rotation.x=-Math.PI/2;body.position.y=-13.15;body.name='reference-island-land';body.receiveShadow=true;root.add(body);
   // Explicit triangulated top also covers installed ExtrudeGeometry variants
   // whose non-bevel path emits side walls without end caps.
   const top=new THREE.Mesh(new THREE.ShapeGeometry(landShape),grass);top.rotation.x=-Math.PI/2;top.position.y=-.14;top.name='reference-island-top';top.receiveShadow=true;root.add(top);
-  const center=layout.coastline.reduce((s,p)=>[s[0]+p[0]/layout.coastline.length,s[1]+p[1]/layout.coastline.length],[0,0]);
-  const shore:number[]=[];
-  for(let i=0;i<layout.coastline.length;i++){
-    const a=layout.coastline[i],b=layout.coastline[(i+1)%layout.coastline.length];
-    const inward=(p:number[])=>{const length=Math.hypot(center[0]-p[0],center[1]-p[1]),width=p[0]<-850?23:10;return[p[0]+(center[0]-p[0])/length*width,p[1]+(center[1]-p[1])/length*width];};
-    const c=inward(a),d=inward(b);
-    for(const p of [a,b,c,b,d,c])shore.push(p[0],-.12,p[1]);
-  }
-  const shoreGeometry=new THREE.BufferGeometry();shoreGeometry.setAttribute('position',new THREE.Float32BufferAttribute(shore,3));shoreGeometry.computeVertexNormals();sand.side=THREE.DoubleSide;
-  const beach=new THREE.Mesh(shoreGeometry,sand);beach.name='reference-coastal-beach';root.add(beach);
-  const water=createSurface('water',{simple:true,color:'#41bfd0'});water.fog=false;water.roughness=.5;water.envMapIntensity=.28;
+  const beachMaterial=createSurface('tile',{simple:true,color:'#ffffff',vertexColors:true});beachMaterial.side=THREE.DoubleSide;beachMaterial.fog=false;
+  const innerBeach=offsetShore(layout.coastline,p=>p[0]<-750?24:11);
+  const beach=new THREE.Mesh(shoreRibbon(layout.coastline,innerBeach,-.11,'#f1d99c','#faedbc'),beachMaterial);beach.name='reference-coastal-beach';root.add(beach);
+  const water=createSurface('water',{simple:true,color:'#30aec3'});water.fog=false;water.roughness=.44;water.envMapIntensity=.24;
   const waterTime={value:0};root.userData.waterTime=waterTime;
-  water.onBeforeCompile=shader=>{shader.uniforms.coastTime=waterTime;shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 coastUV;').replace('#include <begin_vertex>','#include <begin_vertex>\ncoastUV=position.xy;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 coastUV;uniform float coastTime;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb *= .96+.04*sin(coastUV.x*.025+coastUV.y*.042+coastTime*.6);');};
-  water.customProgramCacheKey=()=> 'reference-water-v1';
+  water.onBeforeCompile=shader=>{shader.uniforms.coastTime=waterTime;shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 coastUV;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\ncoastUV=(modelMatrix*vec4(transformed,1.)).xz;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 coastUV;uniform float coastTime;').replace('#include <color_fragment>',`#include <color_fragment>
+    float swell=sin(coastUV.x*.014+coastUV.y*.023+coastTime*.5);
+    float ripple=sin(coastUV.x*.037-coastUV.y*.061-coastTime*.8);
+    diffuseColor.rgb *= .96+.035*swell+.025*ripple;
+    diffuseColor.rgb += vec3(.055,.075,.06)*pow(max(0.,ripple*swell),12.);`);};
+  water.customProgramCacheKey=()=> 'reference-water-v2';
   const sea=new THREE.Mesh(new THREE.PlaneGeometry(18000,18000),water);sea.rotation.x=-Math.PI/2;sea.position.y=-3.8;sea.name='reference-turquoise-ocean';root.add(sea);
-  const hills:number[]=[],colors:number[]=[],mountain=layout.terrainRegions[1].polygon;
-  const minX=Math.min(...mountain.map(p=>p[0])),maxX=Math.max(...mountain.map(p=>p[0])),minZ=Math.min(...mountain.map(p=>p[1])),maxZ=Math.max(...mountain.map(p=>p[1]));
-  const append=(p:number[])=>{const y=terrainHeight(p[0],p[1]);hills.push(p[0],y,p[1]);new THREE.Color(y>200?'#a4cb51':y>90?'#73b657':'#48975d').toArray(colors,colors.length);};
-  for(let x=Math.floor(minX/35)*35;x<maxX;x+=35)for(let z=Math.floor(minZ/35)*35;z<maxZ;z+=35){
-    const a=[x,z],b=[x+35,z],c=[x,z+35],d=[x+35,z+35];
-    for(const tri of [[a,c,b],[b,c,d]])if(tri.every(p=>polygonContains(p[0],p[1],mountain)&&polygonContains(p[0],p[1],layout.coastline)))tri.forEach(append);
-  }
-  const hillsGeometry=new THREE.BufferGeometry();hillsGeometry.setAttribute('position',new THREE.Float32BufferAttribute(hills,3));hillsGeometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));hillsGeometry.computeVertexNormals();
+  const near=offsetShore(layout.coastline,-9),middle=offsetShore(layout.coastline,-42),far=offsetShore(layout.coastline,-100);
+  const shoalMaterial=water.clone();shoalMaterial.color.set('#ffffff');shoalMaterial.vertexColors=true;shoalMaterial.side=THREE.DoubleSide;
+  shoalMaterial.onBeforeCompile=water.onBeforeCompile;shoalMaterial.customProgramCacheKey=()=> 'reference-shallows-v2';
+  const shoalRibbons=[shoreRibbon(far,middle,-3.74,'#30aec3','#5bc7c4'),shoreRibbon(middle,near,-3.73,'#5bc7c4','#99dcc8'),shoreRibbon(near,layout.coastline,-3.72,'#99dcc8','#b8e5cf')];
+  const shoalGeometry=mergeGeometries(shoalRibbons);shoalRibbons.forEach(g=>g.dispose());
+  const shoals=new THREE.Mesh(shoalGeometry,shoalMaterial);shoals.name='reference-coastal-shallows';root.add(shoals);
+  // Two soft crests travel toward shore. One ribbon and one shared clock; no
+  // textures, particles, or additional scene/renderer are needed.
+  const foamMaterial=new THREE.ShaderMaterial({uniforms:{coastTime:waterTime},transparent:true,depthWrite:false,side:THREE.DoubleSide,
+    vertexShader:'varying vec2 shoreUV;void main(){shoreUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`varying vec2 shoreUV;uniform float coastTime;void main(){
+      float progress=fract(shoreUV.y*2.-coastTime*.065+sin(shoreUV.x*.012)*.06);
+      float crest=smoothstep(.76,.90,progress)*(1.-smoothstep(.93,1.,progress));
+      float edge=smoothstep(0.,.12,shoreUV.y)*(1.-smoothstep(.84,1.,shoreUV.y));
+      gl_FragColor=vec4(.90,1.,.96,crest*edge*(.24+.10*sin(shoreUV.x*.05+coastTime*.2)));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`});
+  const foam=new THREE.Mesh(shoreRibbon(middle,layout.coastline,-3.56,'#ffffff','#ffffff'),foamMaterial);foam.name='reference-shore-break';root.add(foam);
+  const hillsGeometry=mountainSurface(mountainFootprint,terrainHeight);
   const hillMaterial=createSurface('grass',{simple:true,vertexColors:true,color:'#ffffff'});hillMaterial.flatShading=true;hillMaterial.fog=false;
   const hillMesh=new THREE.Mesh(hillsGeometry,hillMaterial);hillMesh.name='reference-eastern-mountains';root.add(hillMesh);
   const stripeBatches:[THREE.BufferGeometry[],THREE.BufferGeometry[]]=[[],[]];

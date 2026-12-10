@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-10",
   "phase": 2,
-  "status": "implemented-final-browser-and-build-verification-pending",
+  "status": "implemented-awaiting-phase-2-review",
   "blueprintApproval": {
     "date": "2026-12-08",
     "source": "user: 已確認",
@@ -1627,180 +1627,322 @@
       ]
     }
   ],
-  "browserBeforePortalChange": {
-    "passed": true,
-    "errors": [],
-    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "sites": [
-      {
-        "facilityId": "daihe",
-        "buildingId": "daihe",
-        "position": [
-          568,
-          0,
-          404
-        ],
-        "rotation": -1.5880359979894263
-      },
-      {
-        "facilityId": "annan",
-        "buildingId": "annan",
-        "position": [
-          702,
-          0,
-          -96
-        ],
-        "rotation": -0.5880026035475675
-      },
-      {
-        "facilityId": "longshan",
-        "buildingId": "longshan",
-        "position": [
-          -542,
-          0,
-          400
-        ],
-        "rotation": 0
-      },
-      {
-        "facilityId": "yihe",
-        "buildingId": "yihe",
-        "position": [
-          -602,
-          0,
-          -116
-        ],
-        "rotation": 0.5571243901593956
-      },
-      {
-        "facilityId": "xinying",
-        "buildingId": "xinying",
-        "position": [
-          18,
-          0,
-          -482
-        ],
-        "rotation": 0
-      },
-      {
-        "facilityId": "lohas-island",
-        "buildingId": "yuguang-community-center",
-        "position": [
-          -834,
-          0,
-          740
-        ],
-        "rotation": 2.217427315821716
-      }
-    ],
-    "driving": true,
-    "fullSixSiteDriving": "not-tested-phase-2",
-    "mapGeometryMatches": true,
-    "reset": true
-  },
-  "physicsBeforePortalChange": {
-    "basis": "Node fixed-step input simulation, not Chrome key driving",
-    "fromSpawn": true,
-    "sites": [
-      {
-        "facilityId": "daihe",
-        "seconds": 37.2,
-        "remaining": 2.799126210084208,
-        "frames": 4464
-      },
-      {
-        "facilityId": "annan",
-        "seconds": 98.31666666666666,
-        "remaining": 2.785337269571605,
-        "frames": 11798
-      },
-      {
-        "facilityId": "longshan",
-        "seconds": 162.725,
-        "remaining": 2.792645303312912,
-        "frames": 19527
-      },
-      {
-        "facilityId": "yihe",
-        "seconds": 198.55,
-        "remaining": 2.793480522457143,
-        "frames": 23826
-      },
-      {
-        "facilityId": "xinying",
-        "seconds": 259.44166666666666,
-        "remaining": 2.78754067665135,
-        "frames": 31133
-      },
-      {
-        "facilityId": "lohas-island",
-        "seconds": 180.15833333333333,
-        "remaining": 2.791224575457838,
-        "frames": 21619
-      }
-    ]
-  },
-  "mainlineBeforePortalChange": {
-    "basis": "Node fixed-step input simulation, not Chrome key driving",
-    "sites": [
-      {
-        "facilityId": "daihe",
-        "seconds": 37.2,
-        "remaining": 2.799126210084208,
-        "frames": 4464
-      },
-      {
-        "facilityId": "annan",
-        "seconds": 104.69166666666666,
-        "remaining": 2.785339678987402,
-        "frames": 12563
-      },
-      {
-        "facilityId": "longshan",
-        "seconds": 261.9,
-        "remaining": 2.7926805272031077,
-        "frames": 31428
-      },
-      {
-        "facilityId": "yihe",
-        "seconds": 194.28333333333333,
-        "remaining": 2.7933528909666054,
-        "frames": 23314
-      },
-      {
-        "facilityId": "xinying",
-        "seconds": 175.975,
-        "remaining": 2.790380749830936,
-        "frames": 21117
-      }
-    ]
+  "environment": {
+    "terrain": {
+      "triangles": 4172,
+      "meshes": 21,
+      "trees": 541,
+      "forest": 263,
+      "groundedForest": 263,
+      "shoreBreak": true,
+      "mountains": true
+    },
+    "trees": 541,
+    "forest": 263
   },
   "latestValidation": {
-    "typeScript": "passed",
-    "existingUnitTests": {
-      "passed": 134,
-      "failed": 0
+    "checks": {
+      "date": "2026-12-10",
+      "unitTests": {
+        "command": "npm.cmd test",
+        "passed": 134,
+        "failed": 0
+      },
+      "phase2Tests": {
+        "command": "npm.cmd run test:world-phase2",
+        "passed": 5,
+        "failed": 0
+      },
+      "portalTests": {
+        "command": "npm.cmd run test:entrance-portals",
+        "passed": 2,
+        "failed": 0
+      },
+      "terrainTests": {
+        "command": "npm.cmd run test:tainan",
+        "passed": 5,
+        "failed": 0
+      },
+      "productionBuild": {
+        "command": "npm.cmd --ignore-scripts run build",
+        "passed": true,
+        "modules": 764,
+        "assetRegeneration": false
+      },
+      "scope": "Phase 2 environment and existing entrances; no full six-stop Chrome driving, physical-device FPS, Safari or PWA retest"
     },
-    "portalUnitTests": {
-      "passed": 2,
-      "failed": 0
+    "browser": {
+      "date": "2026-12-10",
+      "passed": true,
+      "errors": [],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sites": [
+        {
+          "facilityId": "daihe",
+          "buildingId": "daihe",
+          "position": [
+            568,
+            0,
+            404
+          ],
+          "rotation": -1.5880359979894263
+        },
+        {
+          "facilityId": "annan",
+          "buildingId": "annan",
+          "position": [
+            702,
+            0,
+            -96
+          ],
+          "rotation": -0.5880026035475675
+        },
+        {
+          "facilityId": "longshan",
+          "buildingId": "longshan",
+          "position": [
+            -542,
+            0,
+            400
+          ],
+          "rotation": 0
+        },
+        {
+          "facilityId": "yihe",
+          "buildingId": "yihe",
+          "position": [
+            -602,
+            0,
+            -116
+          ],
+          "rotation": 0.5571243901593956
+        },
+        {
+          "facilityId": "xinying",
+          "buildingId": "xinying",
+          "position": [
+            18,
+            0,
+            -482
+          ],
+          "rotation": 0
+        },
+        {
+          "facilityId": "lohas-island",
+          "buildingId": "yuguang-community-center",
+          "position": [
+            -834,
+            0,
+            740
+          ],
+          "rotation": 2.217427315821716
+        }
+      ],
+      "scenery": [
+        "coast",
+        "mountains",
+        "countryside"
+      ],
+      "driving": true,
+      "fullSixSiteDriving": "not-tested-phase-2",
+      "environment": {
+        "triangles": 4172,
+        "meshes": 21,
+        "trees": 541,
+        "forest": 263,
+        "groundedForest": 263,
+        "shoreBreak": true,
+        "mountains": true
+      },
+      "portals": [
+        {
+          "facilityId": "daihe",
+          "position": [
+            557.388646,
+            0,
+            404.567157
+          ]
+        },
+        {
+          "facilityId": "annan",
+          "position": [
+            695.565478,
+            0,
+            -86.348217
+          ]
+        },
+        {
+          "facilityId": "longshan",
+          "position": [
+            -542,
+            0,
+            410.6
+          ]
+        },
+        {
+          "facilityId": "yihe",
+          "position": [
+            -596.395275,
+            0,
+            -107.002942
+          ]
+        },
+        {
+          "facilityId": "xinying",
+          "position": [
+            16.55,
+            0,
+            -470.4
+          ]
+        },
+        {
+          "facilityId": "lohas-island",
+          "position": [
+            -802.075274,
+            0,
+            715.899962
+          ]
+        }
+      ],
+      "mapGeometryMatches": true,
+      "reset": true,
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "loaded": true,
+        "canvasCount": 1
+      }
     },
-    "productionBuild": "pending",
-    "browserAfterPortalChange": "not-run"
-  },
-  "block": {
-    "source": "automatic approval review",
-    "reason": "review could not complete due usage limit; not a determination that the action is unsafe",
-    "actionsNotExecuted": [
-      "npm.cmd --ignore-scripts run build",
-      "node tests/reference-world-phase2.browser.mjs"
-    ]
+    "physics": {
+      "basis": "Node fixed-step input simulation, not Chrome key driving",
+      "fromSpawn": true,
+      "sites": [
+        {
+          "facilityId": "daihe",
+          "seconds": 37.2,
+          "remaining": 2.799126210084208,
+          "frames": 4464
+        },
+        {
+          "facilityId": "annan",
+          "seconds": 98.31666666666666,
+          "remaining": 2.785337269571605,
+          "frames": 11798
+        },
+        {
+          "facilityId": "longshan",
+          "seconds": 162.725,
+          "remaining": 2.792645303312912,
+          "frames": 19527
+        },
+        {
+          "facilityId": "yihe",
+          "seconds": 198.55,
+          "remaining": 2.793480522457143,
+          "frames": 23826
+        },
+        {
+          "facilityId": "xinying",
+          "seconds": 259.44166666666666,
+          "remaining": 2.78754067665135,
+          "frames": 31133
+        },
+        {
+          "facilityId": "lohas-island",
+          "seconds": 180.15833333333333,
+          "remaining": 2.791224575457838,
+          "frames": 21619
+        }
+      ]
+    },
+    "mainline": {
+      "basis": "Node fixed-step input simulation, not Chrome key driving",
+      "sites": [
+        {
+          "facilityId": "daihe",
+          "seconds": 37.2,
+          "remaining": 2.799126210084208,
+          "frames": 4464
+        },
+        {
+          "facilityId": "annan",
+          "seconds": 104.69166666666666,
+          "remaining": 2.785339678987402,
+          "frames": 12563
+        },
+        {
+          "facilityId": "longshan",
+          "seconds": 261.9,
+          "remaining": 2.7926805272031077,
+          "frames": 31428
+        },
+        {
+          "facilityId": "yihe",
+          "seconds": 194.28333333333333,
+          "remaining": 2.7933528909666054,
+          "frames": 23314
+        },
+        {
+          "facilityId": "xinying",
+          "seconds": 175.975,
+          "remaining": 2.790380749830936,
+          "frames": 21117
+        }
+      ]
+    },
+    "interiors": {
+      "passed": true,
+      "errors": [],
+      "roundTrips": [
+        {
+          "center": "daihe",
+          "device": "desktop-keyboard"
+        },
+        {
+          "center": "annan",
+          "device": "desktop-keyboard"
+        },
+        {
+          "center": "longshan",
+          "device": "desktop-keyboard"
+        },
+        {
+          "center": "yihe",
+          "device": "desktop-keyboard"
+        },
+        {
+          "center": "xinying",
+          "device": "desktop-keyboard"
+        },
+        {
+          "center": "daihe",
+          "device": "mobile-touch"
+        },
+        {
+          "center": "annan",
+          "device": "mobile-touch"
+        },
+        {
+          "center": "longshan",
+          "device": "mobile-touch"
+        },
+        {
+          "center": "yihe",
+          "device": "mobile-touch"
+        },
+        {
+          "center": "xinying",
+          "device": "mobile-touch"
+        }
+      ],
+      "storageIsolation": true,
+      "arrival": "restored legal campus saves, not a driving-route test"
+    }
   },
   "pending": [
-    "latest production build and Chrome portal inspection",
     "Phase 2 user review",
     "Phase 3 MAP artwork",
-    "Phase 4 full browser driving and interaction regression",
+    "Phase 4 full browser driving and transfer regression",
     "lighthouse/sailboat models and dedicated map sprites"
   ]
 }

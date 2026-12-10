@@ -1,5 +1,6 @@
 import { referenceWorldLayout as layout, roads, roadNodes, secondaryBuildings } from '../data/referenceWorld.ts';
 import { polygonContains, distanceToSegment } from './worldGeometry.ts';
+import { mountainFootprint } from '../data/referenceEnvironment.ts';
 const nodeById=new Map(roadNodes.map(n=>[n.id,n.point]));
 const segments=roads.map(r=>({a:nodeById.get(r.from)!,b:nodeById.get(r.to)!,width:r.width}));
 export function insideLand(x:number,z:number,radius=0) {
@@ -11,7 +12,7 @@ export function insideLand(x:number,z:number,radius=0) {
   return true;
 }
 export function insideOpenedArea(x:number,z:number,radius=0) {
-  if(!insideLand(x,z,radius)||polygonContains(x,z,layout.terrainRegions[1].polygon))return false;
+  if(!insideLand(x,z,radius)||polygonContains(x,z,mountainFootprint))return false;
   if(layout.ruralPlots.filter(p=>p.kind==='fishpond').some(p=>polygonContains(x,z,p.polygon)||p.polygon.some((a,i)=>distanceToSegment(x,z,a,p.polygon[(i+1)%p.polygon.length]).distance<radius)))return false;
   if(segments.some(s=>distanceToSegment(x,z,s.a,s.b).distance+radius<=s.width/2+3.5))return true;
   for(const f of layout.facilityAnchors){

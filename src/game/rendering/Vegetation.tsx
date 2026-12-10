@@ -10,7 +10,7 @@ import { QUALITY } from './quality';
 import { isWorldOverview } from '../../world/debug/overviewMode';
 import { disposeModels } from '../assets/GameAssets';
 
-const trees:{x:number;z:number;scale?:number;height?:number;background?:boolean}[]=[...streetFurniture.filter(f=>f.kind==='tree'),...lohasIslandTrees,...environmentTrees];
+const trees:{x:number;z:number;scale?:number;height?:number;background?:boolean;kind?:string;landscape?:boolean}[]=[...streetFurniture.filter(f=>f.kind==='tree'),...lohasIslandTrees,...environmentTrees.map(t=>({...t,landscape:true}))];
 function crown(detail: number) {
   const shapes=Array.from({length:5},(_,i)=>{
     const g=new THREE.IcosahedronGeometry(1,detail),angle=i*Math.PI*2/5;
@@ -43,7 +43,7 @@ export function Vegetation() {
     const foliage=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.88,side:THREE.DoubleSide});
     const palms=foliage.clone();palms.vertexColors=true;
     const configs:[string,THREE.BufferGeometry,THREE.Material,number][]=[
-      ['vegetation-trunks',new THREE.CylinderGeometry(.13,.23,4.3,7),new THREE.MeshStandardMaterial({color:'#766247',roughness:.95}),trees.length],
+      ['vegetation-trunks',new THREE.CylinderGeometry(.13,.23,4.3,7),new THREE.MeshStandardMaterial({color:'#766247',roughness:.95,fog:false}),trees.length],
       ['vegetation-crowns-near',crown(1),foliage,trees.length],
       ['vegetation-crowns-far',crown(0),foliage,trees.length],
       ['vegetation-palms',palm(),palms,trees.length],
@@ -59,8 +59,8 @@ export function Vegetation() {
     root.userData.totalTrees=trees.length;
     return ()=>{batches.current=[];for(const mesh of meshes)mesh.dispose();disposeModels([root]);root.clear();};
   },[quality]);
-  const dummy=useRef(new THREE.Object3D()),color=useRef(new THREE.Color());
-  useFrame(({camera})=>{
+  const dummy=useRef(new THREE.Object3D()),color=useRef(new THREE.Color()),groundSamples=useRef(new Map<number,number>()),groundRay=useRef(new THREE.Raycaster(new THREE.Vector3(),new THREE.Vector3(0,-1,0)));
+  useFrame(({camera,scene})=>{
     const meshes=batches.current;if(meshes.length!==6)return;
     if(Math.hypot(camera.position.x-last.current.x,camera.position.z-last.current.z)<8)return;
     last.current.copy(camera.position);
@@ -70,12 +70,22 @@ export function Vegetation() {
       meshes[batch].setMatrixAt(counts[batch],object.matrix);
       meshes[batch].setColorAt(counts[batch]++,color.current.set(tint).multiplyScalar(.88+(index%7)*.025));
     };
+    const mountain=scene.getObjectByName('reference-eastern-mountains');mountain?.updateWorldMatrix(true,false);
     trees.forEach((tree,i)=>{
       const distance=Math.hypot(tree.x-camera.position.x,tree.z-camera.position.z);
-      const ground=tree.height??0;
-      if(tree.background){const scale=tree.scale??1;add(5,tree.x,ground+scale*2,tree.z,scale,scale*1.3,scale,i*.71,'#66845a',i);return;}
-      if(!isWorldOverview&&distance>profile.vegetationRange)return;
-      const treeScale=tree.scale??1,isPalm=treeScale===1&&i%5===0,scale=(.9+(i%5)*.04)*treeScale;
+      let ground=tree.height??0;
+      if(tree.background){
+        // Sample the rendered triangles once, so crowns follow the actual low
+        // poly slope rather than hovering above an interpolated summit.
+        if(!groundSamples.current.has(i)&&mountain){groundRay.current.ray.origin.set(tree.x,1000,tree.z);const hit=groundRay.current.intersectObject(mountain,false)[0];if(hit)groundSamples.current.set(i,hit.point.y);}
+        ground=groundSamples.current.get(i)??ground;
+        const scale=tree.scale??1;add(5,tree.x,ground+scale*1.15,tree.z,scale,scale*1.3,scale,i*.71,i%3?'#51924c':'#80b94e',i);return;
+      }
+      const treeScale=tree.scale??1,isPalm=tree.kind==='palm'||(!tree.landscape&&treeScale===1&&i%5===0),scale=(.9+(i%5)*.04)*treeScale;
+      if(!isWorldOverview&&distance>profile.vegetationRange){
+        if(tree.landscape){add(0,tree.x,ground+2.25*treeScale,tree.z,treeScale,treeScale,treeScale,i*.6,'#ffffff',i);add(5,tree.x,ground+4.7*treeScale,tree.z,scale,1.05*treeScale,scale,i*.71,i%3?'#589b49':'#8abc51',i);}
+        return;
+      }
       add(0,tree.x,ground+2.25*treeScale,tree.z,treeScale,treeScale,treeScale,i*.6,'#ffffff',i);
       if(isPalm)add(3,tree.x,ground+4.75*treeScale,tree.z,scale,scale,scale,i*.71,'#5b7950',i);
       else add(distance<profile.detailedTrees?1:2,tree.x,ground+4.7*treeScale,tree.z,scale,1.05*treeScale,scale,i*.71,i%3?'#589b49':'#8abc51',i);
@@ -87,6 +97,7 @@ export function Vegetation() {
     });
     meshes.forEach((mesh,i)=>{mesh.count=counts[i];mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();});
     host.current!.userData.visibleTrees=counts[0];
+    host.current!.userData.groundedForest=groundSamples.current.size;
   },.5);
   return <group ref={host} name="street-vegetation" />;
 }

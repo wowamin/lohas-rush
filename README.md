@@ -1,6 +1,10 @@
 # 樂活兜一圈 Lohas Loop
 
-2026-12-08入口調整：六個主要據點改用可點擊的光暈傳送門；五間日照沿用既有室內路由與存檔，樂活島保留停車日記互動。TypeScript、既有134項與新增2項光門檢查通過；光門的Chrome目視驗證與最後正式建置受自動核准服務額度限制，尚未補驗。[Phase 2配置與驗證狀態](docs/reference-world/phase-2/phase-2.md)／[3D俯視截圖（光門新增前）](docs/reference-world/phase-2/top-down.png)。本機3D檢查：`http://127.0.0.1:5263/?scene=world-overview&quality=low`；尚未開始Phase 3正式地圖美術。
+2026-12-10山海場景續作：完成沿岸淺灘、沙岸與移動浪線，山區改為完整連續山坡及漸層山稜；環境植栽增加至541株，263株山林依實際三角面貼地。六站、路網、農田及魚塭沿用已確認配置。134項既有測試、5項Phase 2物理／路面檢查、2項入口檢查、正式建置與Chrome桌機／手機載入皆通過；六站Chrome全程實駕與真機效能未重跑。[山海場景與驗證報告](docs/reference-world/phase-2/phase-2.md)／[山景](docs/reference-world/phase-2/mountains.png)／[海岸](docs/reference-world/phase-2/coast.png)。本機遊玩：`http://127.0.0.1:5268/`；3D檢視：`http://127.0.0.1:5268/?scene=world-overview&quality=low`。Phase 2待檢視，正式MAP美術及燈塔／帆船素材仍待後續。
+
+2026-12-10手機標題續調：中文主標再下移自身高度的30%，由15%累計至45%；英文「Lohas Loop」由17.1pt再縮小10%至15.39pt並維持單行。Chrome手機直向／橫向、小螢幕與桌機版面比對、操作說明按鈕檢查，以及正式建置皆通過。
+
+2026-12-08入口調整的歷史紀錄：六站曾加入光暈傳送門；工作樹現行版本為靜態橢圓門框及「進入室內」連結，保留五間室內路由與樂活島停車日記。當時受核准服務額度限制的正式建置與Chrome檢查，已於12月10日補驗；現行狀態以上方山海場景報告為準。[最新3D俯視截圖](docs/reference-world/phase-2/top-down.png)。
 
 2026-12-08：依「台南地景・遊戲道路」參考圖完成 Phase 1 並確認位置、方向、接駁、尺度與圓環；Phase 2 世界配置已建立，狀態為待審核。[原圖](docs/references/world-map-reference.png)、[新版2D預覽](docs/reference-world/preview.png)、[疊圖比對](docs/reference-world/overlay.png)、[Phase 1報告](docs/reference-world/phase-1.md)、[驗證紀錄](docs/reference-world/validation.md)。六站、自然海岸、東側山區、中央圓環及彎曲道路使用共用配置資料；粉色虛線標示已確認的接駁規劃，模型、碰撞與實際可達性仍待 Phase 2 驗收。以下12月7日內容描述此前的正式場景。
 

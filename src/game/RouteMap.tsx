@@ -9,14 +9,13 @@ import {explorationLocations} from '../data/explorationLocations';
 import {explorationStatus} from '../exploration/types';
 import { centerCampuses, campusPoint } from '../data/centerCampuses';
 import { lohasIslandCampus, lohasIslandFacility, lohasIslandPlacement } from '../data/lohasIsland';
-import { boundaryPath, coastGuide, worldMap, mapPercent, seaPolygon } from '../world/data/referenceEnvironment';
-import { referenceWorldLayout } from '../world/data/referenceWorld';
+import { boundaryPath, coastGuide, worldMap, mapPercent, seaPolygon, mountainFootprint } from '../world/data/referenceEnvironment';
 import './route-map.css';
 
 const islandPoint = explorationLocations.find(location => location.facilityId === lohasIslandFacility.facilityId)!;
 const coastlinePath = coastGuide.map(([x, z], index) => `${index ? 'L' : 'M'}${x} ${z}`).join(' ');
 const seaPoints = seaPolygon.map(point => point.join(',')).join(' ');
-const mountainFaces=[{points:referenceWorldLayout.terrainRegions[1].polygon.map(p=>p.join(',')).join(' '),fill:'var(--map-mountain-mid)'}];
+const mountainFaces=[{points:mountainFootprint.map(p=>p.join(',')).join(' '),fill:'var(--map-mountain-mid)'}];
 const localBuildings = buildings.filter(building => !building.location && (building.shop || building.residential || building.service));
 const mapTrees = streetFurniture.filter((fixture, index) => fixture.kind === 'tree' && index % 4 === 0);
 
