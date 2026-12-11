@@ -11,7 +11,7 @@ const checks=await readOptional('.test-artifacts/reference-world-phase2/latest-c
 const interiors=await readOptional('.test-artifacts/center-interiors/validation.json');
 const verified=browser?.passed&&checks?.productionBuild?.passed;
 const result={date:checks?.date??browser?.date??'unverified',phase:2,status:verified?'implemented-awaiting-phase-2-review':'implemented-validation-pending',blueprintApproval:layout.approval,
- worldBounds:layout.worldBounds,roadNodes:roadNodes.length,roadSegments:roads.length,
+ worldBounds:layout.worldBounds,roadNodes:roadNodes.length,roadSegments:roads.length,centralHeadquarters:layout.centralHeadquarters,
  facilities:layout.facilityAnchors.map(f=>({facilityId:f.facilityId,buildingId:f.buildingId,position:f.center,rotation:f.rotation,door:f.entrance,portal:f.portalPosition,arrival:f.arrival,parking:f.parking})),
  secondaryBuildings:secondaryBuildings.map(b=>({id:b.id,position:[b.x,b.z],rotation:b.rotation,arrival:b.arrival})),portals:entrancePortals,
  environment:{terrain:browser?.environment??null,trees:environmentTrees.length,forest:environmentTrees.filter(t=>t.background).length},
@@ -25,7 +25,7 @@ await writeFile(`${folder}/phase-2.md`,`# Phase 2 世界配置與山海地景（
 
 使用者確認Phase 1後，已接入六站、共用道路及既有建物；本輪補齊海岸淺灘、移動浪線、連續山坡與成群植栽。${verified?'正式建置與Chrome山海場景補驗通過，Phase 2待使用者檢視。':'本輪正式建置或Chrome驗證紀錄尚未完整。'}尚未開始Phase 3正式MAP美術。
 
-本機遊戲：http://127.0.0.1:5268/ 。同一遊戲Canvas的3D檢查：http://127.0.0.1:5268/?scene=world-overview&quality=low 。可切正上方、斜俯視、六站近景，以及西岸海景／東側山景／北側田園。
+本機遊戲：http://127.0.0.1:5271/ 。同一遊戲Canvas的3D檢查：http://127.0.0.1:5271/?scene=world-overview&quality=low 。可切正上方、斜俯視、六站近景，以及圓環總部與前庭／西岸海景／東側山景／北側田園。
 
 [3D正上方俯視](top-down.png)／[斜俯視](oblique.png)／[海岸近景](coast.png)／[山區近景](mountains.png)／[田園近景](countryside.png)／[實際駕駛](driving.png)／[手機畫面](mobile-driving.png)／[地圖同步](map-driving-sync.png)／[機器可讀紀錄](analysis.json)。以上為本輪實際Chrome截圖。
 
@@ -41,7 +41,9 @@ await writeFile(`${folder}/phase-2.md`,`# Phase 2 世界配置與山海地景（
 
 已確認的3:2畫布與2世界單位／像素維持相同。六站位置及朝向沿用藍圖。道路依同一折線取樣分段，加入原有108棟其他建物的沿路基地與入口，共${roadNodes.length}節點、${roads.length}實際道路段、114棟建物。路面、標線、導航、地圖、碰撞與任務抵達點共用資料。
 
-中央噴水池採已確認的橢圓占地。原始機構經緯度、識別、五站主線順序及樂活島day-work日記保持相容。建築、車輛、輪椅與接送碰撞共用旋轉範圍；山區、魚塭、海面及未開放平原維持不可駕入。
+12月11日依使用者追加指示，總部改至圓環中心(38,6)、朝南；原總部GLB、占地與比例保留。噴水池移至前庭(38,42)，池身半徑15×10、高度縮為原35%，入口接駁點為(4,30)。總部探索、董事長、配送道具、道路、碰撞與地圖同步。其他107棟建物的位置及朝向、六站配置與圓環道路本體保持相同。[總部與前庭實際截圖](headquarters.png)。中央廣場開放通行，總部與池身保持碰撞。
+
+原始機構經緯度、識別、五站主線順序及樂活島day-work日記保持相容。建築、車輛、輪椅與接送碰撞共用旋轉範圍；山區、魚塭、海面及其他未開放平原維持不可駕入。
 
 | 據點ID | 建築XZ | 入口XZ | 抵達XZ | 車格 |
 | --- | --- | --- | --- | --- |
@@ -56,11 +58,11 @@ ${rows}
 ## 本輪驗證
 
 - npm.cmd test：${counts(checks?.unitTests)}。包含道路淨空、園區接送範圍、海岸通行遮罩與山坡完整面積檢查。
-- npm.cmd run test:world-phase2：${counts(checks?.phase2Tests)}。六站各自由出生點的固定步長輸入模擬、五站連續物理模擬，以及330段道路實際路面與舊存檔遷移；這是Node模擬，未冒稱Chrome全程實駕。
+- npm.cmd run test:world-phase2：${counts(checks?.phase2Tests)}。六站及新總部各自由出生點的固定步長輸入模擬、五站連續物理模擬，以及${roads.length}段道路實際路面與舊存檔遷移；這是Node模擬，未冒稱Chrome全程實駕。
 - npm.cmd run test:entrance-portals：${counts(checks?.portalTests)}。六個入口淨空、原路由、靜態門框共用資源及釋放。
-- npm.cmd --ignore-scripts run build：${checks?.productionBuild?.passed?'通過（764 modules），略過資產再生成prebuild':'未取得通過紀錄'}。
+- npm.cmd --ignore-scripts run build：${checks?.productionBuild?.passed?'通過（'+checks.productionBuild.modules+' modules），略過資產再生成prebuild':'未取得通過紀錄'}。
 - Chrome世界檢查：${browser?.passed?'通過':'未取得通過紀錄'}。渲染器：${browser?.renderer??'未記錄'}；單Canvas、六站位置／朝向、入口座標、海岸／山區／田園、山林貼地、短程W駕駛／Space煞車／R重置、地圖同步及390×844手機載入。頁面／Shader錯誤${browser?.errors?.length??'未記錄'}項。
-- 桌機鍵盤／手機觸控的五間室內往返：${interiors?.passed?`${interiors.roundTrips.length}組通過，存檔隔離、重設與返回原園區通過`:'未取得本輪完整通過紀錄'}。使用合法園區存檔恢復起點，並非沿道路到站的測試。
+- 12月10日桌機鍵盤／手機觸控的五間室內往返：${interiors?.passed?`${interiors.roundTrips.length}組通過，存檔隔離、重設與返回原園區通過`:'未取得完整通過紀錄'}。使用合法園區存檔恢復起點，並非沿道路到站的測試；總部搬移後未重跑室內往返。
 
 12月8日核准服務用量限制曾阻擋建置與Chrome；本輪服務已可執行，以上補驗紀錄取代當時的待驗狀態。歷史開發紀錄仍保留。Chrome腳本直接匯入狀態模組，修改原始碼後應重啟dev server再執行，避免Vite熱更新版本與測試無版本匯入建立不同模組；本輪最終結果為重啟後的完整通過紀錄。
 

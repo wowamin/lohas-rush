@@ -196,7 +196,16 @@ export const ruralPlots = [
     [[249,581],[293,586],[278,606],[234,601]],[[303,587],[347,592],[332,612],[289,607]]]
     .map((polygon, i) => ({ id: `fishpond-${i}`, kind: 'fishpond', polygon: points(polygon) })),
 ];
-export const roundabouts = [{ id: 'central-fountain', center: ringCenter, radii: [146,100], roadWidth: 48, fountainRadii: [60,40],
+export const centralHeadquarters = {
+  buildingId:'headquarters',center:[...ringCenter] as WorldXZ,rotation:0,
+  arrival:[ringCenter[0]-34,ringCenter[1]+24] as WorldXZ,
+  roadTie:[ringCenter[0],ringCenter[1]+100] as WorldXZ,
+  plazaRadii:[112,66] as WorldXZ,
+  fountain:{center:[ringCenter[0],ringCenter[1]+36] as WorldXZ,radii:[15,10] as WorldXZ,heightScale:.35},
+  approval:{date:'2026-12-11',source:'user: 放在圓環中間，噴水池則放在樂活集團的前庭'},
+};
+export const roundabouts = [{ id: 'central-fountain', center: ringCenter, radii: [146,100], roadWidth: 48, fountainRadii: centralHeadquarters.fountain.radii,
+  fountainCenter:centralHeadquarters.fountain.center,
   note: '依全畫布直接描出橢圓外形；不反推等距透視，兩軸同為2世界單位/像素' }];
 const spawnPoint = roadNodes.find(n => n.id === 'south-east')!.point;
 const nextPoint = roadNodes.find(n => n.id === 'daihe-tie')!.point;
@@ -205,7 +214,7 @@ export const playerSpawn = { x: spawnPoint[0], z: spawnPoint[1], angle: Math.ata
 export const referenceWorldLayout = {
   id: 'reference-driven-world', phase: 2, status: 'phase-2-awaiting-review', enabled: true,
   approval: { date: '2026-12-08', source: 'user: 已確認', scope: 'Phase 1 positions, orientations, connectors, scale and ellipse; proceed to Phase 2' },
-  referenceSource, worldBounds, coastline, terrainRegions, roadNodes, roadEdges, roadWidth, roundabouts,
+  referenceSource, worldBounds, coastline, terrainRegions, roadNodes, roadEdges, roadWidth, roundabouts,centralHeadquarters,
   facilityAnchors,
   buildings: facilityAnchors.map(f => ({ buildingId: f.buildingId, position: f.center, rotation: f.rotation, reuseExistingModel: true })),
   buildingEntrances: facilityAnchors.map(f => ({ buildingId: f.buildingId, position: f.portalPosition,doorPosition:f.entrance,basis:'halo-portal-at-existing-forecourt' })),
@@ -213,7 +222,7 @@ export const referenceWorldLayout = {
   vegetation, decorations, ruralPlots, mountainPeaks,
   collisionBoundaries: [
     ...facilityAnchors.map(f => f.collision),
-    { id: 'central-fountain', center: ringCenter, radii: [60,40], basis: 'reference-proposed-fountain' },
+    { id: 'central-fountain', center: centralHeadquarters.fountain.center, radii: centralHeadquarters.fountain.radii, basis: 'user-confirmed-headquarters-forecourt' },
   ],
   missionTriggers: facilityAnchors.flatMap(f => f.triggers), playerSpawn,
   unresolved: [

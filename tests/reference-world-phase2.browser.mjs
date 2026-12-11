@@ -1,7 +1,7 @@
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
-import {referenceWorldLayout as layout} from '../src/world/data/referenceWorld.ts';
+import {referenceWorldLayout as layout,roads} from '../src/world/data/referenceWorld.ts';
 import {SPAWN} from '../src/data/roadNetwork.ts';
 import {dismissDrivingGuide} from './browser-support.mjs';
 const base=process.env.TEST_BASE_URL||'http://127.0.0.1:5263/';
@@ -20,10 +20,14 @@ try{
  await expect(page.locator('canvas')).toHaveCount(1);
  await expect(page.locator('main')).toHaveAttribute('data-loading-state','ready',{timeout:60000});
  await page.waitForFunction(()=>window.__LOHAS_RENDERING__?.environment==='ready',{},{timeout:60000});
+ await page.waitForFunction(()=>window.__LOHAS_WORLD_REVIEW__?.centralCampus?.modelLoaded,{},{timeout:60000});
  const data=await page.evaluate(()=>window.__LOHAS_WORLD_REVIEW__);
  for(const f of layout.facilityAnchors){const b=data.buildings.find(b=>b.facilityId===f.facilityId);assert.deepEqual(b.position,[f.center[0],0,f.center[1]]);assert(Math.abs(b.rotation-f.rotation)<1e-8);}
- assert.equal(data.roadSegments.length,330);
+ assert.equal(data.roadSegments.length,roads.length);
  result.sites=data.buildings;
+ assert.deepEqual(data.centralCampus.headquarters,[layout.centralHeadquarters.center[0],0,layout.centralHeadquarters.center[1]]);
+ assert.deepEqual(data.centralCampus.fountain,[layout.centralHeadquarters.fountain.center[0],0,layout.centralHeadquarters.fountain.center[1]]);
+ result.centralCampus=data.centralCampus;
  result.environment=data.environment;
  assert(data.environment.shoreBreak&&data.environment.mountains);assert(data.environment.triangles<20000);assert(data.environment.trees>400);
  assert.equal(data.environment.groundedForest,data.environment.forest,'all forest crowns sample the actual rendered slope');
@@ -34,7 +38,7 @@ try{
  await page.getByRole('button',{name:'斜俯視',exact:true}).click();
  await expect(page.locator('canvas')).toHaveAttribute('data-inspection-mode','oblique');
  await page.screenshot({path:`${docs}/oblique.png`});
- for(const id of ['coast','mountains','countryside']){
+ for(const id of ['headquarters','coast','mountains','countryside']){
    await page.getByLabel('檢查3D地景').selectOption(id);
    await expect(page.locator('canvas')).toHaveAttribute('data-inspection-mode','scenery');
    await page.waitForFunction(id=>window.__LOHAS_WORLD_REVIEW__?.scenery===id,id);
@@ -56,6 +60,8 @@ try{
  await page.getByRole('button',{name:'展開完整 GPS 地圖'}).click();
  const map=await page.evaluate(async()=>{const{useGame}=await import('/src/stores/game.ts');const s=useGame.getState(),marker=document.querySelector('[data-map-current-location]');return{x:s.x,z:s.z,marker:marker?.getAttribute('style')};});
  assert(Math.hypot(map.x-before.x,map.z-before.z)>8);
+ assert.equal(await page.locator('[data-map-headquarters]').getAttribute('transform'),`translate(${layout.centralHeadquarters.center.join(' ')})`);
+ assert.equal(await page.locator('[data-map-fountain]').getAttribute('transform'),`translate(${layout.centralHeadquarters.fountain.center.join(' ')})`);
  for(const f of layout.facilityAnchors.filter(f=>f.missionOrder)){const circle=page.locator(`[data-map-center="${f.facilityId}"] .map-center-dot`);assert.equal(Number(await circle.getAttribute('cx')),f.center[0]);assert.equal(Number(await circle.getAttribute('cy')),f.center[1]);}
  await page.screenshot({path:`${docs}/map-driving-sync.png`});
  await page.keyboard.press('r');

@@ -7,6 +7,7 @@ import { campusPoint } from '../systems/campusGeometry.ts';
 import { environmentTrees } from '../data/referenceEnvironment.ts';
 
 const sceneryViews={
+  headquarters:{name:'圓環總部與前庭',position:[130,95,155],target:[38,3,20],halfH:85},
   coast:{name:'西岸海景',position:[-1880,560,960],target:[-1030,0,180],halfH:530},
   mountains:{name:'東側山景',position:[310,640,390],target:[1030,110,-370],halfH:520},
   countryside:{name:'北側田園',position:[-1250,700,-260],target:[-310,0,-590],halfH:540},
@@ -42,7 +43,7 @@ export default function WorldOverview(){
     });
     const terrain=scene.getObjectByName('reference-virtual-geography'),vegetation=scene.getObjectByName('street-vegetation');
     const portals=layout.facilityAnchors.map(f=>({facilityId:f.facilityId,position:scene.getObjectByName(`entrance-portal-${f.facilityId}`)?.getWorldPosition(new Vector3()).toArray()??null}));
-    window.__LOHAS_WORLD_REVIEW__={mode,scenery,buildings,portals,roadSegments:roads?.userData.roadSegments??[],nodes:roads?.userData.nodes??{},canvasCount:document.querySelectorAll('canvas').length,
+    window.__LOHAS_WORLD_REVIEW__={mode,scenery,buildings,portals,centralCampus:{headquarters:scene.getObjectByName('headquarters-reference-building')?.getWorldPosition(new Vector3()).toArray(),modelLoaded:!!scene.getObjectByName('headquarters-reference'),fountain:scene.getObjectByName('central-reference-fountain')?.getWorldPosition(new Vector3()).toArray()},roadSegments:roads?.userData.roadSegments??[],nodes:roads?.userData.nodes??{},canvasCount:document.querySelectorAll('canvas').length,
       environment:{triangles:terrain?.userData.triangles,meshes:terrain?.children.length,trees:environmentTrees.length,forest:environmentTrees.filter(t=>t.background).length,groundedForest:vegetation?.userData.groundedForest,shoreBreak:!!terrain?.getObjectByName('reference-shore-break'),mountains:!!terrain?.getObjectByName('reference-eastern-mountains')}};
   });
   return <>

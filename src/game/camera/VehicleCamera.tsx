@@ -19,7 +19,7 @@ const blockers: CameraBlocker[] = [
   ...[...campusFixtures,...lohasIslandCampusFixtures].map(f=>({min:{x:f.x-f.halfX,y:0,z:f.z-f.halfZ},max:{x:f.x+f.halfX,y:f.height,z:f.z+f.halfZ}})),
   ...buildings.map(b => {const o=orientedBounds(b.x,b.z,b.halfX,b.halfZ,b.rotation);return {min:{x:o.x-o.halfX,y:0,z:o.z-o.halfZ},max:{x:o.x+o.halfX,y:b.height+.65,z:o.z+o.halfZ}};}),
   ...mountains.map(m => ({ min: { x: m.x - m.radius, y: 0, z: m.z - m.radius }, max: { x: m.x + m.radius, y: m.height, z: m.z + m.radius } })),
-  { min: { x: fountain.x - fountain.radius, y: 0, z: fountain.z - fountain.halfZ }, max: { x: fountain.x + fountain.radius, y: 26, z: fountain.z + fountain.halfZ } },
+  { min: { x: fountain.x - fountain.radius, y: 0, z: fountain.z - fountain.halfZ }, max: { x: fountain.x + fountain.radius, y: 9, z: fountain.z + fountain.halfZ } },
 ];
 export function VehicleCamera({ target, parkedBus }: { target: MutableRefObject<VehicleState>; parkedBus: MutableRefObject<VehicleState> }) {
   const camera = useThree(s => s.camera);

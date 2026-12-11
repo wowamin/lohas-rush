@@ -18,6 +18,7 @@ const seaPoints = seaPolygon.map(point => point.join(',')).join(' ');
 const mountainFaces=[{points:mountainFootprint.map(p=>p.join(',')).join(' '),fill:'var(--map-mountain-mid)'}];
 const localBuildings = buildings.filter(building => !building.location && (building.shop || building.residential || building.service));
 const mapTrees = streetFurniture.filter((fixture, index) => fixture.kind === 'tree' && index % 4 === 0);
+const headquarters=buildings.find(b=>b.id==='headquarters')!;
 
 export function RouteMap() {
   const [collapsed, setCollapsed] = useState(true);
@@ -119,12 +120,16 @@ export function RouteMap() {
         {!global&&<text x={px} y={pz} textAnchor="middle" fontSize={7*markerScale*mapScale} fill="#47725b">P</text>}
       </g>;
     })}
-    {!collapsed&&!global&&fountain&&<g data-map-fountain transform={`translate(${fountain.x} ${fountain.z})`}>
-      <circle r={fountain.radius+3} fill="#f3e5b7" stroke="#fff9e8" strokeWidth="1.5"/>
-      <circle r={fountain.radius} fill="#80cbd2" stroke="#3b9eb1" strokeWidth="1.4"/>
+    {!collapsed&&fountain&&<g data-map-fountain transform={`translate(${fountain.x} ${fountain.z})`}>
+      <ellipse rx={fountain.radius+3} ry={fountain.halfZ+3} fill="#f3e5b7" stroke="#fff9e8" strokeWidth="1.5"/>
+      <ellipse rx={fountain.radius} ry={fountain.halfZ} fill="#80cbd2" stroke="#3b9eb1" strokeWidth="1.4"/>
       <path d={`M0 0 Q-${fountain.radius*.45} -${fountain.radius*1.1} 0 -${fountain.radius*1.7} Q${fountain.radius*.45} -${fountain.radius*1.1} 0 0`}
         fill="none" stroke="#effaf0" strokeWidth="1.5"/>
     </g>}
+    <g data-map-headquarters transform={`translate(${headquarters.x} ${headquarters.z})`}>
+      <rect x={-headquarters.halfX} y={-headquarters.halfZ} width={headquarters.halfX*2} height={headquarters.halfZ*2} fill="#fff4d6" stroke="#52755a" strokeWidth="1pt" vectorEffect="non-scaling-stroke"/>
+      {!collapsed&&<text y={-12*markerScale*mapScale} textAnchor="middle" fontSize={9*markerScale*mapScale} fill="#284e35" fontWeight="700">樂活總部</text>}
+    </g>
     <g data-map-roads strokeLinecap="round" strokeLinejoin="round">
       {roads.map(road => {
         const a=nodeById.get(road.from)!.point,b=nodeById.get(road.to)!.point;

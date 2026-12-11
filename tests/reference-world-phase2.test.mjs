@@ -4,7 +4,8 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {Raycaster,Vector3,InstancedMesh} from 'three';
 import {referenceWorldLayout as layout,secondaryBuildings} from '../src/world/data/referenceWorld.ts';
 import originalCatalog from '../src/world/data/referenceBuildingCatalog.json' with {type:'json'};
-import {buildings,locations,obstacles} from '../src/data/city.ts';
+import {buildings,locations,obstacles,fountain,chairperson} from '../src/data/city.ts';
+import {createReferenceFountain} from '../src/game/geography/referenceFountainModel.ts';
 import {roads,nodeById,SPAWN,findRoadRoute} from '../src/data/roadNetwork.ts';
 import {collides} from '../src/game/collision/collisionSystem.ts';
 import {createReferenceRoadModel} from '../src/game/geography/roadModel.ts';
@@ -61,4 +62,19 @@ test('the original five-stop sequence remains physically reachable through all m
  for(const f of layout.facilityAnchors.filter(f=>f.missionOrder)){result.push(simulate(state,f));store.getState().visitPosition(state.x,state.z);}
  assert.equal(store.getState().completed,true);assert.equal(store.getState().missionIndex,4);
  writeFileSync('.test-artifacts/reference-world-phase2/physics-mainline.json',JSON.stringify({basis:'Node fixed-step input simulation, not Chrome key driving',sites:result},null,2));
+});
+
+test('headquarters occupies the island center with an accessible forecourt fountain and a clear approach',()=>{
+ const h=secondaryBuildings.find(b=>b.id==='headquarters'),c=layout.centralHeadquarters;
+ assert.deepEqual([h.x,h.z],layout.roundabouts[0].center);assert.equal(h.rotation,0);
+ assert.deepEqual(h.arrival,c.arrival);assert.deepEqual(nodeById.get(h.roadNode).point,c.arrival);
+ assert.deepEqual([fountain.x,fountain.z],c.fountain.center);assert(fountain.z-fountain.halfZ>h.z+h.halfZ+10);
+ assert(collides(h.x,h.z));assert(collides(fountain.x,fountain.z));assert(!collides(...h.arrival));
+ assert(Math.abs(chairperson.x-h.x)<2&&chairperson.z>h.z+h.halfZ);
+ const result=simulate(createVehicle(),{facilityId:'headquarters',arrival:h.arrival,arrivalNode:h.roadNode});
+ mkdirSync('.test-artifacts/central-headquarters',{recursive:true});writeFileSync('.test-artifacts/central-headquarters/physics.json',JSON.stringify(result,null,2));
+ const fountainModel=createReferenceFountain();try{
+   assert.deepEqual(fountainModel.position.toArray(),[fountain.x,0,fountain.z]);
+   assert.equal(fountainModel.getObjectByName('fountain-pool-wall').scale.x*fountainModel.scale.x,fountain.radius);
+ }finally{fountainModel.traverse(n=>{if(n instanceof InstancedMesh)n.dispose();});disposeModels([fountainModel]);}
 });

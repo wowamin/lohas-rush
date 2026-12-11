@@ -51,7 +51,12 @@ for(const source of ordered){
     arrival:[round(x+Math.sin(rotation)*front),round(z+Math.cos(rotation)*front)],
     tie:candidate.point.map(round) as WorldXZ,roadNode:`building-${source.id}-arrival`});
 }
-export const secondaryBuildings=placed.sort((a,b)=>catalog.findIndex(c=>c.id===a.id)-catalog.findIndex(c=>c.id===b.id));
+// Relocate only the headquarters after parcel allocation, keeping every other
+// existing building in its approved roadside position and leaving the old lot open.
+export const secondaryBuildings=placed.map(b=>b.id==='headquarters'?{
+  ...b,x:layout.centralHeadquarters.center[0],z:layout.centralHeadquarters.center[1],rotation:layout.centralHeadquarters.rotation,
+  arrival:layout.centralHeadquarters.arrival,tie:layout.centralHeadquarters.roadTie,
+}:b).sort((a,b)=>catalog.findIndex(c=>c.id===a.id)-catalog.findIndex(c=>c.id===b.id));
 export type ActiveRoad = {id:string;from:string;to:string;width:number;kind:'ring'|'radial'|'bridge'|'access'|'street';sourceEdgeId:string};
 export const roadNodes: {id:string;point:WorldXZ}[]=[];
 export const roads:ActiveRoad[]=[];

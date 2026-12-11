@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "phase": 2,
   "status": "implemented-awaiting-phase-2-review",
   "blueprintApproval": {
@@ -13,8 +13,43 @@
     "minZ": -1024,
     "maxZ": 1024
   },
-  "roadNodes": 320,
-  "roadSegments": 330,
+  "roadNodes": 319,
+  "roadSegments": 329,
+  "centralHeadquarters": {
+    "buildingId": "headquarters",
+    "center": [
+      38,
+      6
+    ],
+    "rotation": 0,
+    "arrival": [
+      4,
+      30
+    ],
+    "roadTie": [
+      38,
+      106
+    ],
+    "plazaRadii": [
+      112,
+      66
+    ],
+    "fountain": {
+      "center": [
+        38,
+        42
+      ],
+      "radii": [
+        15,
+        10
+      ],
+      "heightScale": 0.35
+    },
+    "approval": {
+      "date": "2026-12-11",
+      "source": "user: 放在圓環中間，噴水池則放在樂活集團的前庭"
+    }
+  },
   "facilities": [
     {
       "facilityId": "daihe",
@@ -1063,13 +1098,13 @@
     {
       "id": "headquarters",
       "position": [
-        -104.25,
-        -336.149667
+        38,
+        6
       ],
-      "rotation": -3.141592653589793,
+      "rotation": 0,
       "arrival": [
-        -104.25,
-        -350
+        4,
+        30
       ]
     },
     {
@@ -1642,7 +1677,7 @@
   },
   "latestValidation": {
     "checks": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "unitTests": {
         "command": "npm.cmd test",
         "passed": 134,
@@ -1650,7 +1685,7 @@
       },
       "phase2Tests": {
         "command": "npm.cmd run test:world-phase2",
-        "passed": 5,
+        "passed": 6,
         "failed": 0
       },
       "portalTests": {
@@ -1666,13 +1701,13 @@
       "productionBuild": {
         "command": "npm.cmd --ignore-scripts run build",
         "passed": true,
-        "modules": 764,
+        "modules": 765,
         "assetRegeneration": false
       },
       "scope": "Phase 2 environment and existing entrances; no full six-stop Chrome driving, physical-device FPS, Safari or PWA retest"
     },
     "browser": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "passed": true,
       "errors": [],
       "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -1739,12 +1774,26 @@
         }
       ],
       "scenery": [
+        "headquarters",
         "coast",
         "mountains",
         "countryside"
       ],
       "driving": true,
       "fullSixSiteDriving": "not-tested-phase-2",
+      "centralCampus": {
+        "headquarters": [
+          38,
+          0,
+          6
+        ],
+        "modelLoaded": true,
+        "fountain": [
+          38,
+          0,
+          42
+        ]
+      },
       "environment": {
         "triangles": 4172,
         "meshes": 21,
@@ -1884,9 +1933,9 @@
         },
         {
           "facilityId": "xinying",
-          "seconds": 175.975,
-          "remaining": 2.790380749830936,
-          "frames": 21117
+          "seconds": 174.14166666666668,
+          "remaining": 2.790761157817409,
+          "frames": 20897
         }
       ]
     },

@@ -27,6 +27,8 @@ export function terrainHeight(x:number,z:number){
 }
 function treeClear(x:number,z:number){
   if(!polygonContains(x,z,layout.coastline))return false;
+  const campus=layout.centralHeadquarters;
+  if(Math.hypot((x-campus.center[0])/(campus.plazaRadii[0]+8),(z-campus.center[1])/(campus.plazaRadii[1]+8))<1)return false;
   if(segments.some(s=>distanceToSegment(x,z,s.a,s.b).distance<s.width/2+5))return false;
   if(layout.ruralPlots.some(p=>polygonContains(x,z,p.polygon)||p.polygon.some((a,i)=>distanceToSegment(x,z,a,p.polygon[(i+1)%p.polygon.length]).distance<12)))return false;
   if(layout.coastline.some((p,i)=>distanceToSegment(x,z,p,layout.coastline[(i+1)%layout.coastline.length]).distance<28))return false;

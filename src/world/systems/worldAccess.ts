@@ -15,6 +15,8 @@ export function insideOpenedArea(x:number,z:number,radius=0) {
   if(!insideLand(x,z,radius)||polygonContains(x,z,mountainFootprint))return false;
   if(layout.ruralPlots.filter(p=>p.kind==='fishpond').some(p=>polygonContains(x,z,p.polygon)||p.polygon.some((a,i)=>distanceToSegment(x,z,a,p.polygon[(i+1)%p.polygon.length]).distance<radius)))return false;
   if(segments.some(s=>distanceToSegment(x,z,s.a,s.b).distance+radius<=s.width/2+3.5))return true;
+  const campus=layout.centralHeadquarters;
+  if(Math.hypot((Math.abs(x-campus.center[0])+radius)/campus.plazaRadii[0],(Math.abs(z-campus.center[1])+radius)/campus.plazaRadii[1])<=1)return true;
   for(const f of layout.facilityAnchors){
     const dx=x-f.center[0],dz=z-f.center[1],c=Math.cos(f.rotation),s=Math.sin(f.rotation);
     const lx=dx*c-dz*s,lz=dx*s+dz*c;

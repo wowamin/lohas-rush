@@ -5,7 +5,7 @@ import { PassengerTransfer } from '../src/game/vehicle/passengerTransfer.ts';
 import { createVehicle, STEP } from '../src/game/vehicle/drivingPhysics.ts';
 import { createPassengerModel } from '../src/game/vehicle/passengerModels.ts';
 import { disposeModels } from '../src/game/assets/GameAssets.ts';
-import { obstacles, CITY_LIMIT } from '../src/data/city.ts';
+import { obstacles, CITY_LIMIT, fountain } from '../src/data/city.ts';
 import { useGame } from '../src/stores/game.ts';
 import { Vector3 } from 'three';
 import { WheelchairCameraAvoidance } from '../src/game/camera/wheelchairCamera.ts';
@@ -37,7 +37,7 @@ test('wheelchair cannot cross thin walls, parked bus, water or city boundary; re
   for(let i=0;i<120;i++) stepWheelchair(chair,{...idle,throttle:-1},bus,STEP,[wall],100);
   assert.ok(chair.z>contact+.5);
   assert.equal(wheelchairCollides(bus.x,bus.z,bus,[],100),true);
-  assert.equal(wheelchairCollides(90,40,bus,obstacles,CITY_LIMIT),true);
+  assert.equal(wheelchairCollides(fountain.x,fountain.z,bus,obstacles,CITY_LIMIT),true);
   assert.equal(wheelchairCollides(CITY_LIMIT-.1,0,bus,[],CITY_LIMIT),true);
   const edge={x:CITY_LIMIT-2,z:0,angle:-Math.PI/2,speed:WHEELCHAIR_MAX_SPEED};
   for(let i=0;i<300;i++) stepWheelchair(edge,{...idle,throttle:1},bus,STEP,[],CITY_LIMIT);

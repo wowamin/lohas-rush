@@ -8,7 +8,7 @@ import { createServiceVanFallback } from '../src/game/vehicle/serviceVan.ts';
 import { createVehicle, STEP } from '../src/game/vehicle/drivingPhysics.ts';
 import { disposeModels } from '../src/game/assets/GameAssets.ts';
 import { useGame } from '../src/stores/game.ts';
-import { CITY_LIMIT } from '../src/data/city.ts';
+import { CITY_LIMIT, fountain } from '../src/data/city.ts';
 
 function advance(machine, until, limit = Math.ceil(Object.values(transferDurations).reduce((sum,value)=>sum+value,0)/STEP)+1) {
   let steps = 0;
@@ -117,7 +117,7 @@ test('moving van cannot unload; rotated rear envelope refuses obstacles, water a
   assert.equal(transferAreaClear({x:0,z:98,angle:0},[],100),false);
   assert.equal(transferAreaClear(createVehicle()),true);
   assert.match(machine.request({...createVehicle(),z:CITY_LIMIT-3}), /空間不足/);
-  assert.match(machine.request({...createVehicle(),x:90,z:30}), /空間不足/);
+  assert.match(machine.request({...createVehicle(),x:fountain.x,z:fountain.z}), /空間不足/);
 });
 
 test('both reference-based wheelchair characters fit cabin height and are independent 3D models', () => {

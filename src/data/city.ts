@@ -36,7 +36,7 @@ export const buildings: Building[] = ([
   return {...building,x:placement.x,z:placement.z,rotation:placement.rotation};
 });
 const roundabout=referenceWorldLayout.roundabouts[0];
-export const fountain = {x:roundabout.center[0],z:roundabout.center[1],radius:roundabout.fountainRadii[0],halfZ:roundabout.fountainRadii[1]};
+export const fountain = {x:roundabout.fountainCenter[0],z:roundabout.fountainCenter[1],radius:roundabout.fountainRadii[0],halfZ:roundabout.fountainRadii[1]};
 const headquarters = buildings.find(building => building.id === 'headquarters')!;
 const hYaw=headquarters.rotation??0,hFront=headquarters.halfZ+.55;
 export const chairperson = { x: headquarters.x+.9*Math.cos(hYaw)+hFront*Math.sin(hYaw), y:.31,z:headquarters.z+hFront*Math.cos(hYaw)-.9*Math.sin(hYaw),rotation:hYaw,halfX:.6,halfZ:.6,kind:'npc' };
