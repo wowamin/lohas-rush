@@ -36,7 +36,7 @@ export function TouchControls({ready}:{ready:boolean}) {
   useEffect(() => {
     const clear = () => { touchController.clear(); setPressed({}); activeJoystick.current=null; setJoystick(null); };
     const visibility = () => { if (document.hidden) clear(); };
-    const query = window.matchMedia('(any-pointer: coarse), (max-width: 850px)');
+    const query = window.matchMedia('(any-pointer: coarse), (max-width: 850px), (max-height: 500px) and (orientation: landscape)');
     const orientation = window.matchMedia('(orientation: portrait)');
     const hintQuery=matchMedia('(max-width: 699px) and (orientation: portrait)');
     const hintChanged=()=>setShowHint(hintQuery.matches);

@@ -108,9 +108,9 @@ export default function App() {
     return ()=>useGame.getState().setControlsPaused(false);
   },[overlay,viewMode,loading.ready,orientationOpen]);
   const changeOverlay=(value:'guide'|'journal'|'offline'|null)=>{useGame.getState().setControlsPaused(!loading.ready||value!==null||viewMode==='showcase'||(value===null&&orientation.recommended));setOverlay(value);};
-  const [mobileGraphics, setMobileGraphics] = useState(() => window.matchMedia('(any-pointer: coarse), (max-width: 850px)').matches);
+  const [mobileGraphics, setMobileGraphics] = useState(() => window.matchMedia('(any-pointer: coarse), (max-width: 850px), (max-height: 500px) and (orientation: landscape)').matches);
   useEffect(() => {
-    const query = window.matchMedia('(any-pointer: coarse), (max-width: 850px)');
+    const query = window.matchMedia('(any-pointer: coarse), (max-width: 850px), (max-height: 500px) and (orientation: landscape)');
     const change = () => setMobileGraphics(query.matches);
     query.addEventListener('change', change);
     return () => query.removeEventListener('change', change);

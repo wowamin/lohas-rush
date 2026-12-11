@@ -12,8 +12,8 @@ places.push({id:'meal-van-label',name:'餐車配送・遊戲示意',position:[43
 export function NearbyWorldLabels() {
   const x=useGame(s=>s.x),z=useGame(s=>s.z);
   const view=useVisual(s=>s.viewMode),id=useVisual(s=>s.building);
-  const [compact,setCompact]=useState(()=>matchMedia('(any-pointer: coarse), (max-width: 850px)').matches);
-  useEffect(()=>{const media=matchMedia('(any-pointer: coarse), (max-width: 850px)');const update=()=>setCompact(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[]);
+  const [compact,setCompact]=useState(()=>matchMedia('(any-pointer: coarse), (max-width: 850px), (max-height: 500px) and (orientation: landscape)').matches);
+  useEffect(()=>{const media=matchMedia('(any-pointer: coarse), (max-width: 850px), (max-height: 500px) and (orientation: landscape)');const update=()=>setCompact(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[]);
   const showcase=view==='showcase'?buildings.find(b=>b.id===id):undefined;
   const visible=nearestLabels(places,showcase?.x??x,showcase?.z??z,compact?1:2);
   return <>{visible.map(point=><Html key={point.id} position={point.position} center distanceFactor={40} zIndexRange={[10,0]} style={{pointerEvents:'none'}}>

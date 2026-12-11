@@ -191,7 +191,7 @@
 .route-map.is-collapsed svg[data-map-renderer]{
   min-height:1px;
 }
-@media(any-pointer:coarse),(max-width:850px){
+@media(any-pointer:coarse),(max-width:850px),(max-height:500px) and (orientation:landscape){
   .route-map:not(.is-collapsed) .map-center-dot{display:inline}
   .route-map:not(.is-collapsed) .map-center-mobile-dot{display:none}
   .route-map:not(.is-collapsed){

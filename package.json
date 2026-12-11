@@ -16,6 +16,7 @@
     "test:quality:browser": "node tests/quality.browser.mjs",
     "test:minimap": "node tests/minimap.browser.mjs",
     "test:mobile-interface": "node tests/mobile-interface.browser.mjs",
+    "test:landscape-hud": "node tests/landscape-hud.browser.mjs",
     "test:rendering": "node --test tests/rendering.test.mjs",
     "assets:optimize": "node tools/optimize-assets.mjs",
     "test:quality": "node --test --test-isolation=none tests/quality.test.mjs tests/optimized-assets.test.mjs",
